@@ -1,0 +1,3 @@
+t_ms,job_durum,tum_gorevler_calisiyor,calisan_gorev,toplam_gorev
+1795786935547,RUNNING,1,4,4
+1795787044815,CANCELED,0,0,4

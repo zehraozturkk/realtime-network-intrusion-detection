@@ -1,0 +1,24 @@
+SURUM: spark-v2
+Satir: 2830743 | Pencere: 1min
+Pencere: 195118 | port tarama: 19 | DoS: 91 | etiketsiz ic tarama: 221 (yakalanan 34)
+--- Esik ozeti ---
+                             esik  precision  recall    tp   fp    fn
+Port tarama (farkli_port)   500.0      0.917   0.579  11.0  1.0   8.0
+DoS (hedef_baglanti)       2000.0      0.976   0.440  40.0  1.0  51.0
+--- DoS turleri ---
+                  pencere  yakalanan  ort_hedef_baglanti  oran
+tur
+DDoS                   21         20              6096.3  0.95
+DoS GoldenEye           8          2              1286.6  0.25
+DoS Hulk               21         18             10958.3  0.86
+DoS Slowhttptest       18          0               305.4  0.00
+DoS slowloris          23          0               251.7  0.00
+--- Esikler ---
+{'window': '1min', 'port_scan_distinct_ports': 500, 'conn_per_target': 2000}
+--- Benchmark ---
+       yapilandirma  sure_sn  tepe_bellek_mb  hizlanma_vs_pandas  hizlanma_vs_spark1
+pandas (1 çekirdek)    5.435          1363.1                1.00               12.06
+     Spark local[1]   65.537           945.2                0.08                1.00
+     Spark local[2]   34.210          1466.4                0.16                1.92
+     Spark local[4]   31.767          2411.2                0.17                2.06
+     Spark local[8]   29.199          1669.2                0.19                2.24

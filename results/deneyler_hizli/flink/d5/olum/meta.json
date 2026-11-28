@@ -1,0 +1,94 @@
+{
+  "motor": "flink",
+  "deney": 5,
+  "kosu": "olum",
+  "ayar": {
+    "mod": "canli",
+    "segment": "yogun",
+    "paralellik": 2,
+    "checkpoint_sn": 5,
+    "trigger_sn": 1,
+    "veri": "100",
+    "ad": "olum",
+    "hiz": 10000,
+    "adet": 450000,
+    "olum_sn": 15.0,
+    "geri_sn": 30
+  },
+  "durum": "tamam",
+  "olaylar": [
+    {
+      "t_ms": 1795790101649,
+      "olay": "topic_sifirlandi"
+    },
+    {
+      "t_ms": 1795790106442,
+      "olay": "job_calisiyor",
+      "jid": "1a99feba920c4062a6f32fd879e831c4"
+    },
+    {
+      "t_ms": 1795790107454,
+      "olay": "producer_basladi"
+    },
+    {
+      "t_ms": 1795790122674,
+      "olay": "isci_olduruldu",
+      "container": "proje-taskmanager-2"
+    },
+    {
+      "t_ms": 1795790130753,
+      "olay": "job_bozuldu",
+      "kaynak": "jobmanager"
+    },
+    {
+      "t_ms": 1795790131756,
+      "olay": "job_toparlandi",
+      "kaynak": "jobmanager",
+      "gorevler_basladi_ms": 1795790131883
+    },
+    {
+      "t_ms": 1795790152677,
+      "olay": "checkpointten_donus",
+      "checkpoint_id": 3,
+      "restore_ms": 1795790131756
+    },
+    {
+      "t_ms": 1795790152828,
+      "olay": "isci_geri_baslatildi",
+      "container": "proje-taskmanager-2"
+    },
+    {
+      "t_ms": 1795790153718,
+      "olay": "producer_bitti",
+      "gonderilen": 450000,
+      "sure_sn": 45.0,
+      "ort_hiz": 10000,
+      "tur": 0,
+      "segment_kayit": 648039
+    }
+  ],
+  "jid": "1a99feba920c4062a6f32fd879e831c4",
+  "producer": {
+    "gonderilen": 450000,
+    "sure_sn": 45.0,
+    "ort_hiz": 10000,
+    "tur": 0,
+    "segment_kayit": 648039
+  },
+  "checkpoint_ozet": {
+    "restored": 1,
+    "total": 11,
+    "in_progress": 0,
+    "completed": 10,
+    "failed": 1
+  },
+  "flink_job": {
+    "state": "RUNNING",
+    "duration": 63397,
+    "start-time": 1795790105328
+  },
+  "alarm": {
+    "alerts.csv": 31,
+    "alerts_uncommitted.csv": 33
+  }
+}

@@ -1,0 +1,31 @@
+# --- Büyük / yeniden üretilebilen veri ---
+# Ham CIC-IDS2017 CSV'leri (~1,1 GB) ve ara parquet (~370 MB) GitHub sınırlarını aşar.
+data/TrafficLabelling/
+data/flows_stage1.parquet
+# flows_100.parquet ve flows_25.parquet küçük (~11 MB), producer doğrudan kullansın diye repoda.
+
+# Flink / Spark checkpoint'leri (deney koşarken yeniden oluşur)
+checkpoints/
+
+# Flink Kafka bağlayıcısı: jars/indir.sh ile indirilir
+jars/*.jar
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# --- Spark yerel çıktıları ---
+spark-warehouse/
+metastore_db/
+derby.log
+
+# --- Editör / işletim sistemi ---
+.vscode/
+.idea/
+.DS_Store
+
+# --- Gizli bilgiler ---
+.env

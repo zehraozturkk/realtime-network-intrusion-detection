@@ -1,0 +1,5 @@
+{
+  "window": "1min",
+  "port_scan_distinct_ports": 500,
+  "conn_per_target": 2000
+}

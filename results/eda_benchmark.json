@@ -1,0 +1,68 @@
+{
+  "framework": "spark",
+  "dataset": "CIC-IDS2017 GeneratedLabelledFlows",
+  "operations": {
+    "okuma_tanim": {
+      "duration_sec": 2.015,
+      "peak_memory_mb": 679.6
+    },
+    "okuma_ve_sayma": {
+      "duration_sec": 8.29,
+      "peak_memory_mb": 2028.6
+    },
+    "etiket_dagilimi": {
+      "duration_sec": 0.488,
+      "peak_memory_mb": 2052.4
+    },
+    "pencere_tablosu_tanim": {
+      "duration_sec": 0.103,
+      "peak_memory_mb": 2385.6
+    },
+    "pencere_tablosu": {
+      "duration_sec": 7.97,
+      "peak_memory_mb": 3814.9
+    },
+    "esik_secimi_port": {
+      "duration_sec": 3.195,
+      "peak_memory_mb": 4485.7
+    },
+    "esik_secimi_dos": {
+      "duration_sec": 1.443,
+      "peak_memory_mb": 4492.2
+    },
+    "parquet_kaydet": {
+      "duration_sec": 5.014,
+      "peak_memory_mb": 4583.1
+    },
+    "eda_pandas": {
+      "duration_sec": 5.435,
+      "peak_memory_mb": 1363.1,
+      "windows": 195118
+    },
+    "eda_spark_local1": {
+      "duration_sec": 65.537,
+      "peak_memory_mb": 945.2,
+      "windows": 195118
+    },
+    "eda_spark_local2": {
+      "duration_sec": 34.21,
+      "peak_memory_mb": 1466.4,
+      "windows": 195118
+    },
+    "eda_spark_local4": {
+      "duration_sec": 31.767,
+      "peak_memory_mb": 2411.2,
+      "windows": 195118
+    },
+    "eda_spark_local8": {
+      "duration_sec": 29.199,
+      "peak_memory_mb": 1669.2,
+      "windows": 195118
+    }
+  },
+  "esikler": {
+    "window": "1min",
+    "port_scan_distinct_ports": 500,
+    "conn_per_target": 2000
+  }
+}

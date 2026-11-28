@@ -1,0 +1,73 @@
+{
+  "motor": "flink",
+  "deney": 4,
+  "kosu": "ckpt1s",
+  "ayar": {
+    "mod": "canli",
+    "segment": "yogun",
+    "paralellik": 2,
+    "checkpoint_sn": 1,
+    "trigger_sn": 1,
+    "veri": "100",
+    "ad": "ckpt1s",
+    "hiz": 10000,
+    "sure": 120.0
+  },
+  "durum": "tamam",
+  "olaylar": [
+    {
+      "t_ms": 1795788608419,
+      "olay": "topic_sifirlandi"
+    },
+    {
+      "t_ms": 1795788613308,
+      "olay": "job_calisiyor",
+      "jid": "88d8d77ccea04d9b39b38b05e91c1933"
+    },
+    {
+      "t_ms": 1795788614322,
+      "olay": "producer_basladi"
+    },
+    {
+      "t_ms": 1795788735737,
+      "olay": "producer_bitti",
+      "gonderilen": 1200000,
+      "sure_sn": 120.0,
+      "ort_hiz": 10000,
+      "tur": 1,
+      "segment_kayit": 648039
+    },
+    {
+      "t_ms": 1795788735741,
+      "olay": "motor_yetisti",
+      "islenen": 1200000,
+      "gonderilen": 1200000,
+      "sure_sn": 0.0
+    }
+  ],
+  "jid": "88d8d77ccea04d9b39b38b05e91c1933",
+  "producer": {
+    "gonderilen": 1200000,
+    "sure_sn": 120.0,
+    "ort_hiz": 10000,
+    "tur": 1,
+    "segment_kayit": 648039
+  },
+  "yetisme_sn": 0.0,
+  "checkpoint_ozet": {
+    "restored": 0,
+    "total": 139,
+    "in_progress": 0,
+    "completed": 138,
+    "failed": 1
+  },
+  "flink_job": {
+    "state": "RUNNING",
+    "duration": 138577,
+    "start-time": 1795788612173
+  },
+  "alarm": {
+    "alerts.csv": 109,
+    "alerts_uncommitted.csv": 109
+  }
+}
