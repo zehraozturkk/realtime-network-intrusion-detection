@@ -1,0 +1,31 @@
+
+== küme: 1 worker ==
+  kume  2 çekirdek  veri 1×  onbellek=True   tekrar 1:   13.6 sn  (girdi partition: 11, pencere: 195,118)
+  kume  2 çekirdek  veri 1×  onbellek=True   tekrar 2:   14.3 sn  (girdi partition: 11, pencere: 195,118)
+
+== küme: 2 worker ==
+  kume  4 çekirdek  veri 2×  onbellek=True   tekrar 1:   16.6 sn  (girdi partition: 22, pencere: 195,118)
+  kume  4 çekirdek  veri 2×  onbellek=True   tekrar 2:   17.3 sn  (girdi partition: 22, pencere: 195,118)
+
+== küme: 4 worker ==
+  kume  8 çekirdek  veri 4×  onbellek=True   tekrar 1:   26.2 sn  (girdi partition: 44, pencere: 195,118)
+  kume  8 çekirdek  veri 4×  onbellek=True   tekrar 2:   26.8 sn  (girdi partition: 44, pencere: 195,118)
+
+== local: worker'lar kapatılıyor (çekirdekler driver'a kalsın) ==
+  local 2 çekirdek  veri 1×  onbellek=True   tekrar 1:   13.8 sn  (girdi partition: 11, pencere: 195,118)
+  local 2 çekirdek  veri 1×  onbellek=True   tekrar 2:   13.6 sn  (girdi partition: 11, pencere: 195,118)
+  local 4 çekirdek  veri 2×  onbellek=True   tekrar 1:   15.3 sn  (girdi partition: 22, pencere: 195,118)
+  local 4 çekirdek  veri 2×  onbellek=True   tekrar 2:   15.6 sn  (girdi partition: 22, pencere: 195,118)
+  local 8 çekirdek  veri 4×  onbellek=True   tekrar 1:   22.8 sn  (girdi partition: 44, pencere: 195,118)
+  local 8 çekirdek  veri 4×  onbellek=True   tekrar 2:   23.3 sn  (girdi partition: 44, pencere: 195,118)
+
+tur    çekirdek  veri  önbellek  medyan_sn  zayıf verim
+kume          2    1×      True       14.0        1.00
+kume          4    2×      True       17.0        0.82
+kume          8    4×      True       26.5        0.53
+local         2    1×      True       13.7        1.00
+local         4    2×      True       15.5        0.89
+local         8    4×      True       23.1        0.59
+
+Kaydedildi: results/kume_zayif.json
+Kümeyi kapatmak için: docker compose -f docker-compose.spark.yml down

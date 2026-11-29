@@ -1,0 +1,61 @@
+{
+  "tohum": 0,
+  "train": {
+    "0": 135073,
+    "2": 66,
+    "1": 9
+  },
+  "test": {
+    "0": 59714,
+    "2": 25,
+    "1": 10
+  },
+  "sonuclar": [
+    {
+      "model": "Kural (eşik 500 / 2000)",
+      "port_precision": 1.0,
+      "port_recall": 0.8,
+      "port_tp_fp_fn": "8/0/2",
+      "dos_precision": 1.0,
+      "dos_recall": 0.48,
+      "dos_tp_fp_fn": "12/0/13"
+    },
+    {
+      "model": "Karar ağacı (derinlik 4)",
+      "port_precision": 0.3,
+      "port_recall": 0.9,
+      "port_tp_fp_fn": "9/21/1",
+      "dos_precision": 0.02,
+      "dos_recall": 1.0,
+      "dos_tp_fp_fn": "25/1212/0"
+    },
+    {
+      "model": "Random Forest (50 ağaç)",
+      "port_precision": 0.692,
+      "port_recall": 0.9,
+      "port_tp_fp_fn": "9/4/1",
+      "dos_precision": 0.048,
+      "dos_recall": 1.0,
+      "dos_tp_fp_fn": "25/493/0"
+    }
+  ],
+  "paralellik_partition_sn": [
+    [
+      1,
+      2.38
+    ],
+    [
+      2,
+      1.52
+    ],
+    [
+      4,
+      1.02
+    ],
+    [
+      8,
+      0.88
+    ]
+  ],
+  "agac_sql": "CASE WHEN farkli_port <= 4.5 THEN CASE WHEN baglanti <= 42.5 THEN CASE WHEN hedef_baglanti <= 10.5 THEN 0 ELSE CASE WHEN farkli_hedef <= 1.5 THEN 2 ELSE 0 END END ELSE CASE WHEN farkli_port <= 2.5 THEN CASE WHEN farkli_port <= 0.5 THEN 0 ELSE 2 END ELSE 0 END END ELSE CASE WHEN farkli_hedef <= 1.5 THEN CASE WHEN hedef_baglanti <= 10.5 THEN 0 ELSE CASE WHEN syn_orani <= 2.538071065989848E-4 THEN 1 ELSE 0 END END ELSE 0 END END"
+}

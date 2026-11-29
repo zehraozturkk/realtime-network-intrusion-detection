@@ -1,0 +1,64 @@
+{
+  "motor": "spark",
+  "deney": 1,
+  "kosu": "hiz5000_p2",
+  "ayar": {
+    "mod": "canli",
+    "segment": "yogun",
+    "paralellik": 2,
+    "checkpoint_sn": 5,
+    "trigger_sn": 1,
+    "veri": "100",
+    "ad": "hiz5000_p2",
+    "hiz": 5000,
+    "sure": 90.0
+  },
+  "durum": "tamam",
+  "olaylar": [
+    {
+      "t_ms": 1795888285405,
+      "olay": "topic_sifirlandi"
+    },
+    {
+      "t_ms": 1795888285408,
+      "olay": "spark_baslatildi",
+      "pid": 47658
+    },
+    {
+      "t_ms": 1795888290452,
+      "olay": "spark_calisiyor"
+    },
+    {
+      "t_ms": 1795888291462,
+      "olay": "producer_basladi"
+    },
+    {
+      "t_ms": 1795888382481,
+      "olay": "producer_bitti",
+      "gonderilen": 450000,
+      "sure_sn": 90.0,
+      "ort_hiz": 5000,
+      "tur": 0,
+      "segment_kayit": 648039
+    },
+    {
+      "t_ms": 1795888385529,
+      "olay": "motor_yetisti",
+      "islenen": 450000,
+      "gonderilen": 450000,
+      "sure_sn": 3.05
+    }
+  ],
+  "producer": {
+    "gonderilen": 450000,
+    "sure_sn": 90.0,
+    "ort_hiz": 5000,
+    "tur": 0,
+    "segment_kayit": 648039
+  },
+  "yetisme_sn": 3.05,
+  "spark_batch": 92,
+  "alarm": {
+    "alerts.csv": 31
+  }
+}

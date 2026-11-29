@@ -1,0 +1,85 @@
+
+== küme: 1 worker ==
+ Container proje-spark-spark-worker-1 Running 
+ Container proje-spark-spark-master-1 Running 
+  kume  2 çekirdek  onbellek=False  tekrar 1:   20.6 sn  (girdi partition: 11, pencere: 195,118)
+  kume  2 çekirdek  onbellek=False  tekrar 2:   21.2 sn  (girdi partition: 11, pencere: 195,118)
+  kume  2 çekirdek  onbellek=True   tekrar 1:   13.5 sn  (girdi partition: 11, pencere: 195,118)
+  kume  2 çekirdek  onbellek=True   tekrar 2:   13.9 sn  (girdi partition: 11, pencere: 195,118)
+
+== küme: 2 worker ==
+ Container proje-spark-spark-master-1 Running 
+ Container proje-spark-spark-worker-1 Running 
+ Container proje-spark-spark-worker-2 Creating 
+ Container proje-spark-spark-worker-2 Created 
+ Container proje-spark-spark-worker-2 Starting 
+ Container proje-spark-spark-worker-2 Started 
+  kume  4 çekirdek  onbellek=False  tekrar 1:   14.2 sn  (girdi partition: 11, pencere: 195,118)
+  kume  4 çekirdek  onbellek=False  tekrar 2:   14.2 sn  (girdi partition: 11, pencere: 195,118)
+  kume  4 çekirdek  onbellek=True   tekrar 1:   11.7 sn  (girdi partition: 11, pencere: 195,118)
+  kume  4 çekirdek  onbellek=True   tekrar 2:   11.0 sn  (girdi partition: 11, pencere: 195,118)
+
+== küme: 4 worker ==
+ Container proje-spark-spark-master-1 Running 
+ Container proje-spark-spark-worker-1 Running 
+ Container proje-spark-spark-worker-2 Running 
+ Container proje-spark-spark-worker-4 Creating 
+ Container proje-spark-spark-worker-3 Creating 
+ Container proje-spark-spark-worker-3 Created 
+ Container proje-spark-spark-worker-4 Created 
+ Container proje-spark-spark-worker-3 Starting 
+ Container proje-spark-spark-worker-3 Started 
+ Container proje-spark-spark-worker-4 Starting 
+ Container proje-spark-spark-worker-4 Started 
+  kume  8 çekirdek  onbellek=False  tekrar 1:   14.6 sn  (girdi partition: 11, pencere: 195,118)
+  kume  8 çekirdek  onbellek=False  tekrar 2:   14.8 sn  (girdi partition: 11, pencere: 195,118)
+  kume  8 çekirdek  onbellek=True   tekrar 1:   13.1 sn  (girdi partition: 11, pencere: 195,118)
+  kume  8 çekirdek  onbellek=True   tekrar 2:   12.9 sn  (girdi partition: 11, pencere: 195,118)
+
+== local: worker'lar kapatılıyor (çekirdekler driver'a kalsın) ==
+ Container proje-spark-spark-master-1 Running 
+ Container proje-spark-spark-worker-1 Stopping 
+ Container proje-spark-spark-worker-3 Stopping 
+ Container proje-spark-spark-worker-4 Stopping 
+ Container proje-spark-spark-worker-2 Stopping 
+ Container proje-spark-spark-worker-2 Stopped 
+ Container proje-spark-spark-worker-2 Removing 
+ Container proje-spark-spark-worker-2 Removed 
+ Container proje-spark-spark-worker-4 Stopped 
+ Container proje-spark-spark-worker-4 Removing 
+ Container proje-spark-spark-worker-4 Removed 
+ Container proje-spark-spark-worker-3 Stopped 
+ Container proje-spark-spark-worker-3 Removing 
+ Container proje-spark-spark-worker-3 Removed 
+ Container proje-spark-spark-worker-1 Stopped 
+ Container proje-spark-spark-worker-1 Removing 
+ Container proje-spark-spark-worker-1 Removed 
+  local 2 çekirdek  onbellek=False  tekrar 1:   21.2 sn  (girdi partition: 11, pencere: 195,118)
+  local 2 çekirdek  onbellek=False  tekrar 2:   21.1 sn  (girdi partition: 11, pencere: 195,118)
+  local 2 çekirdek  onbellek=True   tekrar 1:   13.6 sn  (girdi partition: 11, pencere: 195,118)
+  local 2 çekirdek  onbellek=True   tekrar 2:   13.7 sn  (girdi partition: 11, pencere: 195,118)
+  local 4 çekirdek  onbellek=False  tekrar 1:   13.0 sn  (girdi partition: 11, pencere: 195,118)
+  local 4 çekirdek  onbellek=False  tekrar 2:   13.4 sn  (girdi partition: 11, pencere: 195,118)
+  local 4 çekirdek  onbellek=True   tekrar 1:   10.3 sn  (girdi partition: 11, pencere: 195,118)
+  local 4 çekirdek  onbellek=True   tekrar 2:   10.0 sn  (girdi partition: 11, pencere: 195,118)
+  local 8 çekirdek  onbellek=False  tekrar 1:   11.7 sn  (girdi partition: 11, pencere: 195,118)
+  local 8 çekirdek  onbellek=False  tekrar 2:   12.0 sn  (girdi partition: 11, pencere: 195,118)
+  local 8 çekirdek  onbellek=True   tekrar 1:    9.4 sn  (girdi partition: 11, pencere: 195,118)
+  local 8 çekirdek  onbellek=True   tekrar 2:    9.3 sn  (girdi partition: 11, pencere: 195,118)
+
+tur    çekirdek  önbellek  medyan_sn  hızlanma
+kume          2     False       20.9     1.00×
+kume          2      True       13.7     1.00×
+kume          4     False       14.2     1.47×
+kume          4      True       11.3     1.21×
+kume          8     False       14.7     1.42×
+kume          8      True       13.0     1.06×
+local         2     False       21.1     1.00×
+local         2      True       13.7     1.00×
+local         4     False       13.2     1.60×
+local         4      True       10.2     1.35×
+local         8     False       11.8     1.78×
+local         8      True        9.4     1.45×
+
+Kaydedildi: results/kume_benchmark.json
+Kümeyi kapatmak için: docker compose -f docker-compose.spark.yml down

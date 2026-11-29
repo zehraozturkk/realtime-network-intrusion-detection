@@ -1,0 +1,86 @@
+[
+  {
+    "tur": "kume",
+    "worker": 1,
+    "cekirdek": 2,
+    "kat": 1,
+    "onbellek": true,
+    "sureler": [
+      13.603,
+      14.335
+    ],
+    "medyan_sn": 13.97,
+    "girdi_partition": 11,
+    "pencere": 195118
+  },
+  {
+    "tur": "kume",
+    "worker": 2,
+    "cekirdek": 4,
+    "kat": 2,
+    "onbellek": true,
+    "sureler": [
+      16.6,
+      17.329
+    ],
+    "medyan_sn": 16.96,
+    "girdi_partition": 22,
+    "pencere": 195118
+  },
+  {
+    "tur": "kume",
+    "worker": 4,
+    "cekirdek": 8,
+    "kat": 4,
+    "onbellek": true,
+    "sureler": [
+      26.2,
+      26.824
+    ],
+    "medyan_sn": 26.51,
+    "girdi_partition": 44,
+    "pencere": 195118
+  },
+  {
+    "tur": "local",
+    "worker": 0,
+    "cekirdek": 2,
+    "kat": 1,
+    "onbellek": true,
+    "sureler": [
+      13.799,
+      13.636
+    ],
+    "medyan_sn": 13.72,
+    "girdi_partition": 11,
+    "pencere": 195118
+  },
+  {
+    "tur": "local",
+    "worker": 0,
+    "cekirdek": 4,
+    "kat": 2,
+    "onbellek": true,
+    "sureler": [
+      15.308,
+      15.614
+    ],
+    "medyan_sn": 15.46,
+    "girdi_partition": 22,
+    "pencere": 195118
+  },
+  {
+    "tur": "local",
+    "worker": 0,
+    "cekirdek": 8,
+    "kat": 4,
+    "onbellek": true,
+    "sureler": [
+      22.849,
+      23.327
+    ],
+    "medyan_sn": 23.09,
+    "girdi_partition": 44,
+    "pencere": 195118
+  }
+]

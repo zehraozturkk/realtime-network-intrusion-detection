@@ -3,60 +3,60 @@
   "dataset": "CIC-IDS2017 GeneratedLabelledFlows",
   "operations": {
     "okuma_tanim": {
-      "duration_sec": 2.015,
-      "peak_memory_mb": 679.6
+      "duration_sec": 1.163,
+      "peak_memory_mb": 630.3
     },
     "okuma_ve_sayma": {
-      "duration_sec": 8.29,
-      "peak_memory_mb": 2028.6
+      "duration_sec": 3.445,
+      "peak_memory_mb": 2065.5
     },
     "etiket_dagilimi": {
-      "duration_sec": 0.488,
-      "peak_memory_mb": 2052.4
+      "duration_sec": 0.235,
+      "peak_memory_mb": 2092.3
     },
     "pencere_tablosu_tanim": {
-      "duration_sec": 0.103,
-      "peak_memory_mb": 2385.6
+      "duration_sec": 0.036,
+      "peak_memory_mb": 2652.3
     },
     "pencere_tablosu": {
-      "duration_sec": 7.97,
-      "peak_memory_mb": 3814.9
+      "duration_sec": 2.392,
+      "peak_memory_mb": 2890.3
     },
     "esik_secimi_port": {
-      "duration_sec": 3.195,
-      "peak_memory_mb": 4485.7
+      "duration_sec": 1.288,
+      "peak_memory_mb": 3686.2
     },
     "esik_secimi_dos": {
-      "duration_sec": 1.443,
-      "peak_memory_mb": 4492.2
+      "duration_sec": 0.597,
+      "peak_memory_mb": 3691.2
     },
     "parquet_kaydet": {
-      "duration_sec": 5.014,
-      "peak_memory_mb": 4583.1
+      "duration_sec": 2.442,
+      "peak_memory_mb": 3745.7
     },
     "eda_pandas": {
-      "duration_sec": 5.435,
-      "peak_memory_mb": 1363.1,
+      "duration_sec": 3.023,
+      "peak_memory_mb": 1359.4,
       "windows": 195118
     },
     "eda_spark_local1": {
-      "duration_sec": 65.537,
-      "peak_memory_mb": 945.2,
+      "duration_sec": 22.885,
+      "peak_memory_mb": 1258.7,
       "windows": 195118
     },
     "eda_spark_local2": {
-      "duration_sec": 34.21,
-      "peak_memory_mb": 1466.4,
+      "duration_sec": 14.346,
+      "peak_memory_mb": 1628.5,
       "windows": 195118
     },
     "eda_spark_local4": {
-      "duration_sec": 31.767,
-      "peak_memory_mb": 2411.2,
+      "duration_sec": 11.457,
+      "peak_memory_mb": 2368.0,
       "windows": 195118
     },
     "eda_spark_local8": {
-      "duration_sec": 29.199,
-      "peak_memory_mb": 1669.2,
+      "duration_sec": 10.102,
+      "peak_memory_mb": 2251.7,
       "windows": 195118
     }
   },

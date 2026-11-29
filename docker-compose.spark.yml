@@ -1,0 +1,35 @@
+# Spark standalone kümesi: 1 master + N worker (her worker 2 çekirdek, 1,5 GB)
+# Ana docker-compose.yml'den AYRI bir proje (proje-spark): Flink/Kafka koşucusu bunu başlatmaz.
+#
+#   docker compose -f docker-compose.spark.yml up -d --scale spark-worker=2
+#   Master arayüzü: http://localhost:8090   Driver (job) arayüzü: http://localhost:4041
+#
+# Driver da master container'ında çalışır (spark-submit). Böylece driver ve executor'lar aynı
+# Python sürümünü kullanır ve executor'lar driver'a Docker ağı içinden ulaşır.
+# ./data tüm container'lara aynı yoldan bağlanır: gerçek kümedeki HDFS/S3 gibi ortak depolamanın yerine geçer.
+name: proje-spark
+
+x-spark-ortak: &spark-ortak
+  image: apache/spark:4.2.0-python3
+  volumes:
+    - ./data:/opt/proje/data:ro
+    - ./notebooks:/opt/proje/notebooks:ro
+    - ./results:/opt/proje/results
+
+services:
+  spark-master:
+    <<: *spark-ortak
+    hostname: spark-master
+    command: /opt/spark/bin/spark-class org.apache.spark.deploy.master.Master --host spark-master
+    ports:
+      - "8090:8080"   # master arayüzü (8080 başka servislerle çakışmasın)
+      - "4041:4040"   # driver arayüzü: job çalışırken stage/task/shuffle ayrıntıları
+
+  spark-worker:
+    <<: *spark-ortak
+    depends_on:
+      - spark-master
+    command: /opt/spark/bin/spark-class org.apache.spark.deploy.worker.Worker spark://spark-master:7077
+    environment:
+      SPARK_WORKER_CORES: "2"
+      SPARK_WORKER_MEMORY: "1500m"

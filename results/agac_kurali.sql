@@ -1,0 +1,2 @@
+-- 0=normal, 1=PORT_SCAN, 2=DOS
+CASE WHEN farkli_port <= 4.5 THEN CASE WHEN baglanti <= 42.5 THEN CASE WHEN hedef_baglanti <= 10.5 THEN 0 ELSE CASE WHEN farkli_hedef <= 1.5 THEN 2 ELSE 0 END END ELSE CASE WHEN farkli_port <= 2.5 THEN CASE WHEN farkli_port <= 0.5 THEN 0 ELSE 2 END ELSE 0 END END ELSE CASE WHEN farkli_hedef <= 1.5 THEN CASE WHEN hedef_baglanti <= 10.5 THEN 0 ELSE CASE WHEN syn_orani <= 2.538071065989848E-4 THEN 1 ELSE 0 END END ELSE 0 END END

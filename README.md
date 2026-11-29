@@ -37,14 +37,16 @@ Eşikler EDA'da etiketli veriden seçilir ve [results/esikler.json](results/esik
 | --- | --- |
 | [docker-compose.yml](docker-compose.yml) | Flink 2.2 (1 JobManager + 2 TaskManager × 4 slot) ve Kafka 3.9 (KRaft, tek broker) |
 | [reset_topics.sh](reset_topics.sh) | `flows`, `alerts` ve `alerts_spark` topic'lerini silip yeniden oluşturur |
-| [notebooks/01_spark_eda.ipynb](notebooks/01_spark_eda.ipynb) | Spark batch ile EDA, temizlik, eşik seçimi, parquet üretimi, pandas ile Spark kıyası |
+| [docker-compose.spark.yml](docker-compose.spark.yml) | Spark standalone kümesi (1 master + N worker × 2 çekirdek), ölçekleme benchmark'ı için ayrı proje |
+| [notebooks/01_spark_eda.ipynb](notebooks/01_spark_eda.ipynb) | Spark batch ile EDA, temizlik, eşik seçimi, parquet üretimi, pandas ile Spark kıyası, MLlib karar ağacı ile kural karşılaştırması |
 | [notebooks/eda_hat.py](notebooks/eda_hat.py) | EDA benchmark'ı için ayrı süreçte çalışan hat |
+| [notebooks/06_sonuclar.ipynb](notebooks/06_sonuclar.ipynb) | Deney çıktılarını Spark ile okuyup özetler, grafikleri `results/grafikler/` altına çizer |
 | [producer.py](producer.py) | Parquet'teki akışları belirli bir hızda Kafka'ya basar (trafik simülasyonu) |
 | [flink_jobs/detect.sql](flink_jobs/detect.sql) | Flink SQL tespit job'ı. `_kosu_*.sql` dosyaları her deney koşusunda kullanılan ayarların kaydıdır |
 | [spark_jobs/detect_spark.py](spark_jobs/detect_spark.py) | Aynı mantığın Spark Structured Streaming sürümü |
 | [alert_monitor.py](alert_monitor.py) | Alarm topic'ini dinler, her alarm için gecikmeyi CSV'ye yazar |
-| [experiments/](experiments/) | Deney koşucusu (`kosucu.py`), metrik toplayıcı, ortak yardımcılar, hızlı özet |
-| [results/](results/) | EDA çıktıları ve deney sonuçları (`deneyler/` tam koşular, `deneyler_hizli/` deneme koşuları) |
+| [experiments/](experiments/) | Deney koşucusu (`kosucu.py`), metrik toplayıcı, ortak yardımcılar, hızlı özet, küme ölçekleme benchmark'ı (`kume_benchmark.py`) |
+| [results/](results/) | EDA çıktıları ve deney sonuçları (`deneyler/` tam koşular, `deneyler_hizli/` deneme koşuları, `grafikler/` sonuç grafikleri, `kume_*.json` ölçekleme, `ml_karsilastirma.json` MLlib) |
 | [docs/](docs/) | Proje planı ve yapılan işlerin ayrıntılı açıklaması |
 | [jars/indir.sh](jars/indir.sh) | Flink Kafka SQL bağlayıcısını indirir |
 
@@ -117,6 +119,33 @@ python experiments/hizli_ozet.py                              # koşuların öze
 | 5 | Toparlanma | `temel` (hatasız) ve `olum` (60. sn'de işçi öldürülür) |
 
 Her koşu `results/deneyler/<motor>/d<no>/<koşu>/` altına `meta.json`, alarm CSV'leri ve motor metriklerini yazar. Ayrıntılar [docs/rapor_persembe_cuma.md](docs/rapor_persembe_cuma.md) dosyasında.
+
+### Spark kümesinde ölçekleme (batch EDA hattı)
+
+Aynı EDA hattı Docker'daki Spark standalone kümesinde 1 / 2 / 4 worker ile (yatay ölçekleme) ve tek JVM'de `local[2 / 4 / 8]` ile (dikey ölçekleme) koşulur. Ham CSV'ler `data/TrafficLabelling/` altında olmalı.
+
+```bash
+docker compose stop jobmanager taskmanager                    # CPU ve bellek ölçümü kirlenmesin
+docker compose -f docker-compose.spark.yml up -d
+python experiments/kume_benchmark.py                          # güçlü ölçekleme → results/kume_benchmark.json
+python experiments/kume_benchmark.py --zayif                  # zayıf ölçekleme → results/kume_zayif.json
+```
+
+### Sonuçlar ve grafikler
+
+```bash
+jupyter notebook notebooks/06_sonuclar.ipynb
+```
+
+| Deney | Grafik |
+| --- | --- |
+| Gecikme | ![](results/grafikler/d1_gecikme.png) |
+| Throughput | ![](results/grafikler/d2_throughput.png) |
+| Backpressure | ![](results/grafikler/d3_backpressure.png) |
+| Checkpoint | ![](results/grafikler/d4_checkpoint.png) |
+| Toparlanma | ![](results/grafikler/d5_toparlanma.png) |
+| Spark güçlü ölçekleme | ![](results/grafikler/eda_olcekleme.png) |
+| Spark zayıf ölçekleme | ![](results/grafikler/eda_zayif_olcekleme.png) |
 
 ## Ölçüm notları
 
