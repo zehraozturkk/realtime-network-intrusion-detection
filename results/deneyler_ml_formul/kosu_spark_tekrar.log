@@ -1,0 +1,52 @@
+04:31:14 === ml-spark-d3-rampa-p2 ===
+04:31:20 [ml-spark-d3-rampa-p2] topic_sifirlandi 
+04:31:20 [ml-spark-d3-rampa-p2] spark_baslatildi {'pid': 29113}
+04:31:25 [ml-spark-d3-rampa-p2] spark_calisiyor 
+04:31:26 [ml-spark-d3-rampa-p2] producer_basladi 
+04:36:09 [ml-spark-d3-rampa-p2] producer_bitti {'gonderilen': 80230000, 'sure_sn': 280.01, 'ort_hiz': 286524, 'tur': 123, 'segment_kayit': 648039}
+04:46:10 [ml-spark-d3-rampa-p2] motor_yetisti {'islenen': 60630814, 'gonderilen': 80230000, 'sure_sn': 600.47}
+04:46:27 === ml-spark-d3-rampa-p2: tamam | alarm {'alerts.csv': 1808} ===
+04:46:27 === ml-spark-d4-ckpt1s ===
+04:46:34 [ml-spark-d4-ckpt1s] topic_sifirlandi 
+04:46:34 [ml-spark-d4-ckpt1s] spark_baslatildi {'pid': 29625}
+04:46:39 [ml-spark-d4-ckpt1s] spark_calisiyor 
+04:46:40 [ml-spark-d4-ckpt1s] producer_basladi 
+04:48:43 [ml-spark-d4-ckpt1s] producer_bitti {'gonderilen': 1200000, 'sure_sn': 120.0, 'ort_hiz': 10000, 'tur': 1, 'segment_kayit': 648039}
+04:48:46 [ml-spark-d4-ckpt1s] motor_yetisti {'islenen': 1200000, 'gonderilen': 1200000, 'sure_sn': 2.57}
+04:49:02 === ml-spark-d4-ckpt1s: tamam | alarm {'alerts.csv': 100} ===
+04:49:02 === ml-spark-d4-ckpt5s ===
+04:49:08 [ml-spark-d4-ckpt5s] topic_sifirlandi 
+04:49:08 [ml-spark-d4-ckpt5s] spark_baslatildi {'pid': 29758}
+04:49:13 [ml-spark-d4-ckpt5s] spark_calisiyor 
+04:49:14 [ml-spark-d4-ckpt5s] producer_basladi 
+04:51:17 [ml-spark-d4-ckpt5s] producer_bitti {'gonderilen': 1200000, 'sure_sn': 120.0, 'ort_hiz': 10000, 'tur': 1, 'segment_kayit': 648039}
+04:51:22 [ml-spark-d4-ckpt5s] motor_yetisti {'islenen': 1200000, 'gonderilen': 1200000, 'sure_sn': 5.58}
+04:51:39 === ml-spark-d4-ckpt5s: tamam | alarm {'alerts.csv': 100} ===
+04:51:39 === ml-spark-d4-ckpt10s ===
+04:51:45 [ml-spark-d4-ckpt10s] topic_sifirlandi 
+04:51:45 [ml-spark-d4-ckpt10s] spark_baslatildi {'pid': 29876}
+04:51:50 [ml-spark-d4-ckpt10s] spark_calisiyor 
+04:51:51 [ml-spark-d4-ckpt10s] producer_basladi 
+04:53:54 [ml-spark-d4-ckpt10s] producer_bitti {'gonderilen': 1200000, 'sure_sn': 120.0, 'ort_hiz': 10000, 'tur': 1, 'segment_kayit': 648039}
+04:54:02 [ml-spark-d4-ckpt10s] motor_yetisti {'islenen': 1200000, 'gonderilen': 1200000, 'sure_sn': 8.61}
+04:54:34 === ml-spark-d4-ckpt10s: tamam | alarm {'alerts.csv': 100} ===
+04:54:34 === ml-spark-d5-temel ===
+04:54:40 [ml-spark-d5-temel] topic_sifirlandi 
+04:54:40 [ml-spark-d5-temel] spark_baslatildi {'pid': 30013}
+04:54:45 [ml-spark-d5-temel] spark_calisiyor 
+04:54:46 [ml-spark-d5-temel] producer_basladi 
+04:57:49 [ml-spark-d5-temel] producer_bitti {'gonderilen': 1800000, 'sure_sn': 180.0, 'ort_hiz': 10000, 'tur': 2, 'segment_kayit': 648039}
+04:57:52 [ml-spark-d5-temel] motor_yetisti {'islenen': 1800000, 'gonderilen': 1800000, 'sure_sn': 3.08}
+04:58:08 === ml-spark-d5-temel: tamam | alarm {'alerts.csv': 150} ===
+04:58:08 === ml-spark-d5-olum ===
+04:58:14 [ml-spark-d5-olum] topic_sifirlandi 
+04:58:14 [ml-spark-d5-olum] spark_baslatildi {'pid': 30163}
+04:58:20 [ml-spark-d5-olum] spark_calisiyor 
+04:58:21 [ml-spark-d5-olum] producer_basladi 
+04:59:21 [ml-spark-d5-olum] isci_olduruldu {'container': 'proje-spark-spark-worker-2', 'executor': '0'}
+04:59:21 [ml-spark-d5-olum] job_bozuldu {'kaynak': 'driver', 'executor': '0'}
+04:59:24 [ml-spark-d5-olum] job_toparlandi {'batch': 59}
+04:59:52 [ml-spark-d5-olum] isci_geri_baslatildi {'container': 'proje-spark-spark-worker-2'}
+05:01:23 [ml-spark-d5-olum] producer_bitti {'gonderilen': 1800000, 'sure_sn': 180.0, 'ort_hiz': 10000, 'tur': 2, 'segment_kayit': 648039}
+05:01:40 === ml-spark-d5-olum: tamam | alarm {'alerts.csv': 150} ===
+BITTI 05:01

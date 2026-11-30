@@ -1,0 +1,208 @@
+23:10:41 === ml-flink-d1-hiz1000-p1 ===
+23:10:47 [ml-flink-d1-hiz1000-p1] topic_sifirlandi 
+23:10:53 [ml-flink-d1-hiz1000-p1] job_calisiyor {'jid': '7cc3b344ccc2be2c39480adc4a489120'}
+23:10:54 [ml-flink-d1-hiz1000-p1] producer_basladi 
+23:13:27 [ml-flink-d1-hiz1000-p1] producer_bitti {'gonderilen': 150000, 'sure_sn': 150.0, 'ort_hiz': 1000, 'tur': 0, 'segment_kayit': 648039}
+23:13:28 [ml-flink-d1-hiz1000-p1] motor_yetisti {'islenen': 150000, 'gonderilen': 150000, 'sure_sn': 1.03}
+23:13:46 === ml-flink-d1-hiz1000-p1: tamam | alarm {'alerts.csv': 9, 'alerts_uncommitted.csv': 9} ===
+23:13:46 === ml-flink-d1-hiz1000-p2 ===
+23:13:52 [ml-flink-d1-hiz1000-p2] topic_sifirlandi 
+23:13:58 [ml-flink-d1-hiz1000-p2] job_calisiyor {'jid': '320aa082d4de75948004a9b1b3b5805d'}
+23:13:59 [ml-flink-d1-hiz1000-p2] producer_basladi 
+23:16:32 [ml-flink-d1-hiz1000-p2] producer_bitti {'gonderilen': 150000, 'sure_sn': 150.0, 'ort_hiz': 1000, 'tur': 0, 'segment_kayit': 648039}
+23:16:32 [ml-flink-d1-hiz1000-p2] motor_yetisti {'islenen': 150000, 'gonderilen': 150000, 'sure_sn': 0.53}
+23:16:49 === ml-flink-d1-hiz1000-p2: tamam | alarm {'alerts.csv': 9, 'alerts_uncommitted.csv': 9} ===
+23:16:49 === ml-flink-d1-hiz1000-p4 ===
+23:16:55 [ml-flink-d1-hiz1000-p4] topic_sifirlandi 
+23:17:01 [ml-flink-d1-hiz1000-p4] job_calisiyor {'jid': '9f81785c22f55d17ad6d44dbe0eed877'}
+23:17:02 [ml-flink-d1-hiz1000-p4] producer_basladi 
+23:19:35 [ml-flink-d1-hiz1000-p4] producer_bitti {'gonderilen': 150000, 'sure_sn': 150.0, 'ort_hiz': 1000, 'tur': 0, 'segment_kayit': 648039}
+23:19:36 [ml-flink-d1-hiz1000-p4] motor_yetisti {'islenen': 150000, 'gonderilen': 150000, 'sure_sn': 1.04}
+23:19:51 === ml-flink-d1-hiz1000-p4: tamam | alarm {'alerts.csv': 9, 'alerts_uncommitted.csv': 9} ===
+23:19:51 === ml-flink-d1-hiz5000-p1 ===
+23:19:57 [ml-flink-d1-hiz5000-p1] topic_sifirlandi 
+23:20:03 [ml-flink-d1-hiz5000-p1] job_calisiyor {'jid': '692a41b33c502cdb556fa8b54ec242af'}
+23:20:04 [ml-flink-d1-hiz5000-p1] producer_basladi 
+23:21:37 [ml-flink-d1-hiz5000-p1] producer_bitti {'gonderilen': 450000, 'sure_sn': 90.0, 'ort_hiz': 5000, 'tur': 0, 'segment_kayit': 648039}
+23:21:38 [ml-flink-d1-hiz5000-p1] motor_yetisti {'islenen': 450000, 'gonderilen': 450000, 'sure_sn': 0.52}
+23:21:53 === ml-flink-d1-hiz5000-p1: tamam | alarm {'alerts.csv': 32, 'alerts_uncommitted.csv': 32} ===
+23:21:53 === ml-flink-d1-hiz5000-p2 ===
+23:21:59 [ml-flink-d1-hiz5000-p2] topic_sifirlandi 
+23:22:05 [ml-flink-d1-hiz5000-p2] job_calisiyor {'jid': '7d830f1b14599eb2220279059304c32b'}
+23:22:06 [ml-flink-d1-hiz5000-p2] producer_basladi 
+23:23:39 [ml-flink-d1-hiz5000-p2] producer_bitti {'gonderilen': 450000, 'sure_sn': 90.0, 'ort_hiz': 5000, 'tur': 0, 'segment_kayit': 648039}
+23:23:40 [ml-flink-d1-hiz5000-p2] motor_yetisti {'islenen': 450000, 'gonderilen': 450000, 'sure_sn': 1.03}
+23:23:58 === ml-flink-d1-hiz5000-p2: tamam | alarm {'alerts.csv': 32, 'alerts_uncommitted.csv': 32} ===
+23:23:58 === ml-flink-d1-hiz5000-p4 ===
+23:24:04 [ml-flink-d1-hiz5000-p4] topic_sifirlandi 
+23:24:11 [ml-flink-d1-hiz5000-p4] job_calisiyor {'jid': 'c8d376ac742e4d5cecd189f951b2d8ae'}
+23:24:12 [ml-flink-d1-hiz5000-p4] producer_basladi 
+23:25:45 [ml-flink-d1-hiz5000-p4] producer_bitti {'gonderilen': 450000, 'sure_sn': 90.0, 'ort_hiz': 5000, 'tur': 0, 'segment_kayit': 648039}
+23:25:46 [ml-flink-d1-hiz5000-p4] motor_yetisti {'islenen': 450000, 'gonderilen': 450000, 'sure_sn': 1.03}
+23:26:05 === ml-flink-d1-hiz5000-p4: tamam | alarm {'alerts.csv': 32, 'alerts_uncommitted.csv': 32} ===
+23:26:05 === ml-flink-d1-hiz20000-p1 ===
+23:26:10 [ml-flink-d1-hiz20000-p1] topic_sifirlandi 
+23:26:16 [ml-flink-d1-hiz20000-p1] job_calisiyor {'jid': '3bc9a10f4b8ba033092f8da041ed6be0'}
+23:26:17 [ml-flink-d1-hiz20000-p1] producer_basladi 
+23:27:50 [ml-flink-d1-hiz20000-p1] producer_bitti {'gonderilen': 1800000, 'sure_sn': 90.0, 'ort_hiz': 20000, 'tur': 2, 'segment_kayit': 648039}
+23:27:50 [ml-flink-d1-hiz20000-p1] motor_yetisti {'islenen': 1800000, 'gonderilen': 1800000, 'sure_sn': 0.52}
+23:28:06 === ml-flink-d1-hiz20000-p1: tamam | alarm {'alerts.csv': 150, 'alerts_uncommitted.csv': 150} ===
+23:28:06 === ml-flink-d1-hiz20000-p2 ===
+23:28:12 [ml-flink-d1-hiz20000-p2] topic_sifirlandi 
+23:28:18 [ml-flink-d1-hiz20000-p2] job_calisiyor {'jid': '3348d3965fd0bd1b958a7e9a535b080e'}
+23:28:19 [ml-flink-d1-hiz20000-p2] producer_basladi 
+23:29:52 [ml-flink-d1-hiz20000-p2] producer_bitti {'gonderilen': 1800000, 'sure_sn': 90.0, 'ort_hiz': 20000, 'tur': 2, 'segment_kayit': 648039}
+23:29:53 [ml-flink-d1-hiz20000-p2] motor_yetisti {'islenen': 1800000, 'gonderilen': 1800000, 'sure_sn': 0.52}
+23:30:08 === ml-flink-d1-hiz20000-p2: tamam | alarm {'alerts.csv': 150, 'alerts_uncommitted.csv': 150} ===
+23:30:08 === ml-flink-d1-hiz20000-p4 ===
+23:30:14 [ml-flink-d1-hiz20000-p4] topic_sifirlandi 
+23:30:20 [ml-flink-d1-hiz20000-p4] job_calisiyor {'jid': '514c36ebef1cd5330cbbb6309622fdb4'}
+23:30:21 [ml-flink-d1-hiz20000-p4] producer_basladi 
+23:31:54 [ml-flink-d1-hiz20000-p4] producer_bitti {'gonderilen': 1800000, 'sure_sn': 90.0, 'ort_hiz': 20000, 'tur': 2, 'segment_kayit': 648039}
+23:31:55 [ml-flink-d1-hiz20000-p4] motor_yetisti {'islenen': 1800000, 'gonderilen': 1800000, 'sure_sn': 1.03}
+23:32:13 === ml-flink-d1-hiz20000-p4: tamam | alarm {'alerts.csv': 150, 'alerts_uncommitted.csv': 150} ===
+23:32:13 === ml-flink-d1-hiz50000-p1 ===
+23:32:19 [ml-flink-d1-hiz50000-p1] topic_sifirlandi 
+23:32:25 [ml-flink-d1-hiz50000-p1] job_calisiyor {'jid': 'f0ed47795e43cc1b779c7a2a3d97e1b4'}
+23:32:26 [ml-flink-d1-hiz50000-p1] producer_basladi 
+23:33:59 [ml-flink-d1-hiz50000-p1] producer_bitti {'gonderilen': 4500000, 'sure_sn': 90.0, 'ort_hiz': 50000, 'tur': 6, 'segment_kayit': 648039}
+23:34:00 [ml-flink-d1-hiz50000-p1] motor_yetisti {'islenen': 4500000, 'gonderilen': 4500000, 'sure_sn': 1.04}
+23:34:16 === ml-flink-d1-hiz50000-p1: tamam | alarm {'alerts.csv': 387, 'alerts_uncommitted.csv': 387} ===
+23:34:16 === ml-flink-d1-hiz50000-p2 ===
+23:34:22 [ml-flink-d1-hiz50000-p2] topic_sifirlandi 
+23:34:28 [ml-flink-d1-hiz50000-p2] job_calisiyor {'jid': 'da78ae19eced7e5cf4dda4942919dcf6'}
+23:34:29 [ml-flink-d1-hiz50000-p2] producer_basladi 
+23:36:02 [ml-flink-d1-hiz50000-p2] producer_bitti {'gonderilen': 4500000, 'sure_sn': 90.0, 'ort_hiz': 49999, 'tur': 6, 'segment_kayit': 648039}
+23:36:03 [ml-flink-d1-hiz50000-p2] motor_yetisti {'islenen': 4500000, 'gonderilen': 4500000, 'sure_sn': 0.51}
+23:36:19 === ml-flink-d1-hiz50000-p2: tamam | alarm {'alerts.csv': 387, 'alerts_uncommitted.csv': 387} ===
+23:36:19 === ml-flink-d1-hiz50000-p4 ===
+23:36:25 [ml-flink-d1-hiz50000-p4] topic_sifirlandi 
+23:36:30 [ml-flink-d1-hiz50000-p4] job_calisiyor {'jid': '46a7b3aebf90a71b68a5aa2af6ab4493'}
+23:36:31 [ml-flink-d1-hiz50000-p4] producer_basladi 
+23:38:04 [ml-flink-d1-hiz50000-p4] producer_bitti {'gonderilen': 4500000, 'sure_sn': 90.0, 'ort_hiz': 50000, 'tur': 6, 'segment_kayit': 648039}
+23:38:05 [ml-flink-d1-hiz50000-p4] motor_yetisti {'islenen': 4500000, 'gonderilen': 4500000, 'sure_sn': 1.03}
+23:38:21 === ml-flink-d1-hiz50000-p4: tamam | alarm {'alerts.csv': 387, 'alerts_uncommitted.csv': 387} ===
+23:38:21 === ml-flink-d2-veri25-p1 ===
+23:38:27 [ml-flink-d2-veri25-p1] topic_sifirlandi 
+23:38:30 [ml-flink-d2-veri25-p1] veri_yuklendi {'kayit': 707248}
+23:38:36 [ml-flink-d2-veri25-p1] job_calisiyor {'jid': '1410b8be4b12c5c276605e94e1c988cb'}
+23:38:37 [ml-flink-d2-veri25-p1] isleme_basladi 
+23:38:39 [ml-flink-d2-veri25-p1] hepsi_islendi {'hedef': 707248, 'isleme_sn': 3.671, 'is_hizi': 192658}
+23:38:49 iptal hatası: HTTP Error 409: Conflict
+23:38:49 === ml-flink-d2-veri25-p1: tamam | alarm {'alerts.csv': 79, 'alerts_uncommitted.csv': 79} ===
+23:38:49 === ml-flink-d2-veri25-p2 ===
+23:38:55 [ml-flink-d2-veri25-p2] topic_sifirlandi 
+23:38:58 [ml-flink-d2-veri25-p2] veri_yuklendi {'kayit': 707248}
+23:39:04 [ml-flink-d2-veri25-p2] job_calisiyor {'jid': '4b9f212fdf9e550c70f10f7007f9fc1e'}
+23:39:05 [ml-flink-d2-veri25-p2] isleme_basladi 
+23:39:07 [ml-flink-d2-veri25-p2] hepsi_islendi {'hedef': 707248, 'isleme_sn': 2.764, 'is_hizi': 255878}
+23:39:17 iptal hatası: HTTP Error 409: Conflict
+23:39:17 === ml-flink-d2-veri25-p2: tamam | alarm {'alerts.csv': 79, 'alerts_uncommitted.csv': 79} ===
+23:39:17 === ml-flink-d2-veri25-p4 ===
+23:39:23 [ml-flink-d2-veri25-p4] topic_sifirlandi 
+23:39:25 [ml-flink-d2-veri25-p4] veri_yuklendi {'kayit': 707248}
+23:39:31 [ml-flink-d2-veri25-p4] job_calisiyor {'jid': '5a946ed5624d6957a7d21ea7e748f1ac'}
+23:39:32 [ml-flink-d2-veri25-p4] isleme_basladi 
+23:39:34 [ml-flink-d2-veri25-p4] hepsi_islendi {'hedef': 707248, 'isleme_sn': 2.623, 'is_hizi': 269633}
+23:39:44 iptal hatası: HTTP Error 409: Conflict
+23:39:44 === ml-flink-d2-veri25-p4: tamam | alarm {'alerts.csv': 79, 'alerts_uncommitted.csv': 79} ===
+23:39:44 === ml-flink-d2-veri25-p8 ===
+23:39:50 [ml-flink-d2-veri25-p8] topic_sifirlandi 
+23:39:53 [ml-flink-d2-veri25-p8] veri_yuklendi {'kayit': 707248}
+23:40:02 [ml-flink-d2-veri25-p8] job_calisiyor {'jid': '8f7abdb713a9bae23f04b5dda3b1b3e5'}
+23:40:03 [ml-flink-d2-veri25-p8] isleme_basladi 
+23:40:05 [ml-flink-d2-veri25-p8] hepsi_islendi {'hedef': 707248, 'isleme_sn': 5.045, 'is_hizi': 140188}
+23:40:15 iptal hatası: HTTP Error 409: Conflict
+23:40:15 === ml-flink-d2-veri25-p8: tamam | alarm {'alerts.csv': 79, 'alerts_uncommitted.csv': 79} ===
+23:40:15 === ml-flink-d2-veri100-p1 ===
+23:40:21 [ml-flink-d2-veri100-p1] topic_sifirlandi 
+23:40:31 [ml-flink-d2-veri100-p1] veri_yuklendi {'kayit': 2827876}
+23:40:36 [ml-flink-d2-veri100-p1] job_calisiyor {'jid': '65d4debc6b10c098797daf10c89315f0'}
+23:40:37 [ml-flink-d2-veri100-p1] isleme_basladi 
+23:40:49 [ml-flink-d2-veri100-p1] hepsi_islendi {'hedef': 2827876, 'isleme_sn': 12.306, 'is_hizi': 229797}
+23:40:59 iptal hatası: HTTP Error 409: Conflict
+23:40:59 === ml-flink-d2-veri100-p1: tamam | alarm {'alerts.csv': 111, 'alerts_uncommitted.csv': 111} ===
+23:40:59 === ml-flink-d2-veri100-p2 ===
+23:41:05 [ml-flink-d2-veri100-p2] topic_sifirlandi 
+23:41:14 [ml-flink-d2-veri100-p2] veri_yuklendi {'kayit': 2827876}
+23:41:20 [ml-flink-d2-veri100-p2] job_calisiyor {'jid': '95d19ce009972303c13e5cecb01b9cf8'}
+23:41:21 [ml-flink-d2-veri100-p2] isleme_basladi 
+23:41:30 [ml-flink-d2-veri100-p2] hepsi_islendi {'hedef': 2827876, 'isleme_sn': 8.612, 'is_hizi': 328365}
+23:41:40 iptal hatası: HTTP Error 409: Conflict
+23:41:40 === ml-flink-d2-veri100-p2: tamam | alarm {'alerts.csv': 111, 'alerts_uncommitted.csv': 111} ===
+23:41:40 === ml-flink-d2-veri100-p4 ===
+23:41:46 [ml-flink-d2-veri100-p4] topic_sifirlandi 
+23:41:55 [ml-flink-d2-veri100-p4] veri_yuklendi {'kayit': 2827876}
+23:42:01 [ml-flink-d2-veri100-p4] job_calisiyor {'jid': '9e494626673a191bd56b43f89628f8d4'}
+23:42:02 [ml-flink-d2-veri100-p4] isleme_basladi 
+23:42:10 [ml-flink-d2-veri100-p4] hepsi_islendi {'hedef': 2827876, 'isleme_sn': 7.66, 'is_hizi': 369174}
+23:42:20 iptal hatası: HTTP Error 409: Conflict
+23:42:20 === ml-flink-d2-veri100-p4: tamam | alarm {'alerts.csv': 111, 'alerts_uncommitted.csv': 111} ===
+23:42:20 === ml-flink-d2-veri100-p8 ===
+23:42:26 [ml-flink-d2-veri100-p8] topic_sifirlandi 
+23:42:35 [ml-flink-d2-veri100-p8] veri_yuklendi {'kayit': 2827876}
+23:42:41 [ml-flink-d2-veri100-p8] job_calisiyor {'jid': '70efcc0ad799e455256a9c6788e2a04c'}
+23:42:42 [ml-flink-d2-veri100-p8] isleme_basladi 
+23:42:50 [ml-flink-d2-veri100-p8] hepsi_islendi {'hedef': 2827876, 'isleme_sn': 7.905, 'is_hizi': 357733}
+23:43:00 iptal hatası: HTTP Error 409: Conflict
+23:43:00 === ml-flink-d2-veri100-p8: tamam | alarm {'alerts.csv': 111, 'alerts_uncommitted.csv': 111} ===
+23:43:00 === ml-flink-d3-rampa-p2 ===
+23:43:06 [ml-flink-d3-rampa-p2] topic_sifirlandi 
+23:43:12 [ml-flink-d3-rampa-p2] job_calisiyor {'jid': '814eda71bee83399360891976fbcfb91'}
+23:43:13 [ml-flink-d3-rampa-p2] producer_basladi 
+23:47:56 [ml-flink-d3-rampa-p2] producer_bitti {'gonderilen': 67925000, 'sure_sn': 280.01, 'ort_hiz': 242579, 'tur': 104, 'segment_kayit': 648039}
+23:57:56 [ml-flink-d3-rampa-p2] motor_yetisti {'islenen': 1252104, 'gonderilen': 67925000, 'sure_sn': 600.23}
+23:58:13 === ml-flink-d3-rampa-p2: tamam | alarm {'alerts.csv': 4493, 'alerts_uncommitted.csv': 5015} ===
+23:58:13 === ml-flink-d3-rampa-p2-zincirsiz ===
+23:58:19 [ml-flink-d3-rampa-p2-zincirsiz] topic_sifirlandi 
+23:58:26 [ml-flink-d3-rampa-p2-zincirsiz] job_calisiyor {'jid': 'caef9206d2a996483645094e3f87ce66'}
+23:58:27 [ml-flink-d3-rampa-p2-zincirsiz] producer_basladi 
+00:03:10 [ml-flink-d3-rampa-p2-zincirsiz] producer_bitti {'gonderilen': 68165000, 'sure_sn': 280.01, 'ort_hiz': 243438, 'tur': 105, 'segment_kayit': 648039}
+00:13:10 [ml-flink-d3-rampa-p2-zincirsiz] motor_yetisti {'islenen': 6948625, 'gonderilen': 68165000, 'sure_sn': 600.18}
+00:13:37 === ml-flink-d3-rampa-p2-zincirsiz: tamam | alarm {'alerts.csv': 3306, 'alerts_uncommitted.csv': 3391} ===
+00:13:37 === ml-flink-d4-ckpt1s ===
+00:13:37 Flink kümesi eksik, container'lar başlatılıyor...
+00:14:09 [ml-flink-d4-ckpt1s] topic_sifirlandi 
+00:14:15 [ml-flink-d4-ckpt1s] job_calisiyor {'jid': 'ef2468bbddb8195756b0cf2676047c46'}
+00:14:16 [ml-flink-d4-ckpt1s] producer_basladi 
+00:16:20 [ml-flink-d4-ckpt1s] producer_bitti {'gonderilen': 1200000, 'sure_sn': 120.0, 'ort_hiz': 10000, 'tur': 1, 'segment_kayit': 648039}
+00:16:20 [ml-flink-d4-ckpt1s] motor_yetisti {'islenen': 1200000, 'gonderilen': 1200000, 'sure_sn': 0.01}
+00:16:37 === ml-flink-d4-ckpt1s: tamam | alarm {'alerts.csv': 100, 'alerts_uncommitted.csv': 100} ===
+00:16:37 === ml-flink-d4-ckpt5s ===
+00:16:43 [ml-flink-d4-ckpt5s] topic_sifirlandi 
+00:16:49 [ml-flink-d4-ckpt5s] job_calisiyor {'jid': '65841a0279296299a063eecfdb47d093'}
+00:16:50 [ml-flink-d4-ckpt5s] producer_basladi 
+00:18:53 [ml-flink-d4-ckpt5s] producer_bitti {'gonderilen': 1200000, 'sure_sn': 120.0, 'ort_hiz': 10000, 'tur': 1, 'segment_kayit': 648039}
+00:18:54 [ml-flink-d4-ckpt5s] motor_yetisti {'islenen': 1200000, 'gonderilen': 1200000, 'sure_sn': 0.51}
+00:19:10 === ml-flink-d4-ckpt5s: tamam | alarm {'alerts.csv': 100, 'alerts_uncommitted.csv': 100} ===
+00:19:10 === ml-flink-d4-ckpt10s ===
+00:19:16 [ml-flink-d4-ckpt10s] topic_sifirlandi 
+00:19:21 [ml-flink-d4-ckpt10s] job_calisiyor {'jid': '6b8c4e47b3da5f38840e4f284ea027a7'}
+00:19:22 [ml-flink-d4-ckpt10s] producer_basladi 
+00:21:25 [ml-flink-d4-ckpt10s] producer_bitti {'gonderilen': 1200000, 'sure_sn': 120.0, 'ort_hiz': 10000, 'tur': 1, 'segment_kayit': 648039}
+00:21:26 [ml-flink-d4-ckpt10s] motor_yetisti {'islenen': 1200000, 'gonderilen': 1200000, 'sure_sn': 1.04}
+00:21:58 === ml-flink-d4-ckpt10s: tamam | alarm {'alerts.csv': 100, 'alerts_uncommitted.csv': 100} ===
+00:21:58 === ml-flink-d5-temel ===
+00:22:04 [ml-flink-d5-temel] topic_sifirlandi 
+00:22:09 [ml-flink-d5-temel] job_calisiyor {'jid': '06f189c964637c75cc86fd702fc7d7b3'}
+00:22:10 [ml-flink-d5-temel] producer_basladi 
+00:25:13 [ml-flink-d5-temel] producer_bitti {'gonderilen': 1800000, 'sure_sn': 180.0, 'ort_hiz': 10000, 'tur': 2, 'segment_kayit': 648039}
+00:25:13 [ml-flink-d5-temel] motor_yetisti {'islenen': 1800000, 'gonderilen': 1800000, 'sure_sn': 0.53}
+00:25:30 === ml-flink-d5-temel: tamam | alarm {'alerts.csv': 150, 'alerts_uncommitted.csv': 150} ===
+00:25:30 === ml-flink-d5-olum ===
+00:25:36 [ml-flink-d5-olum] topic_sifirlandi 
+00:25:42 [ml-flink-d5-olum] job_calisiyor {'jid': '512790e7811aba778ba05c3d95c13d04'}
+00:25:43 [ml-flink-d5-olum] producer_basladi 
+00:26:43 [ml-flink-d5-olum] isci_olduruldu {'container': 'proje-taskmanager-1'}
+00:26:55 fark etme 9.0 sn, toparlanma 10.0 sn
+00:27:13 [ml-flink-d5-olum] checkpointten_donus {'checkpoint_id': 12, 'restore_ms': 1795987613400}
+00:27:13 [ml-flink-d5-olum] isci_geri_baslatildi {'container': 'proje-taskmanager-1'}
+00:28:45 [ml-flink-d5-olum] producer_bitti {'gonderilen': 1800000, 'sure_sn': 180.0, 'ort_hiz': 10000, 'tur': 2, 'segment_kayit': 648039}
+00:29:04 === ml-flink-d5-olum: tamam | alarm {'alerts.csv': 150, 'alerts_uncommitted.csv': 155} ===
+FLINK BITTI 00:29 kod=0
+ Container proje-taskmanager-2 Stopping 
+ Container proje-taskmanager-1 Stopping 
+ Container proje-taskmanager-1 Stopped 
+ Container proje-taskmanager-2 Stopped 
+ Container proje-jobmanager-1 Stopping 
+ Container proje-jobmanager-1 Stopped 

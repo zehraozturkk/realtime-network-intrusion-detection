@@ -1,12 +1,19 @@
-# Spark standalone kümesi: 1 master + N worker (her worker 2 çekirdek, 1,5 GB)
-# Ana docker-compose.yml'den AYRI bir proje (proje-spark): Flink/Kafka koşucusu bunu başlatmaz.
+# Spark standalone kümesi: 1 master + N worker
+# Ana docker-compose.yml'den AYRI bir proje (proje-spark). Kafka'ya ulaşmak için ana projenin ağına (proje_default)
+# da bağlanır, bu yüzden önce `docker compose up -d kafka` (ya da ana proje) bir kez çalışmış olmalı.
 #
-#   docker compose -f docker-compose.spark.yml up -d --scale spark-worker=2
+# İki kullanım:
+#   Batch EDA ölçekleme (kume_benchmark.py)  : worker başına 2 çekirdek, 1,5 GB (varsayılan)
+#       docker compose -f docker-compose.spark.yml up -d --scale spark-worker=2
+#   Streaming deneyleri (kosucu.py --motor spark): Flink'le aynı kaynak → 2 worker × 4 çekirdek × 2,5 GB
+#       SPARK_WORKER_CORES=4 SPARK_WORKER_MEMORY=2560m docker compose -f docker-compose.spark.yml up -d --scale spark-worker=2
+#       (koşucu bunu kendisi yapar)
 #   Master arayüzü: http://localhost:8090   Driver (job) arayüzü: http://localhost:4041
 #
-# Driver da master container'ında çalışır (spark-submit). Böylece driver ve executor'lar aynı
+# Driver da master container'ında çalışır (spark-submit, client modu). Böylece driver ve executor'lar aynı
 # Python sürümünü kullanır ve executor'lar driver'a Docker ağı içinden ulaşır.
-# ./data tüm container'lara aynı yoldan bağlanır: gerçek kümedeki HDFS/S3 gibi ortak depolamanın yerine geçer.
+# Proje klasörleri bütün container'lara aynı yoldan (/opt/proje/...) bağlanır: gerçek kümedeki HDFS/S3 gibi
+# ortak depolamanın yerine geçer. Streaming checkpoint'i ve state store'u da buraya yazılır.
 name: proje-spark
 
 x-spark-ortak: &spark-ortak
@@ -15,6 +22,12 @@ x-spark-ortak: &spark-ortak
     - ./data:/opt/proje/data:ro
     - ./notebooks:/opt/proje/notebooks:ro
     - ./results:/opt/proje/results
+    - ./spark_jobs:/opt/proje/spark_jobs:ro
+    - ./checkpoints:/opt/proje/checkpoints
+    - ./jars/spark:/opt/proje/jars:ro
+  networks:
+    - default
+    - kafka_agi
 
 services:
   spark-master:
@@ -24,6 +37,7 @@ services:
     ports:
       - "8090:8080"   # master arayüzü (8080 başka servislerle çakışmasın)
       - "4041:4040"   # driver arayüzü: job çalışırken stage/task/shuffle ayrıntıları
+      - "15002:15002" # Spark Connect: notebooks/02_spark_kume_adim_adim.ipynb buradan bağlanır
 
   spark-worker:
     <<: *spark-ortak
@@ -31,5 +45,10 @@ services:
       - spark-master
     command: /opt/spark/bin/spark-class org.apache.spark.deploy.worker.Worker spark://spark-master:7077
     environment:
-      SPARK_WORKER_CORES: "2"
-      SPARK_WORKER_MEMORY: "1500m"
+      SPARK_WORKER_CORES: "${SPARK_WORKER_CORES:-2}"
+      SPARK_WORKER_MEMORY: "${SPARK_WORKER_MEMORY:-1500m}"
+
+networks:
+  kafka_agi:
+    external: true
+    name: proje_default

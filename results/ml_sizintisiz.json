@@ -1,0 +1,2728 @@
+{
+ "ozellikler": [
+  "n_akis",
+  "farkli_port",
+  "farkli_hedef",
+  "hedef_baglanti",
+  "farkli_kaynak_port",
+  "syn_orani",
+  "rst_orani",
+  "fin_orani",
+  "cevapsiz_orani",
+  "kucuk_akis_orani",
+  "ort_sure_sn",
+  "maks_sure_sn",
+  "ort_iat_sn",
+  "ort_fwd_paket",
+  "ort_bwd_paket",
+  "ort_fwd_bayt",
+  "ort_bwd_bayt",
+  "ort_paket_boyu"
+ ],
+ "blok_dk": 10,
+ "embargo_dk": 2,
+ "on_filtre": 10,
+ "min_precision": 0.9,
+ "katlar": {
+  "y_dos_kat0": {
+   "hedef": "y_dos",
+   "test_kat": 0,
+   "filtreden_kacan_pozitif": 0,
+   "train_n": 15378,
+   "train_poz": 49,
+   "test_n": 4004,
+   "test_poz": 30,
+   "izgara": [
+    {
+     "ad": "LR C=0.001",
+     "agirlikli": false,
+     "train_pr_auc": 0.9451,
+     "oof_pr_auc": 0.8254
+    },
+    {
+     "ad": "LR C=0.001",
+     "agirlikli": true,
+     "train_pr_auc": 0.9764,
+     "oof_pr_auc": 0.8652
+    },
+    {
+     "ad": "LR C=0.01",
+     "agirlikli": false,
+     "train_pr_auc": 0.8452,
+     "oof_pr_auc": 0.6206
+    },
+    {
+     "ad": "LR C=0.01",
+     "agirlikli": true,
+     "train_pr_auc": 0.9429,
+     "oof_pr_auc": 0.8249
+    },
+    {
+     "ad": "LR C=0.1",
+     "agirlikli": false,
+     "train_pr_auc": 0.7567,
+     "oof_pr_auc": 0.0746
+    },
+    {
+     "ad": "LR C=0.1",
+     "agirlikli": true,
+     "train_pr_auc": 0.8977,
+     "oof_pr_auc": 0.738
+    },
+    {
+     "ad": "RF derinlik=4",
+     "agirlikli": false,
+     "train_pr_auc": 0.981,
+     "oof_pr_auc": 0.7956
+    },
+    {
+     "ad": "RF derinlik=4",
+     "agirlikli": true,
+     "train_pr_auc": 0.993,
+     "oof_pr_auc": 0.8606
+    },
+    {
+     "ad": "RF derinlik=8",
+     "agirlikli": false,
+     "train_pr_auc": 1.0,
+     "oof_pr_auc": 0.8619
+    },
+    {
+     "ad": "RF derinlik=8",
+     "agirlikli": true,
+     "train_pr_auc": 1.0,
+     "oof_pr_auc": 0.9067
+    },
+    {
+     "ad": "RF derinlik=12",
+     "agirlikli": false,
+     "train_pr_auc": 1.0,
+     "oof_pr_auc": 0.8615
+    },
+    {
+     "ad": "RF derinlik=12",
+     "agirlikli": true,
+     "train_pr_auc": 1.0,
+     "oof_pr_auc": 0.9068
+    },
+    {
+     "ad": "GBT derinlik=2",
+     "agirlikli": false,
+     "train_pr_auc": 0.9557,
+     "oof_pr_auc": 0.6354
+    },
+    {
+     "ad": "GBT derinlik=2",
+     "agirlikli": true,
+     "train_pr_auc": 0.9753,
+     "oof_pr_auc": 0.6967
+    },
+    {
+     "ad": "GBT derinlik=3",
+     "agirlikli": false,
+     "train_pr_auc": 0.9835,
+     "oof_pr_auc": 0.6346
+    },
+    {
+     "ad": "GBT derinlik=3",
+     "agirlikli": true,
+     "train_pr_auc": 0.9974,
+     "oof_pr_auc": 0.692
+    },
+    {
+     "ad": "GBT derinlik=5",
+     "agirlikli": false,
+     "train_pr_auc": 1.0,
+     "oof_pr_auc": 0.6901
+    },
+    {
+     "ad": "GBT derinlik=5",
+     "agirlikli": true,
+     "train_pr_auc": 1.0,
+     "oof_pr_auc": 0.6569
+    }
+   ],
+   "modeller": [
+    {
+     "model": "Kural (hedef_baglanti > eşik)",
+     "aile": "Kural",
+     "esik": 5954.0,
+     "oof_pr_auc": null,
+     "train_pr_auc": 0.5393,
+     "test_pr_auc": 0.3399,
+     "train": {
+      "tp": 19,
+      "fp": 0,
+      "fn": 30,
+      "precision": 1.0,
+      "recall": 0.388
+     },
+     "test": {
+      "tp": 13,
+      "fp": 4,
+      "fn": 17,
+      "precision": 0.765,
+      "recall": 0.433
+     }
+    },
+    {
+     "model": "LR C=0.001 +ağırlık",
+     "aile": "LR",
+     "esik": 0.53020647697838,
+     "oof_pr_auc": 0.8652,
+     "train_pr_auc": 0.9636,
+     "test_pr_auc": 0.9775,
+     "oof": {
+      "tp": 40,
+      "fp": 4,
+      "fn": 9,
+      "precision": 0.909,
+      "recall": 0.816
+     },
+     "train": {
+      "tp": 47,
+      "fp": 4,
+      "fn": 2,
+      "precision": 0.922,
+      "recall": 0.959
+     },
+     "test": {
+      "tp": 29,
+      "fp": 4,
+      "fn": 1,
+      "precision": 0.879,
+      "recall": 0.967
+     }
+    },
+    {
+     "model": "RF derinlik=12 +ağırlık",
+     "aile": "RF",
+     "esik": 0.18936827454329547,
+     "oof_pr_auc": 0.9068,
+     "train_pr_auc": 1.0,
+     "test_pr_auc": 0.9892,
+     "oof": {
+      "tp": 40,
+      "fp": 1,
+      "fn": 9,
+      "precision": 0.976,
+      "recall": 0.816
+     },
+     "train": {
+      "tp": 49,
+      "fp": 2,
+      "fn": 0,
+      "precision": 0.961,
+      "recall": 1.0
+     },
+     "test": {
+      "tp": 29,
+      "fp": 4,
+      "fn": 1,
+      "precision": 0.879,
+      "recall": 0.967
+     },
+     "onem": {
+      "farkli_kaynak_port": 0.186,
+      "n_akis": 0.137,
+      "ort_paket_boyu": 0.136,
+      "hedef_baglanti": 0.121,
+      "ort_iat_sn": 0.064,
+      "farkli_port": 0.049,
+      "ort_sure_sn": 0.047,
+      "farkli_hedef": 0.046,
+      "ort_bwd_bayt": 0.042,
+      "ort_fwd_bayt": 0.037,
+      "cevapsiz_orani": 0.036,
+      "ort_bwd_paket": 0.028,
+      "ort_fwd_paket": 0.021,
+      "fin_orani": 0.018,
+      "syn_orani": 0.016,
+      "kucuk_akis_orani": 0.008,
+      "maks_sure_sn": 0.008,
+      "rst_orani": 0.0
+     }
+    },
+    {
+     "model": "GBT derinlik=2 +ağırlık",
+     "aile": "GBT",
+     "esik": 0.5911176500198145,
+     "oof_pr_auc": 0.6967,
+     "train_pr_auc": 0.9623,
+     "test_pr_auc": 0.9682,
+     "oof": {
+      "tp": 32,
+      "fp": 2,
+      "fn": 17,
+      "precision": 0.941,
+      "recall": 0.653
+     },
+     "train": {
+      "tp": 44,
+      "fp": 6,
+      "fn": 5,
+      "precision": 0.88,
+      "recall": 0.898
+     },
+     "test": {
+      "tp": 27,
+      "fp": 0,
+      "fn": 3,
+      "precision": 1.0,
+      "recall": 0.9
+     },
+     "onem": {
+      "ort_fwd_bayt": 0.187,
+      "ort_paket_boyu": 0.151,
+      "hedef_baglanti": 0.146,
+      "ort_bwd_bayt": 0.104,
+      "farkli_port": 0.093,
+      "ort_bwd_paket": 0.06,
+      "kucuk_akis_orani": 0.058,
+      "ort_sure_sn": 0.04,
+      "farkli_kaynak_port": 0.035,
+      "fin_orani": 0.035,
+      "syn_orani": 0.023,
+      "cevapsiz_orani": 0.022,
+      "ort_iat_sn": 0.02,
+      "ort_fwd_paket": 0.02,
+      "farkli_hedef": 0.005,
+      "n_akis": 0.0,
+      "rst_orani": 0.0,
+      "maks_sure_sn": 0.0
+     }
+    }
+   ]
+  },
+  "y_ps_kat0": {
+   "hedef": "y_ps",
+   "test_kat": 0,
+   "filtreden_kacan_pozitif": 0,
+   "train_n": 15378,
+   "train_poz": 13,
+   "test_n": 4004,
+   "test_poz": 6,
+   "izgara": [
+    {
+     "ad": "LR C=0.001",
+     "agirlikli": false,
+     "train_pr_auc": 0.2473,
+     "oof_pr_auc": 0.1449
+    },
+    {
+     "ad": "LR C=0.001",
+     "agirlikli": true,
+     "train_pr_auc": 0.505,
+     "oof_pr_auc": 0.1917
+    },
+    {
+     "ad": "LR C=0.01",
+     "agirlikli": false,
+     "train_pr_auc": 0.1723,
+     "oof_pr_auc": 0.1359
+    },
+    {
+     "ad": "LR C=0.01",
+     "agirlikli": true,
+     "train_pr_auc": 0.3828,
+     "oof_pr_auc": 0.1452
+    },
+    {
+     "ad": "LR C=0.1",
+     "agirlikli": false,
+     "train_pr_auc": 0.1844,
+     "oof_pr_auc": 0.0846
+    },
+    {
+     "ad": "LR C=0.1",
+     "agirlikli": true,
+     "train_pr_auc": 0.2326,
+     "oof_pr_auc": 0.1385
+    },
+    {
+     "ad": "RF derinlik=4",
+     "agirlikli": false,
+     "train_pr_auc": 0.9886,
+     "oof_pr_auc": 0.4394
+    },
+    {
+     "ad": "RF derinlik=4",
+     "agirlikli": true,
+     "train_pr_auc": 1.0,
+     "oof_pr_auc": 0.465
+    },
+    {
+     "ad": "RF derinlik=8",
+     "agirlikli": false,
+     "train_pr_auc": 1.0,
+     "oof_pr_auc": 0.4552
+    },
+    {
+     "ad": "RF derinlik=8",
+     "agirlikli": true,
+     "train_pr_auc": 1.0,
+     "oof_pr_auc": 0.4893
+    },
+    {
+     "ad": "RF derinlik=12",
+     "agirlikli": false,
+     "train_pr_auc": 1.0,
+     "oof_pr_auc": 0.4552
+    },
+    {
+     "ad": "RF derinlik=12",
+     "agirlikli": true,
+     "train_pr_auc": 1.0,
+     "oof_pr_auc": 0.4893
+    },
+    {
+     "ad": "GBT derinlik=2",
+     "agirlikli": false,
+     "train_pr_auc": 0.9596,
+     "oof_pr_auc": 0.3722
+    },
+    {
+     "ad": "GBT derinlik=2",
+     "agirlikli": true,
+     "train_pr_auc": 1.0,
+     "oof_pr_auc": 0.4425
+    },
+    {
+     "ad": "GBT derinlik=3",
+     "agirlikli": false,
+     "train_pr_auc": 1.0,
+     "oof_pr_auc": 0.2407
+    },
+    {
+     "ad": "GBT derinlik=3",
+     "agirlikli": true,
+     "train_pr_auc": 1.0,
+     "oof_pr_auc": 0.4246
+    },
+    {
+     "ad": "GBT derinlik=5",
+     "agirlikli": false,
+     "train_pr_auc": 1.0,
+     "oof_pr_auc": 0.3708
+    },
+    {
+     "ad": "GBT derinlik=5",
+     "agirlikli": true,
+     "train_pr_auc": 1.0,
+     "oof_pr_auc": 0.3544
+    }
+   ],
+   "modeller": [
+    {
+     "model": "Kural (farkli_port > eşik)",
+     "aile": "Kural",
+     "esik": 908.0,
+     "oof_pr_auc": null,
+     "train_pr_auc": 0.3867,
+     "test_pr_auc": 1.0,
+     "train": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 8,
+      "precision": 1.0,
+      "recall": 0.385
+     },
+     "test": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 5,
+      "precision": 1.0,
+      "recall": 0.167
+     }
+    },
+    {
+     "model": "LR C=0.001 +ağırlık",
+     "aile": "LR",
+     "esik": 0.9999950799190439,
+     "oof_pr_auc": 0.1917,
+     "train_pr_auc": 0.5402,
+     "test_pr_auc": 0.9583,
+     "oof": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 9,
+      "precision": 1.0,
+      "recall": 0.308
+     },
+     "train": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 13,
+      "precision": 0.0,
+      "recall": 0.0
+     },
+     "test": {
+      "tp": 3,
+      "fp": 0,
+      "fn": 3,
+      "precision": 1.0,
+      "recall": 0.5
+     }
+    },
+    {
+     "model": "RF derinlik=8 +ağırlık",
+     "aile": "RF",
+     "esik": 0.6069171638454152,
+     "oof_pr_auc": 0.4893,
+     "train_pr_auc": 1.0,
+     "test_pr_auc": 1.0,
+     "oof": {
+      "tp": 6,
+      "fp": 0,
+      "fn": 7,
+      "precision": 1.0,
+      "recall": 0.462
+     },
+     "train": {
+      "tp": 13,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0
+     },
+     "test": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 2,
+      "precision": 1.0,
+      "recall": 0.667
+     },
+     "onem": {
+      "farkli_port": 0.289,
+      "farkli_kaynak_port": 0.141,
+      "ort_fwd_bayt": 0.108,
+      "hedef_baglanti": 0.072,
+      "n_akis": 0.056,
+      "ort_paket_boyu": 0.053,
+      "ort_bwd_bayt": 0.045,
+      "ort_fwd_paket": 0.042,
+      "maks_sure_sn": 0.041,
+      "ort_iat_sn": 0.031,
+      "kucuk_akis_orani": 0.028,
+      "cevapsiz_orani": 0.027,
+      "farkli_hedef": 0.027,
+      "ort_sure_sn": 0.019,
+      "ort_bwd_paket": 0.016,
+      "syn_orani": 0.004,
+      "fin_orani": 0.0,
+      "rst_orani": 0.0
+     }
+    },
+    {
+     "model": "GBT derinlik=2 +ağırlık",
+     "aile": "GBT",
+     "esik": 0.9898042486969593,
+     "oof_pr_auc": 0.4425,
+     "train_pr_auc": 0.9319,
+     "test_pr_auc": 1.0,
+     "oof": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 9,
+      "precision": 1.0,
+      "recall": 0.308
+     },
+     "train": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 8,
+      "precision": 1.0,
+      "recall": 0.385
+     },
+     "test": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 2,
+      "precision": 1.0,
+      "recall": 0.667
+     },
+     "onem": {
+      "ort_fwd_bayt": 0.489,
+      "farkli_hedef": 0.303,
+      "farkli_port": 0.182,
+      "farkli_kaynak_port": 0.015,
+      "ort_fwd_paket": 0.004,
+      "ort_paket_boyu": 0.003,
+      "hedef_baglanti": 0.002,
+      "ort_bwd_paket": 0.001,
+      "n_akis": 0.0,
+      "syn_orani": 0.0,
+      "rst_orani": 0.0,
+      "fin_orani": 0.0,
+      "cevapsiz_orani": 0.0,
+      "kucuk_akis_orani": 0.0,
+      "ort_sure_sn": 0.0,
+      "maks_sure_sn": 0.0,
+      "ort_iat_sn": 0.0,
+      "ort_bwd_bayt": 0.0
+     }
+    }
+   ]
+  },
+  "y_dos_kat1": {
+   "hedef": "y_dos",
+   "test_kat": 1,
+   "filtreden_kacan_pozitif": 0,
+   "train_n": 15374,
+   "train_poz": 44,
+   "test_n": 4007,
+   "test_poz": 32,
+   "izgara": [
+    {
+     "ad": "LR C=0.001",
+     "agirlikli": false,
+     "train_pr_auc": 0.9747,
+     "oof_pr_auc": 0.8673
+    },
+    {
+     "ad": "LR C=0.001",
+     "agirlikli": true,
+     "train_pr_auc": 0.9909,
+     "oof_pr_auc": 0.9303
+    },
+    {
+     "ad": "LR C=0.01",
+     "agirlikli": false,
+     "train_pr_auc": 0.8758,
+     "oof_pr_auc": 0.6776
+    },
+    {
+     "ad": "LR C=0.01",
+     "agirlikli": true,
+     "train_pr_auc": 0.9729,
+     "oof_pr_auc": 0.8615
+    },
+    {
+     "ad": "LR C=0.1",
+     "agirlikli": false,
+     "train_pr_auc": 0.7964,
+     "oof_pr_auc": 0.0467
+    },
+    {
+     "ad": "LR C=0.1",
+     "agirlikli": true,
+     "train_pr_auc": 0.9349,
+     "oof_pr_auc": 0.8004
+    },
+    {
+     "ad": "RF derinlik=4",
+     "agirlikli": false,
+     "train_pr_auc": 0.998,
+     "oof_pr_auc": 0.7951
+    },
+    {
+     "ad": "RF derinlik=4",
+     "agirlikli": true,
+     "train_pr_auc": 1.0,
+     "oof_pr_auc": 0.8623
+    },
+    {
+     "ad": "RF derinlik=8",
+     "agirlikli": false,
+     "train_pr_auc": 1.0,
+     "oof_pr_auc": 0.866
+    },
+    {
+     "ad": "RF derinlik=8",
+     "agirlikli": true,
+     "train_pr_auc": 1.0,
+     "oof_pr_auc": 0.8989
+    },
+    {
+     "ad": "RF derinlik=12",
+     "agirlikli": false,
+     "train_pr_auc": 1.0,
+     "oof_pr_auc": 0.8659
+    },
+    {
+     "ad": "RF derinlik=12",
+     "agirlikli": true,
+     "train_pr_auc": 1.0,
+     "oof_pr_auc": 0.8984
+    },
+    {
+     "ad": "GBT derinlik=2",
+     "agirlikli": false,
+     "train_pr_auc": 0.9454,
+     "oof_pr_auc": 0.6317
+    },
+    {
+     "ad": "GBT derinlik=2",
+     "agirlikli": true,
+     "train_pr_auc": 0.9956,
+     "oof_pr_auc": 0.7028
+    },
+    {
+     "ad": "GBT derinlik=3",
+     "agirlikli": false,
+     "train_pr_auc": 0.995,
+     "oof_pr_auc": 0.6956
+    },
+    {
+     "ad": "GBT derinlik=3",
+     "agirlikli": true,
+     "train_pr_auc": 1.0,
+     "oof_pr_auc": 0.659
+    },
+    {
+     "ad": "GBT derinlik=5",
+     "agirlikli": false,
+     "train_pr_auc": 1.0,
+     "oof_pr_auc": 0.6789
+    },
+    {
+     "ad": "GBT derinlik=5",
+     "agirlikli": true,
+     "train_pr_auc": 1.0,
+     "oof_pr_auc": 0.7106
+    }
+   ],
+   "modeller": [
+    {
+     "model": "Kural (hedef_baglanti > eşik)",
+     "aile": "Kural",
+     "esik": 1956.0,
+     "oof_pr_auc": null,
+     "train_pr_auc": 0.4404,
+     "test_pr_auc": 0.4283,
+     "train": {
+      "tp": 23,
+      "fp": 6,
+      "fn": 21,
+      "precision": 0.793,
+      "recall": 0.523
+     },
+     "test": {
+      "tp": 11,
+      "fp": 2,
+      "fn": 21,
+      "precision": 0.846,
+      "recall": 0.344
+     }
+    },
+    {
+     "model": "LR C=0.001 +ağırlık",
+     "aile": "LR",
+     "esik": 0.6204686445113412,
+     "oof_pr_auc": 0.9303,
+     "train_pr_auc": 0.9899,
+     "test_pr_auc": 0.9087,
+     "oof": {
+      "tp": 34,
+      "fp": 3,
+      "fn": 10,
+      "precision": 0.919,
+      "recall": 0.773
+     },
+     "train": {
+      "tp": 43,
+      "fp": 2,
+      "fn": 1,
+      "precision": 0.956,
+      "recall": 0.977
+     },
+     "test": {
+      "tp": 29,
+      "fp": 0,
+      "fn": 3,
+      "precision": 1.0,
+      "recall": 0.906
+     }
+    },
+    {
+     "model": "RF derinlik=8 +ağırlık",
+     "aile": "RF",
+     "esik": 0.2570801006313481,
+     "oof_pr_auc": 0.8989,
+     "train_pr_auc": 1.0,
+     "test_pr_auc": 0.9559,
+     "oof": {
+      "tp": 30,
+      "fp": 2,
+      "fn": 14,
+      "precision": 0.938,
+      "recall": 0.682
+     },
+     "train": {
+      "tp": 44,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0
+     },
+     "test": {
+      "tp": 30,
+      "fp": 0,
+      "fn": 2,
+      "precision": 1.0,
+      "recall": 0.938
+     },
+     "onem": {
+      "farkli_kaynak_port": 0.177,
+      "hedef_baglanti": 0.159,
+      "n_akis": 0.147,
+      "ort_sure_sn": 0.099,
+      "ort_paket_boyu": 0.098,
+      "ort_iat_sn": 0.058,
+      "farkli_hedef": 0.047,
+      "ort_bwd_bayt": 0.037,
+      "ort_fwd_bayt": 0.028,
+      "ort_fwd_paket": 0.026,
+      "cevapsiz_orani": 0.025,
+      "fin_orani": 0.025,
+      "farkli_port": 0.024,
+      "syn_orani": 0.015,
+      "kucuk_akis_orani": 0.014,
+      "ort_bwd_paket": 0.013,
+      "maks_sure_sn": 0.008,
+      "rst_orani": 0.0
+     }
+    },
+    {
+     "model": "GBT derinlik=5 +ağırlık",
+     "aile": "GBT",
+     "esik": 0.9740812456541537,
+     "oof_pr_auc": 0.7106,
+     "train_pr_auc": 1.0,
+     "test_pr_auc": 0.8575,
+     "oof": {
+      "tp": 29,
+      "fp": 0,
+      "fn": 15,
+      "precision": 1.0,
+      "recall": 0.659
+     },
+     "train": {
+      "tp": 39,
+      "fp": 0,
+      "fn": 5,
+      "precision": 1.0,
+      "recall": 0.886
+     },
+     "test": {
+      "tp": 17,
+      "fp": 0,
+      "fn": 15,
+      "precision": 1.0,
+      "recall": 0.531
+     },
+     "onem": {
+      "hedef_baglanti": 0.448,
+      "ort_bwd_paket": 0.185,
+      "ort_sure_sn": 0.085,
+      "farkli_hedef": 0.066,
+      "kucuk_akis_orani": 0.054,
+      "ort_paket_boyu": 0.048,
+      "fin_orani": 0.034,
+      "cevapsiz_orani": 0.023,
+      "ort_bwd_bayt": 0.018,
+      "farkli_port": 0.013,
+      "farkli_kaynak_port": 0.012,
+      "ort_fwd_paket": 0.009,
+      "ort_iat_sn": 0.003,
+      "n_akis": 0.001,
+      "ort_fwd_bayt": 0.0,
+      "syn_orani": 0.0,
+      "rst_orani": 0.0,
+      "maks_sure_sn": 0.0
+     }
+    }
+   ]
+  },
+  "y_dos_kat2": {
+   "hedef": "y_dos",
+   "test_kat": 2,
+   "filtreden_kacan_pozitif": 0,
+   "train_n": 14455,
+   "train_poz": 75,
+   "test_n": 4939,
+   "test_poz": 12,
+   "izgara": [
+    {
+     "ad": "LR C=0.001",
+     "agirlikli": false,
+     "train_pr_auc": 0.9635,
+     "oof_pr_auc": 0.9391
+    },
+    {
+     "ad": "LR C=0.001",
+     "agirlikli": true,
+     "train_pr_auc": 0.9847,
+     "oof_pr_auc": 0.9414
+    },
+    {
+     "ad": "LR C=0.01",
+     "agirlikli": false,
+     "train_pr_auc": 0.9283,
+     "oof_pr_auc": 0.8483
+    },
+    {
+     "ad": "LR C=0.01",
+     "agirlikli": true,
+     "train_pr_auc": 0.9637,
+     "oof_pr_auc": 0.9296
+    },
+    {
+     "ad": "LR C=0.1",
+     "agirlikli": false,
+     "train_pr_auc": 0.8573,
+     "oof_pr_auc": 0.1047
+    },
+    {
+     "ad": "LR C=0.1",
+     "agirlikli": true,
+     "train_pr_auc": 0.9361,
+     "oof_pr_auc": 0.8947
+    },
+    {
+     "ad": "RF derinlik=4",
+     "agirlikli": false,
+     "train_pr_auc": 0.979,
+     "oof_pr_auc": 0.9519
+    },
+    {
+     "ad": "RF derinlik=4",
+     "agirlikli": true,
+     "train_pr_auc": 0.9923,
+     "oof_pr_auc": 0.946
+    },
+    {
+     "ad": "RF derinlik=8",
+     "agirlikli": false,
+     "train_pr_auc": 0.9998,
+     "oof_pr_auc": 0.9646
+    },
+    {
+     "ad": "RF derinlik=8",
+     "agirlikli": true,
+     "train_pr_auc": 1.0,
+     "oof_pr_auc": 0.9608
+    },
+    {
+     "ad": "RF derinlik=12",
+     "agirlikli": false,
+     "train_pr_auc": 1.0,
+     "oof_pr_auc": 0.9645
+    },
+    {
+     "ad": "RF derinlik=12",
+     "agirlikli": true,
+     "train_pr_auc": 1.0,
+     "oof_pr_auc": 0.961
+    },
+    {
+     "ad": "GBT derinlik=2",
+     "agirlikli": false,
+     "train_pr_auc": 0.9618,
+     "oof_pr_auc": 0.8465
+    },
+    {
+     "ad": "GBT derinlik=2",
+     "agirlikli": true,
+     "train_pr_auc": 0.9814,
+     "oof_pr_auc": 0.875
+    },
+    {
+     "ad": "GBT derinlik=3",
+     "agirlikli": false,
+     "train_pr_auc": 0.9875,
+     "oof_pr_auc": 0.7865
+    },
+    {
+     "ad": "GBT derinlik=3",
+     "agirlikli": true,
+     "train_pr_auc": 0.9984,
+     "oof_pr_auc": 0.9165
+    },
+    {
+     "ad": "GBT derinlik=5",
+     "agirlikli": false,
+     "train_pr_auc": 0.9993,
+     "oof_pr_auc": 0.7965
+    },
+    {
+     "ad": "GBT derinlik=5",
+     "agirlikli": true,
+     "train_pr_auc": 1.0,
+     "oof_pr_auc": 0.8581
+    }
+   ],
+   "modeller": [
+    {
+     "model": "Kural (hedef_baglanti > eşik)",
+     "aile": "Kural",
+     "esik": 1956.0,
+     "oof_pr_auc": null,
+     "train_pr_auc": 0.4205,
+     "test_pr_auc": 0.5741,
+     "train": {
+      "tp": 33,
+      "fp": 7,
+      "fn": 42,
+      "precision": 0.825,
+      "recall": 0.44
+     },
+     "test": {
+      "tp": 6,
+      "fp": 2,
+      "fn": 6,
+      "precision": 0.75,
+      "recall": 0.5
+     }
+    },
+    {
+     "model": "LR C=0.001 +ağırlık",
+     "aile": "LR",
+     "esik": 0.551924894592607,
+     "oof_pr_auc": 0.9414,
+     "train_pr_auc": 0.9782,
+     "test_pr_auc": 0.7978,
+     "oof": {
+      "tp": 69,
+      "fp": 4,
+      "fn": 6,
+      "precision": 0.945,
+      "recall": 0.92
+     },
+     "train": {
+      "tp": 72,
+      "fp": 1,
+      "fn": 3,
+      "precision": 0.986,
+      "recall": 0.96
+     },
+     "test": {
+      "tp": 9,
+      "fp": 0,
+      "fn": 3,
+      "precision": 1.0,
+      "recall": 0.75
+     }
+    },
+    {
+     "model": "RF derinlik=8",
+     "aile": "RF",
+     "esik": 0.1803812585957993,
+     "oof_pr_auc": 0.9646,
+     "train_pr_auc": 0.9997,
+     "test_pr_auc": 0.9642,
+     "oof": {
+      "tp": 72,
+      "fp": 6,
+      "fn": 3,
+      "precision": 0.923,
+      "recall": 0.96
+     },
+     "train": {
+      "tp": 74,
+      "fp": 0,
+      "fn": 1,
+      "precision": 1.0,
+      "recall": 0.987
+     },
+     "test": {
+      "tp": 10,
+      "fp": 3,
+      "fn": 2,
+      "precision": 0.769,
+      "recall": 0.833
+     },
+     "onem": {
+      "farkli_kaynak_port": 0.236,
+      "n_akis": 0.123,
+      "hedef_baglanti": 0.108,
+      "ort_bwd_bayt": 0.075,
+      "ort_sure_sn": 0.058,
+      "ort_paket_boyu": 0.056,
+      "farkli_hedef": 0.054,
+      "cevapsiz_orani": 0.051,
+      "ort_fwd_bayt": 0.047,
+      "ort_iat_sn": 0.045,
+      "farkli_port": 0.031,
+      "ort_fwd_paket": 0.031,
+      "syn_orani": 0.022,
+      "ort_bwd_paket": 0.02,
+      "kucuk_akis_orani": 0.016,
+      "fin_orani": 0.015,
+      "maks_sure_sn": 0.011,
+      "rst_orani": 0.0
+     }
+    },
+    {
+     "model": "GBT derinlik=3 +ağırlık",
+     "aile": "GBT",
+     "esik": 0.5416176755992517,
+     "oof_pr_auc": 0.9165,
+     "train_pr_auc": 1.0,
+     "test_pr_auc": 0.8391,
+     "oof": {
+      "tp": 63,
+      "fp": 5,
+      "fn": 12,
+      "precision": 0.926,
+      "recall": 0.84
+     },
+     "train": {
+      "tp": 73,
+      "fp": 0,
+      "fn": 2,
+      "precision": 1.0,
+      "recall": 0.973
+     },
+     "test": {
+      "tp": 8,
+      "fp": 0,
+      "fn": 4,
+      "precision": 1.0,
+      "recall": 0.667
+     },
+     "onem": {
+      "hedef_baglanti": 0.349,
+      "farkli_port": 0.182,
+      "farkli_kaynak_port": 0.135,
+      "ort_fwd_paket": 0.107,
+      "ort_fwd_bayt": 0.048,
+      "ort_sure_sn": 0.032,
+      "ort_paket_boyu": 0.029,
+      "ort_bwd_bayt": 0.027,
+      "ort_bwd_paket": 0.024,
+      "farkli_hedef": 0.019,
+      "ort_iat_sn": 0.016,
+      "fin_orani": 0.014,
+      "maks_sure_sn": 0.008,
+      "syn_orani": 0.006,
+      "cevapsiz_orani": 0.003,
+      "n_akis": 0.0,
+      "rst_orani": 0.0,
+      "kucuk_akis_orani": 0.0
+     }
+    }
+   ]
+  },
+  "y_dos_kat3": {
+   "hedef": "y_dos",
+   "test_kat": 3,
+   "filtreden_kacan_pozitif": 0,
+   "train_n": 14758,
+   "train_poz": 91,
+   "test_n": 4667,
+   "test_poz": 0,
+   "izgara": [
+    {
+     "ad": "LR C=0.001",
+     "agirlikli": false,
+     "train_pr_auc": 0.9672,
+     "oof_pr_auc": 0.9292
+    },
+    {
+     "ad": "LR C=0.001",
+     "agirlikli": true,
+     "train_pr_auc": 0.9831,
+     "oof_pr_auc": 0.9323
+    },
+    {
+     "ad": "LR C=0.01",
+     "agirlikli": false,
+     "train_pr_auc": 0.9241,
+     "oof_pr_auc": 0.8876
+    },
+    {
+     "ad": "LR C=0.01",
+     "agirlikli": true,
+     "train_pr_auc": 0.9633,
+     "oof_pr_auc": 0.9182
+    },
+    {
+     "ad": "LR C=0.1",
+     "agirlikli": false,
+     "train_pr_auc": 0.8306,
+     "oof_pr_auc": 0.4627
+    },
+    {
+     "ad": "LR C=0.1",
+     "agirlikli": true,
+     "train_pr_auc": 0.9317,
+     "oof_pr_auc": 0.9097
+    },
+    {
+     "ad": "RF derinlik=4",
+     "agirlikli": false,
+     "train_pr_auc": 0.9889,
+     "oof_pr_auc": 0.9559
+    },
+    {
+     "ad": "RF derinlik=4",
+     "agirlikli": true,
+     "train_pr_auc": 0.9896,
+     "oof_pr_auc": 0.9586
+    },
+    {
+     "ad": "RF derinlik=8",
+     "agirlikli": false,
+     "train_pr_auc": 1.0,
+     "oof_pr_auc": 0.9703
+    },
+    {
+     "ad": "RF derinlik=8",
+     "agirlikli": true,
+     "train_pr_auc": 1.0,
+     "oof_pr_auc": 0.9713
+    },
+    {
+     "ad": "RF derinlik=12",
+     "agirlikli": false,
+     "train_pr_auc": 1.0,
+     "oof_pr_auc": 0.9703
+    },
+    {
+     "ad": "RF derinlik=12",
+     "agirlikli": true,
+     "train_pr_auc": 1.0,
+     "oof_pr_auc": 0.9721
+    },
+    {
+     "ad": "GBT derinlik=2",
+     "agirlikli": false,
+     "train_pr_auc": 0.9663,
+     "oof_pr_auc": 0.8744
+    },
+    {
+     "ad": "GBT derinlik=2",
+     "agirlikli": true,
+     "train_pr_auc": 0.9865,
+     "oof_pr_auc": 0.8372
+    },
+    {
+     "ad": "GBT derinlik=3",
+     "agirlikli": false,
+     "train_pr_auc": 0.9897,
+     "oof_pr_auc": 0.8898
+    },
+    {
+     "ad": "GBT derinlik=3",
+     "agirlikli": true,
+     "train_pr_auc": 0.9993,
+     "oof_pr_auc": 0.8631
+    },
+    {
+     "ad": "GBT derinlik=5",
+     "agirlikli": false,
+     "train_pr_auc": 1.0,
+     "oof_pr_auc": 0.8353
+    },
+    {
+     "ad": "GBT derinlik=5",
+     "agirlikli": true,
+     "train_pr_auc": 1.0,
+     "oof_pr_auc": 0.8164
+    }
+   ],
+   "modeller": [
+    {
+     "model": "Kural (hedef_baglanti > eşik)",
+     "aile": "Kural",
+     "esik": 5954.0,
+     "oof_pr_auc": null,
+     "train_pr_auc": 0.4417,
+     "test_pr_auc": null,
+     "train": {
+      "tp": 37,
+      "fp": 4,
+      "fn": 54,
+      "precision": 0.902,
+      "recall": 0.407
+     },
+     "test": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "precision": 0.0,
+      "recall": 0.0
+     }
+    },
+    {
+     "model": "LR C=0.001 +ağırlık",
+     "aile": "LR",
+     "esik": 0.6218393610435924,
+     "oof_pr_auc": 0.9323,
+     "train_pr_auc": 0.981,
+     "test_pr_auc": null,
+     "oof": {
+      "tp": 83,
+      "fp": 6,
+      "fn": 8,
+      "precision": 0.933,
+      "recall": 0.912
+     },
+     "train": {
+      "tp": 84,
+      "fp": 4,
+      "fn": 7,
+      "precision": 0.955,
+      "recall": 0.923
+     },
+     "test": {
+      "tp": 0,
+      "fp": 1,
+      "fn": 0,
+      "precision": 0.0,
+      "recall": 0.0
+     }
+    },
+    {
+     "model": "RF derinlik=12 +ağırlık",
+     "aile": "RF",
+     "esik": 0.2644835707516149,
+     "oof_pr_auc": 0.9721,
+     "train_pr_auc": 1.0,
+     "test_pr_auc": null,
+     "oof": {
+      "tp": 85,
+      "fp": 8,
+      "fn": 6,
+      "precision": 0.914,
+      "recall": 0.934
+     },
+     "train": {
+      "tp": 91,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0
+     },
+     "test": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "precision": 0.0,
+      "recall": 0.0
+     },
+     "onem": {
+      "farkli_kaynak_port": 0.166,
+      "n_akis": 0.134,
+      "hedef_baglanti": 0.129,
+      "ort_sure_sn": 0.097,
+      "ort_iat_sn": 0.089,
+      "ort_paket_boyu": 0.078,
+      "ort_bwd_bayt": 0.05,
+      "farkli_port": 0.046,
+      "farkli_hedef": 0.046,
+      "cevapsiz_orani": 0.041,
+      "ort_fwd_bayt": 0.03,
+      "ort_fwd_paket": 0.026,
+      "fin_orani": 0.017,
+      "ort_bwd_paket": 0.016,
+      "maks_sure_sn": 0.013,
+      "syn_orani": 0.012,
+      "kucuk_akis_orani": 0.008,
+      "rst_orani": 0.0
+     }
+    },
+    {
+     "model": "GBT derinlik=3",
+     "aile": "GBT",
+     "esik": 0.37138912520705136,
+     "oof_pr_auc": 0.8898,
+     "train_pr_auc": 0.9808,
+     "test_pr_auc": null,
+     "oof": {
+      "tp": 72,
+      "fp": 8,
+      "fn": 19,
+      "precision": 0.9,
+      "recall": 0.791
+     },
+     "train": {
+      "tp": 86,
+      "fp": 0,
+      "fn": 5,
+      "precision": 1.0,
+      "recall": 0.945
+     },
+     "test": {
+      "tp": 0,
+      "fp": 3,
+      "fn": 0,
+      "precision": 0.0,
+      "recall": 0.0
+     },
+     "onem": {
+      "farkli_kaynak_port": 0.182,
+      "cevapsiz_orani": 0.122,
+      "farkli_hedef": 0.107,
+      "ort_sure_sn": 0.093,
+      "maks_sure_sn": 0.084,
+      "ort_bwd_bayt": 0.075,
+      "fin_orani": 0.063,
+      "kucuk_akis_orani": 0.055,
+      "ort_paket_boyu": 0.05,
+      "hedef_baglanti": 0.037,
+      "ort_iat_sn": 0.033,
+      "ort_bwd_paket": 0.028,
+      "ort_fwd_paket": 0.027,
+      "ort_fwd_bayt": 0.026,
+      "n_akis": 0.008,
+      "farkli_port": 0.008,
+      "syn_orani": 0.003,
+      "rst_orani": 0.0
+     }
+    }
+   ]
+  },
+  "y_dos_kat4": {
+   "hedef": "y_dos",
+   "test_kat": 4,
+   "filtreden_kacan_pozitif": 0,
+   "train_n": 16499,
+   "train_poz": 70,
+   "test_n": 3269,
+   "test_poz": 17,
+   "izgara": [
+    {
+     "ad": "LR C=0.001",
+     "agirlikli": false,
+     "train_pr_auc": 0.9492,
+     "oof_pr_auc": 0.9
+    },
+    {
+     "ad": "LR C=0.001",
+     "agirlikli": true,
+     "train_pr_auc": 0.9719,
+     "oof_pr_auc": 0.898
+    },
+    {
+     "ad": "LR C=0.01",
+     "agirlikli": false,
+     "train_pr_auc": 0.9051,
+     "oof_pr_auc": 0.7322
+    },
+    {
+     "ad": "LR C=0.01",
+     "agirlikli": true,
+     "train_pr_auc": 0.9446,
+     "oof_pr_auc": 0.893
+    },
+    {
+     "ad": "LR C=0.1",
+     "agirlikli": false,
+     "train_pr_auc": 0.7872,
+     "oof_pr_auc": 0.0571
+    },
+    {
+     "ad": "LR C=0.1",
+     "agirlikli": true,
+     "train_pr_auc": 0.9161,
+     "oof_pr_auc": 0.876
+    },
+    {
+     "ad": "RF derinlik=4",
+     "agirlikli": false,
+     "train_pr_auc": 0.9777,
+     "oof_pr_auc": 0.8952
+    },
+    {
+     "ad": "RF derinlik=4",
+     "agirlikli": true,
+     "train_pr_auc": 0.9951,
+     "oof_pr_auc": 0.9507
+    },
+    {
+     "ad": "RF derinlik=8",
+     "agirlikli": false,
+     "train_pr_auc": 0.9998,
+     "oof_pr_auc": 0.9483
+    },
+    {
+     "ad": "RF derinlik=8",
+     "agirlikli": true,
+     "train_pr_auc": 1.0,
+     "oof_pr_auc": 0.9624
+    },
+    {
+     "ad": "RF derinlik=12",
+     "agirlikli": false,
+     "train_pr_auc": 1.0,
+     "oof_pr_auc": 0.948
+    },
+    {
+     "ad": "RF derinlik=12",
+     "agirlikli": true,
+     "train_pr_auc": 1.0,
+     "oof_pr_auc": 0.9627
+    },
+    {
+     "ad": "GBT derinlik=2",
+     "agirlikli": false,
+     "train_pr_auc": 0.9273,
+     "oof_pr_auc": 0.7411
+    },
+    {
+     "ad": "GBT derinlik=2",
+     "agirlikli": true,
+     "train_pr_auc": 0.9841,
+     "oof_pr_auc": 0.8588
+    },
+    {
+     "ad": "GBT derinlik=3",
+     "agirlikli": false,
+     "train_pr_auc": 0.9843,
+     "oof_pr_auc": 0.8239
+    },
+    {
+     "ad": "GBT derinlik=3",
+     "agirlikli": true,
+     "train_pr_auc": 0.9965,
+     "oof_pr_auc": 0.8312
+    },
+    {
+     "ad": "GBT derinlik=5",
+     "agirlikli": false,
+     "train_pr_auc": 0.9993,
+     "oof_pr_auc": 0.7318
+    },
+    {
+     "ad": "GBT derinlik=5",
+     "agirlikli": true,
+     "train_pr_auc": 1.0,
+     "oof_pr_auc": 0.7939
+    }
+   ],
+   "modeller": [
+    {
+     "model": "Kural (hedef_baglanti > eşik)",
+     "aile": "Kural",
+     "esik": 5954.0,
+     "oof_pr_auc": null,
+     "train_pr_auc": 0.355,
+     "test_pr_auc": 0.8312,
+     "train": {
+      "tp": 28,
+      "fp": 4,
+      "fn": 42,
+      "precision": 0.875,
+      "recall": 0.4
+     },
+     "test": {
+      "tp": 7,
+      "fp": 0,
+      "fn": 10,
+      "precision": 1.0,
+      "recall": 0.412
+     }
+    },
+    {
+     "model": "LR C=0.001",
+     "aile": "LR",
+     "esik": 0.24084591674917044,
+     "oof_pr_auc": 0.9,
+     "train_pr_auc": 0.9383,
+     "test_pr_auc": 0.9617,
+     "oof": {
+      "tp": 61,
+      "fp": 3,
+      "fn": 9,
+      "precision": 0.953,
+      "recall": 0.871
+     },
+     "train": {
+      "tp": 63,
+      "fp": 2,
+      "fn": 7,
+      "precision": 0.969,
+      "recall": 0.9
+     },
+     "test": {
+      "tp": 13,
+      "fp": 1,
+      "fn": 4,
+      "precision": 0.929,
+      "recall": 0.765
+     }
+    },
+    {
+     "model": "RF derinlik=12 +ağırlık",
+     "aile": "RF",
+     "esik": 0.2217207956958,
+     "oof_pr_auc": 0.9627,
+     "train_pr_auc": 1.0,
+     "test_pr_auc": 1.0,
+     "oof": {
+      "tp": 65,
+      "fp": 4,
+      "fn": 5,
+      "precision": 0.942,
+      "recall": 0.929
+     },
+     "train": {
+      "tp": 70,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0
+     },
+     "test": {
+      "tp": 17,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0
+     },
+     "onem": {
+      "farkli_kaynak_port": 0.167,
+      "n_akis": 0.116,
+      "hedef_baglanti": 0.113,
+      "ort_sure_sn": 0.105,
+      "ort_iat_sn": 0.079,
+      "ort_bwd_bayt": 0.058,
+      "farkli_port": 0.054,
+      "farkli_hedef": 0.052,
+      "ort_paket_boyu": 0.051,
+      "cevapsiz_orani": 0.047,
+      "ort_fwd_bayt": 0.037,
+      "ort_fwd_paket": 0.032,
+      "fin_orani": 0.027,
+      "syn_orani": 0.022,
+      "ort_bwd_paket": 0.017,
+      "kucuk_akis_orani": 0.015,
+      "maks_sure_sn": 0.008,
+      "rst_orani": 0.0
+     }
+    },
+    {
+     "model": "GBT derinlik=2 +ağırlık",
+     "aile": "GBT",
+     "esik": 0.5183719830066413,
+     "oof_pr_auc": 0.8588,
+     "train_pr_auc": 0.985,
+     "test_pr_auc": 0.8137,
+     "oof": {
+      "tp": 55,
+      "fp": 6,
+      "fn": 15,
+      "precision": 0.902,
+      "recall": 0.786
+     },
+     "train": {
+      "tp": 66,
+      "fp": 0,
+      "fn": 4,
+      "precision": 1.0,
+      "recall": 0.943
+     },
+     "test": {
+      "tp": 8,
+      "fp": 0,
+      "fn": 9,
+      "precision": 1.0,
+      "recall": 0.471
+     },
+     "onem": {
+      "fin_orani": 0.194,
+      "ort_bwd_bayt": 0.144,
+      "hedef_baglanti": 0.115,
+      "ort_fwd_bayt": 0.105,
+      "cevapsiz_orani": 0.078,
+      "ort_sure_sn": 0.066,
+      "ort_paket_boyu": 0.057,
+      "farkli_hedef": 0.053,
+      "ort_iat_sn": 0.049,
+      "farkli_port": 0.041,
+      "ort_fwd_paket": 0.037,
+      "ort_bwd_paket": 0.019,
+      "farkli_kaynak_port": 0.019,
+      "kucuk_akis_orani": 0.016,
+      "syn_orani": 0.008,
+      "n_akis": 0.0,
+      "rst_orani": 0.0,
+      "maks_sure_sn": 0.0
+     }
+    }
+   ]
+  },
+  "y_ps_kat1": {
+   "hedef": "y_ps",
+   "test_kat": 1,
+   "filtreden_kacan_pozitif": 0,
+   "train_n": 15374,
+   "train_poz": 15,
+   "test_n": 4007,
+   "test_poz": 2,
+   "izgara": [
+    {
+     "ad": "LR C=0.001",
+     "agirlikli": false,
+     "train_pr_auc": 0.5033,
+     "oof_pr_auc": 0.2508
+    },
+    {
+     "ad": "LR C=0.001",
+     "agirlikli": true,
+     "train_pr_auc": 0.6923,
+     "oof_pr_auc": 0.2967
+    },
+    {
+     "ad": "LR C=0.01",
+     "agirlikli": false,
+     "train_pr_auc": 0.4073,
+     "oof_pr_auc": 0.2767
+    },
+    {
+     "ad": "LR C=0.01",
+     "agirlikli": true,
+     "train_pr_auc": 0.5748,
+     "oof_pr_auc": 0.2505
+    },
+    {
+     "ad": "LR C=0.1",
+     "agirlikli": false,
+     "train_pr_auc": 0.417,
+     "oof_pr_auc": 0.1656
+    },
+    {
+     "ad": "LR C=0.1",
+     "agirlikli": true,
+     "train_pr_auc": 0.5017,
+     "oof_pr_auc": 0.2483
+    },
+    {
+     "ad": "RF derinlik=4",
+     "agirlikli": false,
+     "train_pr_auc": 0.9759,
+     "oof_pr_auc": 0.4153
+    },
+    {
+     "ad": "RF derinlik=4",
+     "agirlikli": true,
+     "train_pr_auc": 1.0,
+     "oof_pr_auc": 0.5417
+    },
+    {
+     "ad": "RF derinlik=8",
+     "agirlikli": false,
+     "train_pr_auc": 1.0,
+     "oof_pr_auc": 0.4087
+    },
+    {
+     "ad": "RF derinlik=8",
+     "agirlikli": true,
+     "train_pr_auc": 1.0,
+     "oof_pr_auc": 0.5297
+    },
+    {
+     "ad": "RF derinlik=12",
+     "agirlikli": false,
+     "train_pr_auc": 1.0,
+     "oof_pr_auc": 0.4086
+    },
+    {
+     "ad": "RF derinlik=12",
+     "agirlikli": true,
+     "train_pr_auc": 1.0,
+     "oof_pr_auc": 0.5297
+    },
+    {
+     "ad": "GBT derinlik=2",
+     "agirlikli": false,
+     "train_pr_auc": 0.913,
+     "oof_pr_auc": 0.4704
+    },
+    {
+     "ad": "GBT derinlik=2",
+     "agirlikli": true,
+     "train_pr_auc": 1.0,
+     "oof_pr_auc": 0.5394
+    },
+    {
+     "ad": "GBT derinlik=3",
+     "agirlikli": false,
+     "train_pr_auc": 1.0,
+     "oof_pr_auc": 0.4777
+    },
+    {
+     "ad": "GBT derinlik=3",
+     "agirlikli": true,
+     "train_pr_auc": 1.0,
+     "oof_pr_auc": 0.5027
+    },
+    {
+     "ad": "GBT derinlik=5",
+     "agirlikli": false,
+     "train_pr_auc": 1.0,
+     "oof_pr_auc": 0.3619
+    },
+    {
+     "ad": "GBT derinlik=5",
+     "agirlikli": true,
+     "train_pr_auc": 1.0,
+     "oof_pr_auc": 0.4899
+    }
+   ],
+   "modeller": [
+    {
+     "model": "Kural (farkli_port > eşik)",
+     "aile": "Kural",
+     "esik": 896.0,
+     "oof_pr_auc": null,
+     "train_pr_auc": 0.469,
+     "test_pr_auc": 1.0,
+     "train": {
+      "tp": 7,
+      "fp": 0,
+      "fn": 8,
+      "precision": 1.0,
+      "recall": 0.467
+     },
+     "test": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0
+     }
+    },
+    {
+     "model": "LR C=0.001 +ağırlık",
+     "aile": "LR",
+     "esik": 0.9999987141440946,
+     "oof_pr_auc": 0.2967,
+     "train_pr_auc": 0.6389,
+     "test_pr_auc": 0.5,
+     "oof": {
+      "tp": 6,
+      "fp": 0,
+      "fn": 9,
+      "precision": 1.0,
+      "recall": 0.4
+     },
+     "train": {
+      "tp": 3,
+      "fp": 0,
+      "fn": 12,
+      "precision": 1.0,
+      "recall": 0.2
+     },
+     "test": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 2,
+      "precision": 0.0,
+      "recall": 0.0
+     }
+    },
+    {
+     "model": "RF derinlik=4 +ağırlık",
+     "aile": "RF",
+     "esik": 0.7766746747578084,
+     "oof_pr_auc": 0.5417,
+     "train_pr_auc": 0.9911,
+     "test_pr_auc": 1.0,
+     "oof": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 10,
+      "precision": 1.0,
+      "recall": 0.333
+     },
+     "train": {
+      "tp": 9,
+      "fp": 0,
+      "fn": 6,
+      "precision": 1.0,
+      "recall": 0.6
+     },
+     "test": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0
+     },
+     "onem": {
+      "farkli_port": 0.316,
+      "farkli_kaynak_port": 0.127,
+      "n_akis": 0.106,
+      "ort_fwd_bayt": 0.077,
+      "hedef_baglanti": 0.075,
+      "ort_paket_boyu": 0.072,
+      "ort_bwd_bayt": 0.05,
+      "kucuk_akis_orani": 0.041,
+      "ort_fwd_paket": 0.023,
+      "farkli_hedef": 0.022,
+      "maks_sure_sn": 0.019,
+      "ort_iat_sn": 0.019,
+      "ort_sure_sn": 0.018,
+      "ort_bwd_paket": 0.018,
+      "cevapsiz_orani": 0.014,
+      "syn_orani": 0.001,
+      "rst_orani": 0.0,
+      "fin_orani": 0.0
+     }
+    },
+    {
+     "model": "GBT derinlik=2 +ağırlık",
+     "aile": "GBT",
+     "esik": 0.8526782636219166,
+     "oof_pr_auc": 0.5394,
+     "train_pr_auc": 1.0,
+     "test_pr_auc": 1.0,
+     "oof": {
+      "tp": 8,
+      "fp": 0,
+      "fn": 7,
+      "precision": 1.0,
+      "recall": 0.533
+     },
+     "train": {
+      "tp": 13,
+      "fp": 0,
+      "fn": 2,
+      "precision": 1.0,
+      "recall": 0.867
+     },
+     "test": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0
+     },
+     "onem": {
+      "farkli_hedef": 0.389,
+      "ort_fwd_bayt": 0.25,
+      "farkli_port": 0.185,
+      "ort_paket_boyu": 0.098,
+      "farkli_kaynak_port": 0.05,
+      "kucuk_akis_orani": 0.026,
+      "hedef_baglanti": 0.001,
+      "n_akis": 0.0,
+      "syn_orani": 0.0,
+      "rst_orani": 0.0,
+      "fin_orani": 0.0,
+      "cevapsiz_orani": 0.0,
+      "ort_sure_sn": 0.0,
+      "maks_sure_sn": 0.0,
+      "ort_iat_sn": 0.0,
+      "ort_fwd_paket": 0.0,
+      "ort_bwd_paket": 0.0,
+      "ort_bwd_bayt": 0.0
+     }
+    }
+   ]
+  },
+  "y_ps_kat2": {
+   "hedef": "y_ps",
+   "test_kat": 2,
+   "filtreden_kacan_pozitif": 0,
+   "train_n": 14455,
+   "train_poz": 10,
+   "test_n": 4939,
+   "test_poz": 6,
+   "izgara": [
+    {
+     "ad": "LR C=0.001",
+     "agirlikli": false,
+     "train_pr_auc": 0.54,
+     "oof_pr_auc": 0.4579
+    },
+    {
+     "ad": "LR C=0.001",
+     "agirlikli": true,
+     "train_pr_auc": 0.7502,
+     "oof_pr_auc": 0.4577
+    },
+    {
+     "ad": "LR C=0.01",
+     "agirlikli": false,
+     "train_pr_auc": 0.5112,
+     "oof_pr_auc": 0.2307
+    },
+    {
+     "ad": "LR C=0.01",
+     "agirlikli": true,
+     "train_pr_auc": 0.6871,
+     "oof_pr_auc": 0.4576
+    },
+    {
+     "ad": "LR C=0.1",
+     "agirlikli": false,
+     "train_pr_auc": 0.5096,
+     "oof_pr_auc": 0.0291
+    },
+    {
+     "ad": "LR C=0.1",
+     "agirlikli": true,
+     "train_pr_auc": 0.5199,
+     "oof_pr_auc": 0.458
+    },
+    {
+     "ad": "RF derinlik=4",
+     "agirlikli": false,
+     "train_pr_auc": 0.9938,
+     "oof_pr_auc": 0.4838
+    },
+    {
+     "ad": "RF derinlik=4",
+     "agirlikli": true,
+     "train_pr_auc": 1.0,
+     "oof_pr_auc": 0.6895
+    },
+    {
+     "ad": "RF derinlik=8",
+     "agirlikli": false,
+     "train_pr_auc": 1.0,
+     "oof_pr_auc": 0.4838
+    },
+    {
+     "ad": "RF derinlik=8",
+     "agirlikli": true,
+     "train_pr_auc": 1.0,
+     "oof_pr_auc": 0.6937
+    },
+    {
+     "ad": "RF derinlik=12",
+     "agirlikli": false,
+     "train_pr_auc": 1.0,
+     "oof_pr_auc": 0.4838
+    },
+    {
+     "ad": "RF derinlik=12",
+     "agirlikli": true,
+     "train_pr_auc": 1.0,
+     "oof_pr_auc": 0.6937
+    },
+    {
+     "ad": "GBT derinlik=2",
+     "agirlikli": false,
+     "train_pr_auc": 1.0,
+     "oof_pr_auc": 0.618
+    },
+    {
+     "ad": "GBT derinlik=2",
+     "agirlikli": true,
+     "train_pr_auc": 1.0,
+     "oof_pr_auc": 0.621
+    },
+    {
+     "ad": "GBT derinlik=3",
+     "agirlikli": false,
+     "train_pr_auc": 1.0,
+     "oof_pr_auc": 0.6893
+    },
+    {
+     "ad": "GBT derinlik=3",
+     "agirlikli": true,
+     "train_pr_auc": 1.0,
+     "oof_pr_auc": 0.6228
+    },
+    {
+     "ad": "GBT derinlik=5",
+     "agirlikli": false,
+     "train_pr_auc": 1.0,
+     "oof_pr_auc": 0.6893
+    },
+    {
+     "ad": "GBT derinlik=5",
+     "agirlikli": true,
+     "train_pr_auc": 1.0,
+     "oof_pr_auc": 0.6228
+    }
+   ],
+   "modeller": [
+    {
+     "model": "Kural (farkli_port > eşik)",
+     "aile": "Kural",
+     "esik": 896.0,
+     "oof_pr_auc": null,
+     "train_pr_auc": 0.8008,
+     "test_pr_auc": 0.1698,
+     "train": {
+      "tp": 8,
+      "fp": 0,
+      "fn": 2,
+      "precision": 1.0,
+      "recall": 0.8
+     },
+     "test": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 5,
+      "precision": 1.0,
+      "recall": 0.167
+     }
+    },
+    {
+     "model": "LR C=0.1 +ağırlık",
+     "aile": "LR",
+     "esik": 0.499916138690344,
+     "oof_pr_auc": 0.458,
+     "train_pr_auc": 0.4644,
+     "test_pr_auc": 0.1724,
+     "oof": {
+      "tp": 8,
+      "fp": 0,
+      "fn": 2,
+      "precision": 1.0,
+      "recall": 0.8
+     },
+     "train": {
+      "tp": 8,
+      "fp": 0,
+      "fn": 2,
+      "precision": 1.0,
+      "recall": 0.8
+     },
+     "test": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 5,
+      "precision": 1.0,
+      "recall": 0.167
+     }
+    },
+    {
+     "model": "RF derinlik=8 +ağırlık",
+     "aile": "RF",
+     "esik": 0.8887513313004699,
+     "oof_pr_auc": 0.6937,
+     "train_pr_auc": 1.0,
+     "test_pr_auc": 0.2039,
+     "oof": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 8,
+      "precision": 1.0,
+      "recall": 0.2
+     },
+     "train": {
+      "tp": 6,
+      "fp": 0,
+      "fn": 4,
+      "precision": 1.0,
+      "recall": 0.6
+     },
+     "test": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 5,
+      "precision": 1.0,
+      "recall": 0.167
+     },
+     "onem": {
+      "farkli_port": 0.262,
+      "n_akis": 0.156,
+      "hedef_baglanti": 0.122,
+      "ort_fwd_paket": 0.083,
+      "ort_fwd_bayt": 0.073,
+      "ort_paket_boyu": 0.066,
+      "farkli_kaynak_port": 0.051,
+      "maks_sure_sn": 0.037,
+      "ort_bwd_paket": 0.033,
+      "kucuk_akis_orani": 0.029,
+      "ort_bwd_bayt": 0.028,
+      "ort_iat_sn": 0.017,
+      "ort_sure_sn": 0.016,
+      "farkli_hedef": 0.013,
+      "cevapsiz_orani": 0.01,
+      "syn_orani": 0.003,
+      "fin_orani": 0.002,
+      "rst_orani": 0.0
+     }
+    },
+    {
+     "model": "GBT derinlik=3",
+     "aile": "GBT",
+     "esik": 0.03449825232574688,
+     "oof_pr_auc": 0.6893,
+     "train_pr_auc": 1.0,
+     "test_pr_auc": 0.5838,
+     "oof": {
+      "tp": 8,
+      "fp": 1,
+      "fn": 2,
+      "precision": 0.889,
+      "recall": 0.8
+     },
+     "train": {
+      "tp": 10,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0
+     },
+     "test": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 5,
+      "precision": 1.0,
+      "recall": 0.167
+     },
+     "onem": {
+      "ort_fwd_paket": 0.511,
+      "ort_fwd_bayt": 0.2,
+      "farkli_port": 0.199,
+      "kucuk_akis_orani": 0.089,
+      "ort_paket_boyu": 0.0,
+      "n_akis": 0.0,
+      "farkli_hedef": 0.0,
+      "hedef_baglanti": 0.0,
+      "farkli_kaynak_port": 0.0,
+      "syn_orani": 0.0,
+      "rst_orani": 0.0,
+      "fin_orani": 0.0,
+      "cevapsiz_orani": 0.0,
+      "ort_sure_sn": 0.0,
+      "maks_sure_sn": 0.0,
+      "ort_iat_sn": 0.0,
+      "ort_bwd_paket": 0.0,
+      "ort_bwd_bayt": 0.0
+     }
+    }
+   ]
+  },
+  "y_ps_kat3": {
+   "hedef": "y_ps",
+   "test_kat": 3,
+   "filtreden_kacan_pozitif": 0,
+   "train_n": 14758,
+   "train_poz": 14,
+   "test_n": 4667,
+   "test_poz": 3,
+   "izgara": [
+    {
+     "ad": "LR C=0.001",
+     "agirlikli": false,
+     "train_pr_auc": 0.4454,
+     "oof_pr_auc": 0.4234
+    },
+    {
+     "ad": "LR C=0.001",
+     "agirlikli": true,
+     "train_pr_auc": 0.7195,
+     "oof_pr_auc": 0.4179
+    },
+    {
+     "ad": "LR C=0.01",
+     "agirlikli": false,
+     "train_pr_auc": 0.4246,
+     "oof_pr_auc": 0.4275
+    },
+    {
+     "ad": "LR C=0.01",
+     "agirlikli": true,
+     "train_pr_auc": 0.5449,
+     "oof_pr_auc": 0.4177
+    },
+    {
+     "ad": "LR C=0.1",
+     "agirlikli": false,
+     "train_pr_auc": 0.423,
+     "oof_pr_auc": 0.0796
+    },
+    {
+     "ad": "LR C=0.1",
+     "agirlikli": true,
+     "train_pr_auc": 0.4489,
+     "oof_pr_auc": 0.4183
+    },
+    {
+     "ad": "RF derinlik=4",
+     "agirlikli": false,
+     "train_pr_auc": 0.9866,
+     "oof_pr_auc": 0.6436
+    },
+    {
+     "ad": "RF derinlik=4",
+     "agirlikli": true,
+     "train_pr_auc": 1.0,
+     "oof_pr_auc": 0.6492
+    },
+    {
+     "ad": "RF derinlik=8",
+     "agirlikli": false,
+     "train_pr_auc": 1.0,
+     "oof_pr_auc": 0.6589
+    },
+    {
+     "ad": "RF derinlik=8",
+     "agirlikli": true,
+     "train_pr_auc": 1.0,
+     "oof_pr_auc": 0.6608
+    },
+    {
+     "ad": "RF derinlik=12",
+     "agirlikli": false,
+     "train_pr_auc": 1.0,
+     "oof_pr_auc": 0.6589
+    },
+    {
+     "ad": "RF derinlik=12",
+     "agirlikli": true,
+     "train_pr_auc": 1.0,
+     "oof_pr_auc": 0.6608
+    },
+    {
+     "ad": "GBT derinlik=2",
+     "agirlikli": false,
+     "train_pr_auc": 0.9335,
+     "oof_pr_auc": 0.5266
+    },
+    {
+     "ad": "GBT derinlik=2",
+     "agirlikli": true,
+     "train_pr_auc": 1.0,
+     "oof_pr_auc": 0.6301
+    },
+    {
+     "ad": "GBT derinlik=3",
+     "agirlikli": false,
+     "train_pr_auc": 1.0,
+     "oof_pr_auc": 0.6466
+    },
+    {
+     "ad": "GBT derinlik=3",
+     "agirlikli": true,
+     "train_pr_auc": 1.0,
+     "oof_pr_auc": 0.6471
+    },
+    {
+     "ad": "GBT derinlik=5",
+     "agirlikli": false,
+     "train_pr_auc": 1.0,
+     "oof_pr_auc": 0.7173
+    },
+    {
+     "ad": "GBT derinlik=5",
+     "agirlikli": true,
+     "train_pr_auc": 1.0,
+     "oof_pr_auc": 0.7667
+    }
+   ],
+   "modeller": [
+    {
+     "model": "Kural (farkli_port > eşik)",
+     "aile": "Kural",
+     "esik": 896.0,
+     "oof_pr_auc": null,
+     "train_pr_auc": 0.6446,
+     "test_pr_auc": 0.6678,
+     "train": {
+      "tp": 9,
+      "fp": 0,
+      "fn": 5,
+      "precision": 1.0,
+      "recall": 0.643
+     },
+     "test": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 1,
+      "precision": 1.0,
+      "recall": 0.667
+     }
+    },
+    {
+     "model": "LR C=0.01",
+     "aile": "LR",
+     "esik": 0.03592156892184728,
+     "oof_pr_auc": 0.4275,
+     "train_pr_auc": 0.4369,
+     "test_pr_auc": 0.4167,
+     "oof": {
+      "tp": 9,
+      "fp": 0,
+      "fn": 5,
+      "precision": 1.0,
+      "recall": 0.643
+     },
+     "train": {
+      "tp": 9,
+      "fp": 0,
+      "fn": 5,
+      "precision": 1.0,
+      "recall": 0.643
+     },
+     "test": {
+      "tp": 2,
+      "fp": 1,
+      "fn": 1,
+      "precision": 0.667,
+      "recall": 0.667
+     }
+    },
+    {
+     "model": "RF derinlik=8 +ağırlık",
+     "aile": "RF",
+     "esik": 0.6291911239030845,
+     "oof_pr_auc": 0.6608,
+     "train_pr_auc": 1.0,
+     "test_pr_auc": 0.9028,
+     "oof": {
+      "tp": 9,
+      "fp": 0,
+      "fn": 5,
+      "precision": 1.0,
+      "recall": 0.643
+     },
+     "train": {
+      "tp": 14,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0
+     },
+     "test": {
+      "tp": 2,
+      "fp": 1,
+      "fn": 1,
+      "precision": 0.667,
+      "recall": 0.667
+     },
+     "onem": {
+      "farkli_port": 0.311,
+      "n_akis": 0.145,
+      "hedef_baglanti": 0.109,
+      "ort_fwd_bayt": 0.078,
+      "ort_fwd_paket": 0.066,
+      "farkli_kaynak_port": 0.057,
+      "ort_paket_boyu": 0.049,
+      "kucuk_akis_orani": 0.044,
+      "maks_sure_sn": 0.024,
+      "ort_sure_sn": 0.023,
+      "ort_bwd_bayt": 0.022,
+      "farkli_hedef": 0.021,
+      "ort_bwd_paket": 0.018,
+      "cevapsiz_orani": 0.016,
+      "ort_iat_sn": 0.012,
+      "syn_orani": 0.005,
+      "fin_orani": 0.0,
+      "rst_orani": 0.0
+     }
+    },
+    {
+     "model": "GBT derinlik=5 +ağırlık",
+     "aile": "GBT",
+     "esik": 0.9740812456541537,
+     "oof_pr_auc": 0.7667,
+     "train_pr_auc": 1.0,
+     "test_pr_auc": 0.4286,
+     "oof": {
+      "tp": 9,
+      "fp": 0,
+      "fn": 5,
+      "precision": 1.0,
+      "recall": 0.643
+     },
+     "train": {
+      "tp": 14,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0
+     },
+     "test": {
+      "tp": 3,
+      "fp": 4,
+      "fn": 0,
+      "precision": 0.429,
+      "recall": 1.0
+     },
+     "onem": {
+      "farkli_port": 0.764,
+      "farkli_kaynak_port": 0.157,
+      "ort_fwd_paket": 0.054,
+      "ort_fwd_bayt": 0.025,
+      "rst_orani": 0.0,
+      "cevapsiz_orani": 0.0,
+      "maks_sure_sn": 0.0,
+      "fin_orani": 0.0,
+      "ort_bwd_paket": 0.0,
+      "ort_paket_boyu": 0.0,
+      "syn_orani": 0.0,
+      "ort_sure_sn": 0.0,
+      "hedef_baglanti": 0.0,
+      "kucuk_akis_orani": 0.0,
+      "n_akis": 0.0,
+      "farkli_hedef": 0.0,
+      "ort_iat_sn": 0.0,
+      "ort_bwd_bayt": 0.0
+     }
+    }
+   ]
+  },
+  "y_ps_kat4": {
+   "hedef": "y_ps",
+   "test_kat": 4,
+   "filtreden_kacan_pozitif": 0,
+   "train_n": 16499,
+   "train_poz": 17,
+   "test_n": 3269,
+   "test_poz": 2,
+   "izgara": [
+    {
+     "ad": "LR C=0.001",
+     "agirlikli": false,
+     "train_pr_auc": 0.6245,
+     "oof_pr_auc": 0.4542
+    },
+    {
+     "ad": "LR C=0.001",
+     "agirlikli": true,
+     "train_pr_auc": 0.7533,
+     "oof_pr_auc": 0.4786
+    },
+    {
+     "ad": "LR C=0.01",
+     "agirlikli": false,
+     "train_pr_auc": 0.5683,
+     "oof_pr_auc": 0.4587
+    },
+    {
+     "ad": "LR C=0.01",
+     "agirlikli": true,
+     "train_pr_auc": 0.7099,
+     "oof_pr_auc": 0.4594
+    },
+    {
+     "ad": "LR C=0.1",
+     "agirlikli": false,
+     "train_pr_auc": 0.5687,
+     "oof_pr_auc": 0.361
+    },
+    {
+     "ad": "LR C=0.1",
+     "agirlikli": true,
+     "train_pr_auc": 0.6397,
+     "oof_pr_auc": 0.4574
+    },
+    {
+     "ad": "RF derinlik=4",
+     "agirlikli": false,
+     "train_pr_auc": 0.9902,
+     "oof_pr_auc": 0.6774
+    },
+    {
+     "ad": "RF derinlik=4",
+     "agirlikli": true,
+     "train_pr_auc": 1.0,
+     "oof_pr_auc": 0.7063
+    },
+    {
+     "ad": "RF derinlik=8",
+     "agirlikli": false,
+     "train_pr_auc": 1.0,
+     "oof_pr_auc": 0.7108
+    },
+    {
+     "ad": "RF derinlik=8",
+     "agirlikli": true,
+     "train_pr_auc": 1.0,
+     "oof_pr_auc": 0.7139
+    },
+    {
+     "ad": "RF derinlik=12",
+     "agirlikli": false,
+     "train_pr_auc": 1.0,
+     "oof_pr_auc": 0.7107
+    },
+    {
+     "ad": "RF derinlik=12",
+     "agirlikli": true,
+     "train_pr_auc": 1.0,
+     "oof_pr_auc": 0.7139
+    },
+    {
+     "ad": "GBT derinlik=2",
+     "agirlikli": false,
+     "train_pr_auc": 0.9362,
+     "oof_pr_auc": 0.6496
+    },
+    {
+     "ad": "GBT derinlik=2",
+     "agirlikli": true,
+     "train_pr_auc": 1.0,
+     "oof_pr_auc": 0.7066
+    },
+    {
+     "ad": "GBT derinlik=3",
+     "agirlikli": false,
+     "train_pr_auc": 1.0,
+     "oof_pr_auc": 0.6953
+    },
+    {
+     "ad": "GBT derinlik=3",
+     "agirlikli": true,
+     "train_pr_auc": 1.0,
+     "oof_pr_auc": 0.5985
+    },
+    {
+     "ad": "GBT derinlik=5",
+     "agirlikli": false,
+     "train_pr_auc": 1.0,
+     "oof_pr_auc": 0.7062
+    },
+    {
+     "ad": "GBT derinlik=5",
+     "agirlikli": true,
+     "train_pr_auc": 1.0,
+     "oof_pr_auc": 0.6181
+    }
+   ],
+   "modeller": [
+    {
+     "model": "Kural (farkli_port > eşik)",
+     "aile": "Kural",
+     "esik": 896.0,
+     "oof_pr_auc": null,
+     "train_pr_auc": 0.649,
+     "test_pr_auc": 0.0014,
+     "train": {
+      "tp": 11,
+      "fp": 0,
+      "fn": 6,
+      "precision": 1.0,
+      "recall": 0.647
+     },
+     "test": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 2,
+      "precision": 0.0,
+      "recall": 0.0
+     }
+    },
+    {
+     "model": "LR C=0.001 +ağırlık",
+     "aile": "LR",
+     "esik": 0.9670045400852705,
+     "oof_pr_auc": 0.4786,
+     "train_pr_auc": 0.7794,
+     "test_pr_auc": 0.0091,
+     "oof": {
+      "tp": 11,
+      "fp": 0,
+      "fn": 6,
+      "precision": 1.0,
+      "recall": 0.647
+     },
+     "train": {
+      "tp": 11,
+      "fp": 0,
+      "fn": 6,
+      "precision": 1.0,
+      "recall": 0.647
+     },
+     "test": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 2,
+      "precision": 0.0,
+      "recall": 0.0
+     }
+    },
+    {
+     "model": "RF derinlik=8 +ağırlık",
+     "aile": "RF",
+     "esik": 0.4660654721513835,
+     "oof_pr_auc": 0.7139,
+     "train_pr_auc": 1.0,
+     "test_pr_auc": 0.0667,
+     "oof": {
+      "tp": 12,
+      "fp": 0,
+      "fn": 5,
+      "precision": 1.0,
+      "recall": 0.706
+     },
+     "train": {
+      "tp": 17,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0
+     },
+     "test": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 2,
+      "precision": 0.0,
+      "recall": 0.0
+     },
+     "onem": {
+      "farkli_port": 0.302,
+      "n_akis": 0.144,
+      "farkli_kaynak_port": 0.1,
+      "hedef_baglanti": 0.092,
+      "ort_fwd_bayt": 0.077,
+      "ort_fwd_paket": 0.076,
+      "kucuk_akis_orani": 0.051,
+      "ort_paket_boyu": 0.048,
+      "ort_bwd_bayt": 0.019,
+      "cevapsiz_orani": 0.018,
+      "maks_sure_sn": 0.017,
+      "ort_iat_sn": 0.016,
+      "ort_bwd_paket": 0.016,
+      "ort_sure_sn": 0.014,
+      "farkli_hedef": 0.007,
+      "syn_orani": 0.002,
+      "fin_orani": 0.0,
+      "rst_orani": 0.0
+     }
+    },
+    {
+     "model": "GBT derinlik=2 +ağırlık",
+     "aile": "GBT",
+     "esik": 0.5575881354249776,
+     "oof_pr_auc": 0.7066,
+     "train_pr_auc": 1.0,
+     "test_pr_auc": 0.0009,
+     "oof": {
+      "tp": 12,
+      "fp": 0,
+      "fn": 5,
+      "precision": 1.0,
+      "recall": 0.706
+     },
+     "train": {
+      "tp": 17,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0
+     },
+     "test": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 2,
+      "precision": 0.0,
+      "recall": 0.0
+     },
+     "onem": {
+      "farkli_kaynak_port": 0.433,
+      "farkli_port": 0.422,
+      "ort_fwd_bayt": 0.11,
+      "ort_iat_sn": 0.01,
+      "ort_fwd_paket": 0.009,
+      "kucuk_akis_orani": 0.009,
+      "ort_paket_boyu": 0.006,
+      "maks_sure_sn": 0.001,
+      "n_akis": 0.0,
+      "farkli_hedef": 0.0,
+      "hedef_baglanti": 0.0,
+      "syn_orani": 0.0,
+      "rst_orani": 0.0,
+      "fin_orani": 0.0,
+      "cevapsiz_orani": 0.0,
+      "ort_sure_sn": 0.0,
+      "ort_bwd_paket": 0.0,
+      "ort_bwd_bayt": 0.0
+     }
+    }
+   ]
+  }
+ }
+}

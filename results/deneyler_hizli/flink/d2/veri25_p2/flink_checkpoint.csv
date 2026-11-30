@@ -1,2 +1,0 @@
-id,status,is_savepoint,trigger_timestamp,latest_ack_timestamp,end_to_end_duration,checkpointed_size,state_size,processed_data,persisted_data,alignment_buffered,num_acknowledged_subtasks,num_subtasks,failure_message
-1,COMPLETED,False,1795790049791,1795790049900,109,41824,41824,0,0,0,8,8,

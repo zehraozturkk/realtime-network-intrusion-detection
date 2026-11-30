@@ -1,0 +1,60 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+26/11/30 01:49:08 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/11/30 01:49:09 INFO SparkContext: Running Spark version 4.2.0
+26/11/30 01:49:09 INFO SparkContext: OS info Linux, 7.0.14-linuxkit, aarch64
+26/11/30 01:49:09 INFO SparkContext: Java version 21.0.11+10-LTS
+26/11/30 01:49:09 INFO ResourceUtils: ==============================================================
+26/11/30 01:49:09 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/11/30 01:49:09 INFO ResourceUtils: ==============================================================
+26/11/30 01:49:09 INFO SparkContext: Submitted application: detect-spark-kume-p2-ml
+26/11/30 01:49:09 INFO SecurityManager: Changing view acls to: spark
+26/11/30 01:49:09 INFO SecurityManager: Changing modify acls to: spark
+26/11/30 01:49:09 INFO SecurityManager: Changing view acls groups to: spark
+26/11/30 01:49:09 INFO SecurityManager: Changing modify acls groups to: spark
+26/11/30 01:49:09 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: spark groups with view permissions: EMPTY; users with modify permissions: spark; groups with modify permissions: EMPTY; RPC SSL disabled
+26/11/30 01:49:09 INFO Utils: Successfully started service 'sparkDriver' on port 43087.
+26/11/30 01:49:09 INFO SparkEnv: Registering MapOutputTracker
+26/11/30 01:49:09 INFO SparkEnv: Registering BlockManagerMaster
+26/11/30 01:49:09 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/11/30 01:49:09 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/11/30 01:49:09 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/11/30 01:49:09 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-80ec2f68-4c1b-468c-8095-ec0270deb2ee
+26/11/30 01:49:09 INFO SparkEnv: Registering OutputCommitCoordinator
+26/11/30 01:49:09 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/11/30 01:49:09 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/11/30 01:49:09 INFO SparkContext: Added JAR file:///opt/proje/jars/commons-pool2-2.13.1.jar at spark://spark-master:43087/jars/commons-pool2-2.13.1.jar with timestamp 1796003349264
+26/11/30 01:49:09 INFO SparkContext: Added JAR file:///opt/proje/jars/kafka-clients-3.9.2.jar at spark://spark-master:43087/jars/kafka-clients-3.9.2.jar with timestamp 1796003349264
+26/11/30 01:49:09 INFO SparkContext: Added JAR file:///opt/proje/jars/spark-sql-kafka-0-10_2.13-4.2.0.jar at spark://spark-master:43087/jars/spark-sql-kafka-0-10_2.13-4.2.0.jar with timestamp 1796003349264
+26/11/30 01:49:09 INFO SparkContext: Added JAR file:///opt/proje/jars/spark-token-provider-kafka-0-10_2.13-4.2.0.jar at spark://spark-master:43087/jars/spark-token-provider-kafka-0-10_2.13-4.2.0.jar with timestamp 1796003349264
+26/11/30 01:49:09 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 2, script: , vendor: , memory -> name: memory, amount: 1500, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/11/30 01:49:09 INFO ResourceProfile: Limiting resource is cpus at 2 tasks per executor
+26/11/30 01:49:09 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/11/30 01:49:09 INFO SecurityManager: Changing view acls to: spark
+26/11/30 01:49:09 INFO SecurityManager: Changing modify acls to: spark
+26/11/30 01:49:09 INFO SecurityManager: Changing view acls groups to: spark
+26/11/30 01:49:09 INFO SecurityManager: Changing modify acls groups to: spark
+26/11/30 01:49:09 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: spark groups with view permissions: EMPTY; users with modify permissions: spark; groups with modify permissions: EMPTY; RPC SSL disabled
+26/11/30 01:49:09 INFO StandaloneAppClient$ClientEndpoint: Connecting to master spark://spark-master:7077...
+26/11/30 01:49:09 INFO TransportClientFactory: Successfully created connection to spark-master/172.21.0.2:7077 after 8 ms (0 ms spent in bootstraps)
+26/11/30 01:49:09 INFO StandaloneSchedulerBackend: Connected to Spark cluster with app ID app-20261130014909-0032
+26/11/30 01:49:09 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261130014909-0032/0 on worker-20261129213525-172.21.0.4-34555 (172.21.0.4:34555) with 2 core(s)
+26/11/30 01:49:09 INFO StandaloneSchedulerBackend: Granted executor ID app-20261130014909-0032/0 on hostPort 172.21.0.4:34555 with 2 core(s), 1500.0 MiB RAM
+26/11/30 01:49:09 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 45293.
+26/11/30 01:49:09 INFO NettyBlockTransferService: Server created on spark-master:45293
+26/11/30 01:49:09 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/11/30 01:49:09 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, spark-master, 45293, None)
+26/11/30 01:49:09 INFO BlockManagerMasterEndpoint: Registering block manager spark-master:45293 with 1048.8 MiB RAM, BlockManagerId(driver, spark-master, 45293, None)
+26/11/30 01:49:09 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, spark-master, 45293, None)
+26/11/30 01:49:09 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, spark-master, 45293, None)
+26/11/30 01:49:09 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261130014909-0032/0 is now RUNNING
+26/11/30 01:49:09 INFO StandaloneSchedulerBackend: SchedulerBackend is ready for scheduling beginning after reached minRegisteredResourcesRatio: 0.0
+26/11/30 01:49:10 INFO StandaloneSchedulerBackend$StandaloneDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (172.21.0.4:56288) with ID 0, ResourceProfileId 0
+26/11/30 01:49:10 INFO BlockManagerMasterEndpoint: Registering block manager 172.21.0.4:42959 with 720.0 MiB RAM, BlockManagerId(0, 172.21.0.4, 42959, None)
+26/11/30 01:49:11 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+[spark] çalışıyor: spark://spark-master:7077 p=2 trigger=5.0s checkpoint=/opt/proje/checkpoints/spark/ml-spark-d4-ckpt5s tespit=ml
+26/11/30 01:49:11 WARN MicroBatchExecution: Disabling AQE since AQE is not supported in stateful workloads.
+26/11/30 01:49:12 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+[spark] durduruluyor...
+26/11/30 01:51:38 WARN DAGScheduler: Failed to cancel job group 2244ffa4-8a63-4e65-8d61-eab92ff21e2a. Cannot find active jobs for it.
+26/11/30 01:51:38 WARN DAGScheduler: Failed to cancel job group 2244ffa4-8a63-4e65-8d61-eab92ff21e2a. Cannot find active jobs for it.

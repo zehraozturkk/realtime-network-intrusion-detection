@@ -16,6 +16,9 @@ Kullanım
   python experiments/kosucu.py --motor flink --deney 1 --sec hiz1000_p1 hiz5000_p2
   python experiments/kosucu.py --motor flink --deney 4 --hizli    # süreler 1/4 (deneme) → results/deneyler_hizli/
   python experiments/kosucu.py --liste                            # matrisi göster
+  python experiments/kosucu.py --tespit ml --motor flink --deney 1   # ML hattı → results/deneyler_ml/
+--tespit kural (varsayılan): eşik kuralı (flink_jobs/detect.sql, detect_spark.py --tespit kural) → results/deneyler/
+--tespit ml              : lojistik regresyon (flink_jobs/detect_ml.sql, detect_spark.py --tespit ml) → results/deneyler_ml/
 Biten koşu (meta.json durum=tamam) atlanır; --yeniden ile tekrar koşulur. Yarıda kalan deney
 aynı komutla kaldığı yerden devam eder.
 
@@ -46,6 +49,7 @@ from metrik_toplayici import FlinkToplayici, KafkaUcToplayici, spark_duzlestir, 
 from ortak import PROJE, PY, log, simdi_ms  # noqa: E402
 
 SONUC = os.path.join(PROJE, "results", "deneyler")
+TESPIT = {"ad": "kural"}          # main() --tespit ile değiştirir
 
 
 # ---------------------------------------------------------------- matris
@@ -123,11 +127,108 @@ def son_json(yol):
     return None
 
 
+# ---------------------------------------------------------------- Spark kümesi (Docker)
+# Streaming deneylerinde Spark, Flink'le aynı kaynağa sahip bir kümede çalışır:
+#   Flink: 2 TaskManager × 4 slot × 2,5 GB      Spark: 2 worker × 4 çekirdek × 2,5 GB
+# Paralellik p → spark.cores.max = p, executor başına min(p, 4) çekirdek: p ≤ 4 tek worker'da tek executor
+# (Flink de p ≤ 4'te slotları tek TaskManager'dan doldurur), p = 8 iki worker'da iki executor.
+SPARK_DUZEN = {"ad": "kume"}                     # main() --spark ile değiştirir
+SPARK_YML = os.path.join(PROJE, "docker-compose.spark.yml")
+SPARK_MASTER = "spark://spark-master:7077"
+KAP = "/opt/proje"                               # proje klasörünün container içindeki yolu
+
+
+def kap(yol):
+    return yol.replace(PROJE, KAP, 1)
+
+
+def spark_compose(*a):
+    return ["docker", "compose", "-f", SPARK_YML, *a]
+
+
+def spark_kume_durumu():
+    try:
+        import urllib.request
+        with urllib.request.urlopen("http://localhost:8090/json/", timeout=3) as r:
+            return json.load(r)
+    except Exception:
+        return None
+
+
+def spark_surucu_sinyal(sinyal):
+    """Container'daki driver'a sinyal: TERM yalnızca Python sürecine (sorguyu düzgün kapatır),
+    KILL hem Python'a hem SparkSubmit JVM'ine. docker exec sinyalleri içeri iletmediği için /proc taranır."""
+    desen = '"python3 "*detect_spark.py*' if sinyal == "TERM" else "*detect_spark.py*"   # boşluk tırnakta: case deseni tek kelime
+    betik = ('for p in /proc/[0-9]*; do [ "${p#/proc/}" = "$$" ] && continue; '
+             'c=$(tr "\\0" " " < $p/cmdline 2>/dev/null); '
+             f'case "$c" in {desen}) kill -{sinyal} ${{p#/proc/}} 2>/dev/null;; esac; done')
+    r = subprocess.run(spark_compose("exec", "-T", "spark-master", "sh", "-c", betik), cwd=PROJE,
+                       capture_output=True, text=True)
+    if r.returncode != 0 and "is not running" not in r.stderr:
+        log(f"driver'a {sinyal} gönderilemedi:", r.stderr.strip()[-300:])
+
+
+def spark_kume_hazirla(bekle=120):
+    """Flink'i durdurur (aynı anda koşmasınlar), Spark kümesini 2 worker × 4 çekirdek × 2,5 GB ile açar,
+    önceki koşudan kalmış driver varsa öldürür."""
+    calisan = ortak.kabuk(["docker", "ps", "--format", "{{.Names}}"], sessiz=True).split()
+    if any("jobmanager" in c or "taskmanager" in c for c in calisan):
+        log("Flink container'ları durduruluyor (Spark koşarken kaynak paylaşmasınlar)")
+        ortak.kabuk(["docker", "compose", "stop", "jobmanager", "taskmanager"], sessiz=True)
+    d = spark_kume_durumu()
+    hazir = d and d.get("aliveworkers") == 2 and all(w["cores"] == 4 for w in d["workers"] if w["state"] == "ALIVE")
+    if not hazir:
+        log("Spark kümesi açılıyor: 2 worker × 4 çekirdek × 2,5 GB")
+        env = dict(os.environ, SPARK_WORKER_CORES="4", SPARK_WORKER_MEMORY="2560m")
+        subprocess.run(spark_compose("up", "-d", "--scale", "spark-worker=2"), cwd=PROJE, env=env,
+                       capture_output=True, check=True)
+        bas = time.time()
+        while time.time() - bas < bekle:
+            d = spark_kume_durumu()
+            if d and d.get("aliveworkers") == 2 and all(w["cores"] == 4 for w in d["workers"] if w["state"] == "ALIVE"):
+                break
+            time.sleep(1)
+        else:
+            raise RuntimeError("Spark kümesi hazır olmadı (2 worker × 4 çekirdek bekleniyordu)")
+    spark_surucu_sinyal("KILL")
+    bas = time.time()
+    while time.time() - bas < 60 and (spark_kume_durumu() or {}).get("activeapps"):
+        time.sleep(1)
+
+
+def spark_durdur(p, bekle=90):
+    if p is None or p.poll() is not None:
+        return
+    if SPARK_DUZEN["ad"] == "kume":
+        spark_surucu_sinyal("TERM")
+        try:
+            p.wait(bekle)
+        except subprocess.TimeoutExpired:
+            spark_surucu_sinyal("KILL")
+            p.wait(30)
+    else:
+        nazikce_durdur(p, bekle)
+
+
 # ---------------------------------------------------------------- Spark
 def spark_argv(k, klasor, ckpt):
+    if SPARK_DUZEN["ad"] == "kume":
+        pr = k["paralellik"]
+        jars = ",".join(f"{KAP}/jars/{j}" for j in sorted(os.listdir(os.path.join(PROJE, "jars", "spark")))
+                        if j.endswith(".jar"))
+        return spark_compose(
+            "exec", "-T", "spark-master", "/opt/spark/bin/spark-submit", "--master", SPARK_MASTER,
+            "--jars", jars, "--driver-memory", "2g",
+            "--conf", f"spark.cores.max={pr}", "--conf", f"spark.executor.cores={min(pr, 4)}",
+            "--conf", "spark.executor.memory=1500m",
+            f"{KAP}/spark_jobs/detect_spark.py", "--master", SPARK_MASTER, "--bootstrap", "kafka:29092",
+            "--paralellik", str(pr), "--trigger", str(k["trigger_sn"]), "--checkpoint", kap(ckpt),
+            "--metrik", kap(os.path.join(klasor, "spark_progress.jsonl")), "--tespit", TESPIT["ad"]) + (
+            ["--available-now"] if k.get("sinirli") else [])
     return [PY, os.path.join("spark_jobs", "detect_spark.py"), "--paralellik", str(k["paralellik"]),
             "--trigger", str(k["trigger_sn"]), "--checkpoint", ckpt,
-            "--metrik", os.path.join(klasor, "spark_progress.jsonl")] + (["--available-now"] if k.get("sinirli") else [])
+            "--metrik", os.path.join(klasor, "spark_progress.jsonl"), "--tespit", TESPIT["ad"]] + (
+            ["--available-now"] if k.get("sinirli") else [])
 
 
 def spark_bekle_basladi(jsonl, p, onceki=0, bekle=300):
@@ -150,7 +251,7 @@ def spark_islenen(jsonl):
 
 # ---------------------------------------------------------------- tek koşu
 def kos(motor, deney, k, yeniden=False, kok=SONUC):
-    kosu_id = f"{motor}-d{deney}-{k['ad']}".replace("_", "-")
+    kosu_id = f"{'ml-' if TESPIT['ad'] == 'ml' else ''}{motor}-d{deney}-{k['ad']}".replace("_", "-")
     klasor = os.path.join(kok, motor, f"d{deney}", k["ad"])
     meta_yol = os.path.join(klasor, "meta.json")
     if not yeniden and os.path.exists(meta_yol) and json.load(open(meta_yol)).get("durum") == "tamam":
@@ -158,7 +259,9 @@ def kos(motor, deney, k, yeniden=False, kok=SONUC):
         return
     shutil.rmtree(klasor, ignore_errors=True)
     os.makedirs(klasor)
-    meta = {"motor": motor, "deney": deney, "kosu": k["ad"], "ayar": k, "durum": "basladi", "olaylar": []}
+    meta = {"motor": motor, "deney": deney, "kosu": k["ad"], "tespit": TESPIT["ad"],
+            "spark_duzen": SPARK_DUZEN["ad"] if motor == "spark" else None, "ayar": k, "durum": "basladi",
+            "olaylar": []}
 
     def olay(ad, **ek):
         meta["olaylar"].append({"t_ms": simdi_ms(), "olay": ad, **ek})
@@ -177,6 +280,8 @@ def kos(motor, deney, k, yeniden=False, kok=SONUC):
         if motor == "flink":
             ortak.flink_kume_hazirla()
             ortak.hepsini_iptal()
+        elif SPARK_DUZEN["ad"] == "kume":
+            spark_kume_hazirla()
         ortak.topic_sifirla()
         shutil.rmtree(ckpt_spark, ignore_errors=True)
         olay("topic_sifirlandi")
@@ -192,7 +297,8 @@ def kos(motor, deney, k, yeniden=False, kok=SONUC):
         # 3) motoru başlat
         if motor == "flink":
             jid = ortak.flink_job_gonder(kosu_id, k["paralellik"], k["checkpoint_sn"], k.get("zincir", True),
-                                         k.get("sinirli", False))
+                                         k.get("sinirli", False),
+                                         sql_dosya="detect_ml.sql" if TESPIT["ad"] == "ml" else "detect.sql")
             meta["jid"] = jid
             olay("job_calisiyor", jid=jid)
             toplayici = FlinkToplayici(jid, klasor)
@@ -293,7 +399,7 @@ def kos(motor, deney, k, yeniden=False, kok=SONUC):
                 pass
             ortak.job_iptal(jid)
         if motor == "spark":
-            nazikce_durdur(meta.pop("_spark_p", None) or spark_p, 90)
+            spark_durdur(meta.pop("_spark_p", None) or spark_p, 90)
         if toplayici:
             toplayici.durdur()
         for m in monitorler:
@@ -326,6 +432,58 @@ def alarm_say(klasor):
         if os.path.exists(y):
             sonuc[ad] = max(0, sum(1 for _ in open(y)) - 1)
     return sonuc
+
+
+def spark_worker_oldur(k, klasor, olay):
+    """Flink'te TaskManager'ı öldürmenin karşılığı: executor'ı çalıştıran worker container'ı docker kill.
+    fark etme  = driver'ın executor'ı kayıp (isActive = false) saydığı an
+    toparlanma = öldürmeden sonra veri işleyen ilk tamamlanmış mikro-batch
+    geri_sn sonra container yeniden başlatılır (Flink'teki gibi)."""
+    import urllib.request
+
+    def api(yol):
+        with urllib.request.urlopen("http://localhost:4041/api/v1" + yol, timeout=3) as r:
+            return json.load(r)
+
+    app = api("/applications")[0]["id"]
+    ex = [e for e in api(f"/applications/{app}/executors") if e["id"] != "driver" and e["isActive"]]
+    ip_exec = {e["hostPort"].split(":")[0]: e["id"] for e in ex}
+    isimler = ortak.kabuk(["docker", "ps", "--format", "{{.Names}}"], sessiz=True).split()
+    hedef, hedef_exec = None, None
+    for c in sorted(x for x in isimler if "spark-worker" in x):
+        ipler = ortak.kabuk(["docker", "inspect", "-f", "{{range .NetworkSettings.Networks}}{{.IPAddress}} {{end}}", c],
+                            sessiz=True).split()
+        for ip in ipler:
+            if ip in ip_exec:
+                hedef, hedef_exec = c, ip_exec[ip]
+                break
+        if hedef:
+            break
+    if not hedef:
+        raise RuntimeError(f"executor'ı çalıştıran worker bulunamadı: {ip_exec}")
+    ortak.kabuk(["docker", "kill", hedef])
+    olay("isci_olduruldu", container=hedef, executor=hedef_exec)
+    oldurme_ms, bas = simdi_ms(), time.time()
+    jsonl = os.path.join(klasor, "spark_progress.jsonl")
+    fark, toparlandi = False, False
+    while time.time() - bas < 300 and not toparlandi:
+        if not fark:
+            try:
+                e = next((x for x in api(f"/applications/{app}/allexecutors") if x["id"] == hedef_exec), None)
+                if e is not None and not e["isActive"]:
+                    olay("job_bozuldu", kaynak="driver", executor=hedef_exec)
+                    fark = True
+            except Exception:
+                pass
+        for s in spark_satirlari(jsonl):
+            if s.get("wall_ms", 0) > oldurme_ms and (s.get("numInputRows") or 0) > 0:
+                olay("job_toparlandi", batch=s.get("batchId"))
+                toparlandi = True
+                break
+        time.sleep(0.25)
+    time.sleep(max(0, k.get("geri_sn", 30) - (time.time() - bas)))
+    ortak.kabuk(["docker", "start", hedef])
+    olay("isci_geri_baslatildi", container=hedef)
 
 
 def isci_oldur(motor, k, jid, spark_p, klasor, ckpt_spark, olay, meta):
@@ -366,6 +524,8 @@ def isci_oldur(motor, k, jid, spark_p, klasor, ckpt_spark, olay, meta):
             pass
         ortak.kabuk(["docker", "start", hedef])
         olay("isci_geri_baslatildi", container=hedef)
+    elif SPARK_DUZEN["ad"] == "kume":
+        spark_worker_oldur(k, klasor, olay)
     else:
         spark_p.kill()                  # SIGKILL: temiz kapanış yok, checkpoint'ten dönülecek
         spark_p.wait()
@@ -394,13 +554,22 @@ def main():
     p.add_argument("--hizli", action="store_true", help="süreleri 1/4'e indir (deneme)")
     p.add_argument("--yeniden", action="store_true", help="bitmiş koşuları da tekrar koş")
     p.add_argument("--liste", action="store_true")
+    p.add_argument("--tespit", choices=["kural", "ml"], default="kural")
+    p.add_argument("--spark", choices=["kume", "yerel"], default="kume",
+                   help="kume: Docker'daki Spark kümesi (2 worker × 4 çekirdek); yerel: bu makinede local[n] (eski düzen)")
     a = p.parse_args()
     m = matris(a.hizli)
     if a.liste or not (a.motor and a.deney):
         for no, kosular in m.items():
             print(f"Deney {no}:", ", ".join(x["ad"] for x in kosular))
         return
-    kok = SONUC + "_hizli" if a.hizli else SONUC     # deneme koşuları gerçek sonuçlara karışmasın
+    TESPIT["ad"] = a.tespit
+    SPARK_DUZEN["ad"] = a.spark
+    if a.motor == "spark" and os.path.exists(os.path.join(PROJE, ".spark_bekle")):
+        log("'.spark_bekle' dosyası var: Spark aşaması atlandı (küme düzeni hazırlanıyor)")
+        return
+    kok = SONUC + ("_ml" if a.tespit == "ml" else "")
+    kok = kok + "_hizli" if a.hizli else kok         # deneme koşuları gerçek sonuçlara karışmasın
     os.makedirs(kok, exist_ok=True)
     for no in a.deney:
         for k in m[no]:

@@ -42,6 +42,8 @@ SEGMENTLER = {
               ("2017-07-07 12:55", "2017-07-07 13:15")],
 }
 DAKIKA_MS = 60_000
+ML_KOLONLAR = ["src_port", "sure_sn", "iat_sn", "fwd_paket", "bwd_paket", "fwd_bayt", "bwd_bayt", "paket_boyu",
+               "rst", "fin"]
 
 
 def veri_yukle(veri, segment):
@@ -56,6 +58,10 @@ def veri_yukle(veri, segment):
         "syn": t.column("SYN Flag Count").fill_null(-1).to_numpy(),
         "label": t.column("Label").to_pylist(),
     }
+    # ML özellikleri için akış kolonları (experiments/ml_model_disa_aktar.py parquet'e ekler). Eski parquet'te yoksa
+    # gönderilmez; eşik kuralı (detect.sql) bunlara ihtiyaç duymaz, ML job'u (detect_ml.sql) duyar.
+    ek = [c for c in ML_KOLONLAR if c in t.column_names]
+    ek_deger = {c: t.column(c).to_pylist() for c in ek}
     sira = np.argsort(ts, kind="stable")          # parquet zaten sıralı; garanti olsun
     maske = np.ones(len(ts), dtype=bool)
     if SEGMENTLER[segment]:
@@ -73,8 +79,15 @@ def veri_yukle(veri, segment):
         govde.append('"src_ip":"%s","dst_ip":"%s","dst_port":%d,"protocol":%d,"syn":%d,'
                      '"label":%s,"is_portscan":%d,"is_dos":%d'
                      % (sutun["src"][i], sutun["dst"][i], sutun["port"][i], sutun["proto"][i],
-                        sutun["syn"][i], etiket_json[l], l == "PortScan", "dos" in l.lower()))
+                        sutun["syn"][i], etiket_json[l], l == "PortScan", "dos" in l.lower())
+                     + "".join(',"%s":%s' % (c, _sayi(ek_deger[c][i])) for c in ek))
     return olay, govde
+
+
+def _sayi(x):
+    if x is None or x != x:
+        return "null"
+    return "%d" % x if float(x).is_integer() and abs(x) < 1e15 else "%.6g" % x
 
 
 def kademe_coz(a):

@@ -1,0 +1,595 @@
+[
+ {
+  "disarida": [
+   "DoS slowloris"
+  ],
+  "train_n": 15262,
+  "train_poz": 43,
+  "train_turler": [
+   "DDoS",
+   "DoS GoldenEye",
+   "DoS Hulk",
+   "DoS Slowhttptest"
+  ],
+  "test_n": 4181,
+  "test_poz": 23,
+  "modeller": [
+   {
+    "model": "Kural",
+    "aile": "Kural",
+    "esik": 5954.0,
+    "test": {
+     "tp": 0,
+     "fp": 4,
+     "fn": 23,
+     "precision": 0.0,
+     "recall": 0.0
+    },
+    "turler": {
+     "DoS slowloris": "0/23"
+    }
+   },
+   {
+    "model": "LR C=0.001 +ağırlık",
+    "aile": "LR",
+    "esik": 0.6847390106831706,
+    "oof_pr_auc": 0.8553,
+    "test_pr_auc": 0.9138,
+    "test": {
+     "tp": 20,
+     "fp": 5,
+     "fn": 3,
+     "precision": 0.8,
+     "recall": 0.87
+    },
+    "turler": {
+     "DoS slowloris": "20/23"
+    }
+   },
+   {
+    "model": "RF derinlik=8 +ağırlık",
+    "aile": "RF",
+    "esik": 0.16710453758585098,
+    "oof_pr_auc": 0.9467,
+    "test_pr_auc": 0.8243,
+    "test": {
+     "tp": 11,
+     "fp": 3,
+     "fn": 12,
+     "precision": 0.786,
+     "recall": 0.478
+    },
+    "turler": {
+     "DoS slowloris": "11/23"
+    }
+   },
+   {
+    "model": "GBT derinlik=3",
+    "aile": "GBT",
+    "esik": 0.7755352225933331,
+    "oof_pr_auc": 0.7224,
+    "test_pr_auc": 0.1195,
+    "test": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 23,
+     "precision": 0.0,
+     "recall": 0.0
+    },
+    "turler": {
+     "DoS slowloris": "0/23"
+    }
+   }
+  ]
+ },
+ {
+  "disarida": [
+   "DoS Slowhttptest"
+  ],
+  "train_n": 15182,
+  "train_poz": 36,
+  "train_turler": [
+   "DDoS",
+   "DoS GoldenEye",
+   "DoS Hulk",
+   "DoS slowloris"
+  ],
+  "test_n": 4170,
+  "test_poz": 18,
+  "modeller": [
+   {
+    "model": "Kural",
+    "aile": "Kural",
+    "esik": 5954.0,
+    "test": {
+     "tp": 0,
+     "fp": 4,
+     "fn": 18,
+     "precision": 0.0,
+     "recall": 0.0
+    },
+    "turler": {
+     "DoS Slowhttptest": "0/18"
+    }
+   },
+   {
+    "model": "LR C=0.001",
+    "aile": "LR",
+    "esik": 0.2765435371526558,
+    "oof_pr_auc": 0.7609,
+    "test_pr_auc": 0.6693,
+    "test": {
+     "tp": 4,
+     "fp": 0,
+     "fn": 14,
+     "precision": 1.0,
+     "recall": 0.222
+    },
+    "turler": {
+     "DoS Slowhttptest": "4/18"
+    }
+   },
+   {
+    "model": "RF derinlik=8",
+    "aile": "RF",
+    "esik": 0.23379017141231664,
+    "oof_pr_auc": 0.797,
+    "test_pr_auc": 0.5775,
+    "test": {
+     "tp": 5,
+     "fp": 1,
+     "fn": 13,
+     "precision": 0.833,
+     "recall": 0.278
+    },
+    "turler": {
+     "DoS Slowhttptest": "5/18"
+    }
+   },
+   {
+    "model": "GBT derinlik=5",
+    "aile": "GBT",
+    "esik": 0.9740812456541537,
+    "oof_pr_auc": 0.6578,
+    "test_pr_auc": 0.3115,
+    "test": {
+     "tp": 4,
+     "fp": 0,
+     "fn": 14,
+     "precision": 1.0,
+     "recall": 0.222
+    },
+    "turler": {
+     "DoS Slowhttptest": "4/18"
+    }
+   }
+  ]
+ },
+ {
+  "disarida": [
+   "DoS GoldenEye"
+  ],
+  "train_n": 15245,
+  "train_poz": 41,
+  "train_turler": [
+   "DDoS",
+   "DoS Hulk",
+   "DoS Slowhttptest",
+   "DoS slowloris"
+  ],
+  "test_n": 4066,
+  "test_poz": 8,
+  "modeller": [
+   {
+    "model": "Kural",
+    "aile": "Kural",
+    "esik": 5954.0,
+    "test": {
+     "tp": 0,
+     "fp": 4,
+     "fn": 8,
+     "precision": 0.0,
+     "recall": 0.0
+    },
+    "turler": {
+     "DoS GoldenEye": "0/8"
+    }
+   },
+   {
+    "model": "LR C=0.001 +ağırlık",
+    "aile": "LR",
+    "esik": 0.8255310680879091,
+    "oof_pr_auc": 0.806,
+    "test_pr_auc": 0.6987,
+    "test": {
+     "tp": 5,
+     "fp": 4,
+     "fn": 3,
+     "precision": 0.556,
+     "recall": 0.625
+    },
+    "turler": {
+     "DoS GoldenEye": "5/8"
+    }
+   },
+   {
+    "model": "RF derinlik=12 +ağırlık",
+    "aile": "RF",
+    "esik": 0.1877564059415752,
+    "oof_pr_auc": 0.8493,
+    "test_pr_auc": 0.8934,
+    "test": {
+     "tp": 7,
+     "fp": 4,
+     "fn": 1,
+     "precision": 0.636,
+     "recall": 0.875
+    },
+    "turler": {
+     "DoS GoldenEye": "7/8"
+    }
+   },
+   {
+    "model": "GBT derinlik=5",
+    "aile": "GBT",
+    "esik": 0.9267909855763323,
+    "oof_pr_auc": 0.6867,
+    "test_pr_auc": 0.1179,
+    "test": {
+     "tp": 3,
+     "fp": 4,
+     "fn": 5,
+     "precision": 0.429,
+     "recall": 0.375
+    },
+    "turler": {
+     "DoS GoldenEye": "3/8"
+    }
+   }
+  ]
+ },
+ {
+  "disarida": [
+   "DoS Hulk"
+  ],
+  "train_n": 15192,
+  "train_poz": 40,
+  "train_turler": [
+   "DDoS",
+   "DoS GoldenEye",
+   "DoS Slowhttptest",
+   "DoS slowloris"
+  ],
+  "test_n": 4170,
+  "test_poz": 21,
+  "modeller": [
+   {
+    "model": "Kural",
+    "aile": "Kural",
+    "esik": 5954.0,
+    "test": {
+     "tp": 18,
+     "fp": 4,
+     "fn": 3,
+     "precision": 0.818,
+     "recall": 0.857
+    },
+    "turler": {
+     "DoS Hulk": "18/21"
+    }
+   },
+   {
+    "model": "LR C=0.001 +ağırlık",
+    "aile": "LR",
+    "esik": 0.7616867981925566,
+    "oof_pr_auc": 0.9246,
+    "test_pr_auc": 0.854,
+    "test": {
+     "tp": 18,
+     "fp": 1,
+     "fn": 3,
+     "precision": 0.947,
+     "recall": 0.857
+    },
+    "turler": {
+     "DoS Hulk": "18/21"
+    }
+   },
+   {
+    "model": "RF derinlik=12 +ağırlık",
+    "aile": "RF",
+    "esik": 0.1570180295118263,
+    "oof_pr_auc": 0.9482,
+    "test_pr_auc": 0.9318,
+    "test": {
+     "tp": 19,
+     "fp": 11,
+     "fn": 2,
+     "precision": 0.633,
+     "recall": 0.905
+    },
+    "turler": {
+     "DoS Hulk": "19/21"
+    }
+   },
+   {
+    "model": "GBT derinlik=2 +ağırlık",
+    "aile": "GBT",
+    "esik": 0.7670129533501358,
+    "oof_pr_auc": 0.6467,
+    "test_pr_auc": 0.8754,
+    "test": {
+     "tp": 18,
+     "fp": 0,
+     "fn": 3,
+     "precision": 1.0,
+     "recall": 0.857
+    },
+    "turler": {
+     "DoS Hulk": "18/21"
+    }
+   }
+  ]
+ },
+ {
+  "disarida": [
+   "DDoS"
+  ],
+  "train_n": 15225,
+  "train_poz": 34,
+  "train_turler": [
+   "DoS GoldenEye",
+   "DoS Hulk",
+   "DoS Slowhttptest",
+   "DoS slowloris"
+  ],
+  "test_n": 4139,
+  "test_poz": 21,
+  "modeller": [
+   {
+    "model": "Kural",
+    "aile": "Kural",
+    "esik": 10857.0,
+    "test": {
+     "tp": 0,
+     "fp": 4,
+     "fn": 21,
+     "precision": 0.0,
+     "recall": 0.0
+    },
+    "turler": {
+     "DDoS": "0/21"
+    }
+   },
+   {
+    "model": "LR C=0.001 +ağırlık",
+    "aile": "LR",
+    "esik": 0.6033069753021774,
+    "oof_pr_auc": 0.7984,
+    "test_pr_auc": 0.997,
+    "test": {
+     "tp": 21,
+     "fp": 4,
+     "fn": 0,
+     "precision": 0.84,
+     "recall": 1.0
+    },
+    "turler": {
+     "DDoS": "21/21"
+    }
+   },
+   {
+    "model": "RF derinlik=12 +ağırlık",
+    "aile": "RF",
+    "esik": 0.23495366807753248,
+    "oof_pr_auc": 0.8492,
+    "test_pr_auc": 0.9978,
+    "test": {
+     "tp": 20,
+     "fp": 1,
+     "fn": 1,
+     "precision": 0.952,
+     "recall": 0.952
+    },
+    "turler": {
+     "DDoS": "20/21"
+    }
+   },
+   {
+    "model": "GBT derinlik=3 +ağırlık",
+    "aile": "GBT",
+    "esik": 0.874672262135807,
+    "oof_pr_auc": 0.5077,
+    "test_pr_auc": 0.9526,
+    "test": {
+     "tp": 20,
+     "fp": 1,
+     "fn": 1,
+     "precision": 0.952,
+     "recall": 0.952
+    },
+    "turler": {
+     "DDoS": "20/21"
+    }
+   }
+  ]
+ },
+ {
+  "disarida": [
+   "DoS slowloris",
+   "DoS Slowhttptest"
+  ],
+  "train_n": 15066,
+  "train_poz": 30,
+  "train_turler": [
+   "DDoS",
+   "DoS GoldenEye",
+   "DoS Hulk"
+  ],
+  "test_n": 4377,
+  "test_poz": 41,
+  "modeller": [
+   {
+    "model": "Kural",
+    "aile": "Kural",
+    "esik": 5954.0,
+    "test": {
+     "tp": 0,
+     "fp": 4,
+     "fn": 41,
+     "precision": 0.0,
+     "recall": 0.0
+    },
+    "turler": {
+     "DoS Slowhttptest": "0/18",
+     "DoS slowloris": "0/23"
+    }
+   },
+   {
+    "model": "LR C=0.1 +ağırlık",
+    "aile": "LR",
+    "esik": 0.2318521719936113,
+    "oof_pr_auc": 0.8583,
+    "test_pr_auc": 0.5634,
+    "test": {
+     "tp": 4,
+     "fp": 0,
+     "fn": 37,
+     "precision": 1.0,
+     "recall": 0.098
+    },
+    "turler": {
+     "DoS Slowhttptest": "4/18",
+     "DoS slowloris": "0/23"
+    }
+   },
+   {
+    "model": "RF derinlik=8 +ağırlık",
+    "aile": "RF",
+    "esik": 0.16850820260463217,
+    "oof_pr_auc": 0.9249,
+    "test_pr_auc": 0.5367,
+    "test": {
+     "tp": 4,
+     "fp": 2,
+     "fn": 37,
+     "precision": 0.667,
+     "recall": 0.098
+    },
+    "turler": {
+     "DoS Slowhttptest": "4/18",
+     "DoS slowloris": "0/23"
+    }
+   },
+   {
+    "model": "GBT derinlik=3 +ağırlık",
+    "aile": "GBT",
+    "esik": 0.4334636817217047,
+    "oof_pr_auc": 0.7927,
+    "test_pr_auc": 0.0689,
+    "test": {
+     "tp": 1,
+     "fp": 0,
+     "fn": 40,
+     "precision": 1.0,
+     "recall": 0.024
+    },
+    "turler": {
+     "DoS Slowhttptest": "1/18",
+     "DoS slowloris": "0/23"
+    }
+   }
+  ]
+ },
+ {
+  "disarida": [
+   "DoS Hulk",
+   "DDoS",
+   "DoS GoldenEye"
+  ],
+  "train_n": 14944,
+  "train_poz": 19,
+  "train_turler": [
+   "DoS Slowhttptest",
+   "DoS slowloris"
+  ],
+  "test_n": 4427,
+  "test_poz": 50,
+  "modeller": [
+   {
+    "model": "Kural",
+    "aile": "Kural",
+    "esik": 844.0,
+    "test": {
+     "tp": 44,
+     "fp": 26,
+     "fn": 6,
+     "precision": 0.629,
+     "recall": 0.88
+    },
+    "turler": {
+     "DDoS": "21/21",
+     "DoS GoldenEye": "5/8",
+     "DoS Hulk": "18/21"
+    }
+   },
+   {
+    "model": "LR C=0.001 +ağırlık",
+    "aile": "LR",
+    "esik": 0.8399535868022501,
+    "oof_pr_auc": 0.7458,
+    "test_pr_auc": 0.9262,
+    "test": {
+     "tp": 43,
+     "fp": 1,
+     "fn": 7,
+     "precision": 0.977,
+     "recall": 0.86
+    },
+    "turler": {
+     "DDoS": "20/21",
+     "DoS GoldenEye": "5/8",
+     "DoS Hulk": "18/21"
+    }
+   },
+   {
+    "model": "RF derinlik=8 +ağırlık",
+    "aile": "RF",
+    "esik": 0.1669396165167261,
+    "oof_pr_auc": 0.7619,
+    "test_pr_auc": 0.8857,
+    "test": {
+     "tp": 43,
+     "fp": 6,
+     "fn": 7,
+     "precision": 0.878,
+     "recall": 0.86
+    },
+    "turler": {
+     "DDoS": "20/21",
+     "DoS GoldenEye": "5/8",
+     "DoS Hulk": "18/21"
+    }
+   },
+   {
+    "model": "GBT derinlik=5 +ağırlık",
+    "aile": "GBT",
+    "esik": 0.9231613878395796,
+    "oof_pr_auc": 0.6096,
+    "test_pr_auc": 0.4141,
+    "test": {
+     "tp": 17,
+     "fp": 5,
+     "fn": 33,
+     "precision": 0.773,
+     "recall": 0.34
+    },
+    "turler": {
+     "DDoS": "0/21",
+     "DoS GoldenEye": "0/8",
+     "DoS Hulk": "17/21"
+    }
+   }
+  ]
+ }
+]

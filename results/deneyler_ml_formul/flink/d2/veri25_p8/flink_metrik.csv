@@ -1,0 +1,40 @@
+t_ms,vertex,vertex_adi,paralellik,metrik,sum,max,avg,min
+1795984802448,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",8,numRecordsInPerSecond,0.0,0.0,0.0,0.0
+1795984802448,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",8,numRecordsOutPerSecond,0.0,0.0,0.0,0.0
+1795984802448,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",8,busyTimeMsPerSecond,4000.0,1000.0,1000.0,1000.0
+1795984802448,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",8,backPressuredTimeMsPerSecond,0.0,0.0,0.0,0.0
+1795984802448,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",8,idleTimeMsPerSecond,0.0,0.0,0.0,0.0
+1795984802448,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",8,watermarkLag,2372763805549.0,296722324449.0,296595475693.625,296552581928.0
+1795984802448,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",8,pendingRecords,72172.0,29031.0,9021.5,0.0
+1795984802448,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",8,numRecordsOutPerSecond,0.0,0.0,0.0,0.0
+1795984802448,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",8,numRecordsOut,626176.0,88406.0,78272.0,57337.0
+1795984802448,b4aad71b,GlobalWindowAggregate[5] -> Calc[6],8,numRecordsInPerSecond,0.0,0.0,0.0,0.0
+1795984802448,b4aad71b,GlobalWindowAggregate[5] -> Calc[6],8,numRecordsOutPerSecond,0.0,0.0,0.0,0.0
+1795984802448,b4aad71b,GlobalWindowAggregate[5] -> Calc[6],8,busyTimeMsPerSecond,8000.0,1000.0,1000.0,1000.0
+1795984802448,b4aad71b,GlobalWindowAggregate[5] -> Calc[6],8,backPressuredTimeMsPerSecond,0.0,0.0,0.0,0.0
+1795984802448,b4aad71b,GlobalWindowAggregate[5] -> Calc[6],8,idleTimeMsPerSecond,0.0,0.0,0.0,0.0
+1795984802448,7fc3fc47,GlobalWindowAggregate[11] -> Calc[12] -> LocalWindowAggregate[13],8,numRecordsInPerSecond,0.0,0.0,0.0,0.0
+1795984802448,7fc3fc47,GlobalWindowAggregate[11] -> Calc[12] -> LocalWindowAggregate[13],8,numRecordsOutPerSecond,0.0,0.0,0.0,0.0
+1795984802448,7fc3fc47,GlobalWindowAggregate[11] -> Calc[12] -> LocalWindowAggregate[13],8,busyTimeMsPerSecond,8000.0,1000.0,1000.0,1000.0
+1795984802448,7fc3fc47,GlobalWindowAggregate[11] -> Calc[12] -> LocalWindowAggregate[13],8,backPressuredTimeMsPerSecond,0.0,0.0,0.0,0.0
+1795984802448,7fc3fc47,GlobalWindowAggregate[11] -> Calc[12] -> LocalWindowAggregate[13],8,idleTimeMsPerSecond,0.0,0.0,0.0,0.0
+1795984802448,2bca4d6f,GlobalWindowAggregate[15] -> Calc[16],8,numRecordsInPerSecond,0.0,0.0,0.0,0.0
+1795984802448,2bca4d6f,GlobalWindowAggregate[15] -> Calc[16],8,numRecordsOutPerSecond,0.0,0.0,0.0,0.0
+1795984802448,2bca4d6f,GlobalWindowAggregate[15] -> Calc[16],8,busyTimeMsPerSecond,8000.0,1000.0,1000.0,1000.0
+1795984802448,2bca4d6f,GlobalWindowAggregate[15] -> Calc[16],8,backPressuredTimeMsPerSecond,0.0,0.0,0.0,0.0
+1795984802448,2bca4d6f,GlobalWindowAggregate[15] -> Calc[16],8,idleTimeMsPerSecond,0.0,0.0,0.0,0.0
+1795984802448,51c0e84e,Join[18] -> Calc[19],8,numRecordsInPerSecond,0.0,0.0,0.0,0.0
+1795984802448,51c0e84e,Join[18] -> Calc[19],8,numRecordsOutPerSecond,0.0,0.0,0.0,0.0
+1795984802448,51c0e84e,Join[18] -> Calc[19],8,busyTimeMsPerSecond,8000.0,1000.0,1000.0,1000.0
+1795984802448,51c0e84e,Join[18] -> Calc[19],8,backPressuredTimeMsPerSecond,0.0,0.0,0.0,0.0
+1795984802448,51c0e84e,Join[18] -> Calc[19],8,idleTimeMsPerSecond,0.0,0.0,0.0,0.0
+1795984802448,1ea786b8,Join[20] -> Calc[21],8,numRecordsInPerSecond,0.0,0.0,0.0,0.0
+1795984802448,1ea786b8,Join[20] -> Calc[21],8,numRecordsOutPerSecond,0.0,0.0,0.0,0.0
+1795984802448,1ea786b8,Join[20] -> Calc[21],8,busyTimeMsPerSecond,8000.0,1000.0,1000.0,1000.0
+1795984802448,1ea786b8,Join[20] -> Calc[21],8,backPressuredTimeMsPerSecond,0.0,0.0,0.0,0.0
+1795984802448,1ea786b8,Join[20] -> Calc[21],8,idleTimeMsPerSecond,0.0,0.0,0.0,0.0
+1795984802448,5919ec2a,alerts[23]: Writer -> alerts[23]: Committer,8,numRecordsInPerSecond,0.0,0.0,0.0,0.0
+1795984802448,5919ec2a,alerts[23]: Writer -> alerts[23]: Committer,8,numRecordsOutPerSecond,0.0,0.0,0.0,0.0
+1795984802448,5919ec2a,alerts[23]: Writer -> alerts[23]: Committer,8,busyTimeMsPerSecond,8000.0,1000.0,1000.0,1000.0
+1795984802448,5919ec2a,alerts[23]: Writer -> alerts[23]: Committer,8,backPressuredTimeMsPerSecond,0.0,0.0,0.0,0.0
+1795984802448,5919ec2a,alerts[23]: Writer -> alerts[23]: Committer,8,idleTimeMsPerSecond,0.0,0.0,0.0,0.0

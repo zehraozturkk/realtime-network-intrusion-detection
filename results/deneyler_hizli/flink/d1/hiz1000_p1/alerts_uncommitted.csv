@@ -1,1 +1,0 @@
-recv_ms,kafka_ts_ms,latency_ms,kafka_latency_ms,alert_type,src_ip,dst_ip,window_start,window_start_ms,value,n_flows,attack_share,portscan_share,dos_share,max_ingest_ms,max_seq,engine,partition,offset

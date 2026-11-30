@@ -1,0 +1,82 @@
+{
+  "motor": "spark",
+  "deney": 5,
+  "kosu": "olum",
+  "tespit": "ml",
+  "spark_duzen": "kume",
+  "ayar": {
+    "mod": "canli",
+    "segment": "yogun",
+    "paralellik": 2,
+    "checkpoint_sn": 5,
+    "trigger_sn": 1,
+    "veri": "100",
+    "ad": "olum",
+    "hiz": 10000,
+    "adet": 1800000,
+    "olum_sn": 60.0,
+    "geri_sn": 30
+  },
+  "durum": "tamam",
+  "olaylar": [
+    {
+      "t_ms": 1796003894955,
+      "olay": "topic_sifirlandi"
+    },
+    {
+      "t_ms": 1796003894961,
+      "olay": "spark_baslatildi",
+      "pid": 30163
+    },
+    {
+      "t_ms": 1796003900006,
+      "olay": "spark_calisiyor"
+    },
+    {
+      "t_ms": 1796003901016,
+      "olay": "producer_basladi"
+    },
+    {
+      "t_ms": 1796003961916,
+      "olay": "isci_olduruldu",
+      "container": "proje-spark-spark-worker-2",
+      "executor": "0"
+    },
+    {
+      "t_ms": 1796003961925,
+      "olay": "job_bozuldu",
+      "kaynak": "driver",
+      "executor": "0"
+    },
+    {
+      "t_ms": 1796003964998,
+      "olay": "job_toparlandi",
+      "batch": 59
+    },
+    {
+      "t_ms": 1796003992078,
+      "olay": "isci_geri_baslatildi",
+      "container": "proje-spark-spark-worker-2"
+    },
+    {
+      "t_ms": 1796004083745,
+      "olay": "producer_bitti",
+      "gonderilen": 1800000,
+      "sure_sn": 180.0,
+      "ort_hiz": 10000,
+      "tur": 2,
+      "segment_kayit": 648039
+    }
+  ],
+  "producer": {
+    "gonderilen": 1800000,
+    "sure_sn": 180.0,
+    "ort_hiz": 10000,
+    "tur": 2,
+    "segment_kayit": 648039
+  },
+  "spark_batch": 181,
+  "alarm": {
+    "alerts.csv": 150
+  }
+}

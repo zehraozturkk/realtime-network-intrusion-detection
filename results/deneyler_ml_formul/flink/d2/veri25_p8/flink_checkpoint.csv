@@ -1,0 +1,13 @@
+id,status,is_savepoint,trigger_timestamp,latest_ack_timestamp,end_to_end_duration,checkpointed_size,state_size,processed_data,persisted_data,alignment_buffered,num_acknowledged_subtasks,num_subtasks,failure_message
+2,COMPLETED,False,1795984801211,1795984801711,500,58468335,58468335,4144481,0,0,56,56,
+1,COMPLETED,False,1795984799985,1795984801131,1146,63221273,63221273,312456,0,0,56,56,
+19,FAILED,False,1795984803385,1795984803385,3,0,0,0,0,0,52,56,Checkpoint was declined (task is closing)
+18,FAILED,False,1795984803202,1795984803203,4,0,0,0,0,0,6,56,Checkpoint was declined (task is closing)
+17,FAILED,False,1795984803199,1795984803199,3,0,0,0,0,0,6,56,Checkpoint was declined (task is closing)
+16,FAILED,False,1795984803193,1795984803193,6,0,0,0,0,0,6,56,Checkpoint was declined (task is closing)
+15,FAILED,False,1795984803188,1795984803189,4,0,0,0,0,0,6,56,Checkpoint was declined (task is closing)
+14,FAILED,False,1795984803185,1795984803185,3,0,0,0,0,0,6,56,Checkpoint was declined (task is closing)
+13,FAILED,False,1795984803181,1795984803181,4,0,0,0,0,0,6,56,Checkpoint was declined (task is closing)
+12,FAILED,False,1795984803176,1795984803176,5,0,0,0,0,0,6,56,Checkpoint was declined (task is closing)
+11,FAILED,False,1795984803167,1795984803168,8,0,0,0,0,0,6,56,Checkpoint was declined (task is closing)
+10,FAILED,False,1795984803162,1795984803162,5,0,0,0,0,0,6,56,Checkpoint was declined (task is closing)

@@ -9,6 +9,8 @@ checkpoints/
 
 # Flink Kafka bağlayıcısı: jars/indir.sh ile indirilir
 jars/*.jar
+# Spark'ın Kafka jar'ları (Spark kümesi streaming için): jars/indir.sh ile indirilir
+jars/spark/*.jar
 
 # --- Python ---
 __pycache__/

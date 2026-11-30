@@ -1,0 +1,69 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+26/11/29 21:55:34 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/11/29 21:55:34 INFO SparkContext: Running Spark version 4.2.0
+26/11/29 21:55:34 INFO SparkContext: OS info Linux, 7.0.14-linuxkit, aarch64
+26/11/29 21:55:34 INFO SparkContext: Java version 21.0.11+10-LTS
+26/11/29 21:55:34 INFO ResourceUtils: ==============================================================
+26/11/29 21:55:34 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/11/29 21:55:34 INFO ResourceUtils: ==============================================================
+26/11/29 21:55:34 INFO SparkContext: Submitted application: detect-spark-kume-p4-ml
+26/11/29 21:55:34 INFO SecurityManager: Changing view acls to: spark
+26/11/29 21:55:34 INFO SecurityManager: Changing modify acls to: spark
+26/11/29 21:55:34 INFO SecurityManager: Changing view acls groups to: spark
+26/11/29 21:55:34 INFO SecurityManager: Changing modify acls groups to: spark
+26/11/29 21:55:34 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: spark groups with view permissions: EMPTY; users with modify permissions: spark; groups with modify permissions: EMPTY; RPC SSL disabled
+26/11/29 21:55:34 INFO Utils: Successfully started service 'sparkDriver' on port 35323.
+26/11/29 21:55:34 INFO SparkEnv: Registering MapOutputTracker
+26/11/29 21:55:34 INFO SparkEnv: Registering BlockManagerMaster
+26/11/29 21:55:34 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/11/29 21:55:34 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/11/29 21:55:34 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/11/29 21:55:34 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-113d3e71-ffcd-4fe8-a48b-4f51587a2324
+26/11/29 21:55:34 INFO SparkEnv: Registering OutputCommitCoordinator
+26/11/29 21:55:34 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/11/29 21:55:34 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/11/29 21:55:34 INFO SparkContext: Added JAR file:///opt/proje/jars/commons-pool2-2.13.1.jar at spark://spark-master:35323/jars/commons-pool2-2.13.1.jar with timestamp 1795989334605
+26/11/29 21:55:34 INFO SparkContext: Added JAR file:///opt/proje/jars/kafka-clients-3.9.2.jar at spark://spark-master:35323/jars/kafka-clients-3.9.2.jar with timestamp 1795989334605
+26/11/29 21:55:34 INFO SparkContext: Added JAR file:///opt/proje/jars/spark-sql-kafka-0-10_2.13-4.2.0.jar at spark://spark-master:35323/jars/spark-sql-kafka-0-10_2.13-4.2.0.jar with timestamp 1795989334605
+26/11/29 21:55:34 INFO SparkContext: Added JAR file:///opt/proje/jars/spark-token-provider-kafka-0-10_2.13-4.2.0.jar at spark://spark-master:35323/jars/spark-token-provider-kafka-0-10_2.13-4.2.0.jar with timestamp 1795989334605
+26/11/29 21:55:34 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 4, script: , vendor: , memory -> name: memory, amount: 1500, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/11/29 21:55:34 INFO ResourceProfile: Limiting resource is cpus at 4 tasks per executor
+26/11/29 21:55:34 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/11/29 21:55:34 INFO SecurityManager: Changing view acls to: spark
+26/11/29 21:55:34 INFO SecurityManager: Changing modify acls to: spark
+26/11/29 21:55:34 INFO SecurityManager: Changing view acls groups to: spark
+26/11/29 21:55:34 INFO SecurityManager: Changing modify acls groups to: spark
+26/11/29 21:55:34 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: spark groups with view permissions: EMPTY; users with modify permissions: spark; groups with modify permissions: EMPTY; RPC SSL disabled
+26/11/29 21:55:34 INFO StandaloneAppClient$ClientEndpoint: Connecting to master spark://spark-master:7077...
+26/11/29 21:55:34 INFO TransportClientFactory: Successfully created connection to spark-master/172.21.0.2:7077 after 8 ms (0 ms spent in bootstraps)
+26/11/29 21:55:34 INFO StandaloneSchedulerBackend: Connected to Spark cluster with app ID app-20261129215534-0012
+26/11/29 21:55:34 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261129215534-0012/0 on worker-20261129213525-172.21.0.4-34555 (172.21.0.4:34555) with 4 core(s)
+26/11/29 21:55:34 INFO StandaloneSchedulerBackend: Granted executor ID app-20261129215534-0012/0 on hostPort 172.21.0.4:34555 with 4 core(s), 1500.0 MiB RAM
+26/11/29 21:55:34 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 37415.
+26/11/29 21:55:34 INFO NettyBlockTransferService: Server created on spark-master:37415
+26/11/29 21:55:34 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/11/29 21:55:34 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, spark-master, 37415, None)
+26/11/29 21:55:34 INFO BlockManagerMasterEndpoint: Registering block manager spark-master:37415 with 1048.8 MiB RAM, BlockManagerId(driver, spark-master, 37415, None)
+26/11/29 21:55:34 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, spark-master, 37415, None)
+26/11/29 21:55:34 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, spark-master, 37415, None)
+26/11/29 21:55:34 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261129215534-0012/0 is now RUNNING
+26/11/29 21:55:35 INFO StandaloneSchedulerBackend: SchedulerBackend is ready for scheduling beginning after reached minRegisteredResourcesRatio: 0.0
+26/11/29 21:55:35 INFO StandaloneSchedulerBackend$StandaloneDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (172.21.0.4:54410) with ID 0, ResourceProfileId 0
+26/11/29 21:55:35 INFO BlockManagerMasterEndpoint: Registering block manager 172.21.0.4:34059 with 720.0 MiB RAM, BlockManagerId(0, 172.21.0.4, 34059, None)
+26/11/29 21:55:36 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+[spark] çalışıyor: spark://spark-master:7077 p=4 trigger=1.0s checkpoint=/opt/proje/checkpoints/spark/ml-spark-d1-hiz20000-p4 tespit=ml
+26/11/29 21:55:36 WARN MicroBatchExecution: Disabling AQE since AQE is not supported in stateful workloads.
+26/11/29 21:55:37 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+26/11/29 21:55:38 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000 milliseconds, but spent 1864 milliseconds
+26/11/29 21:55:44 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000 milliseconds, but spent 1604 milliseconds
+26/11/29 21:56:32 WARN StateStoreCoordinator: StateStoreCoordinator Snapshot Lag Report for queryRunId=3f768838-2d8b-4e3d-9ebe-aa89bd547091 - Number of state stores falling behind: 8
+26/11/29 21:56:32 WARN StateStoreCoordinator: StateStoreCoordinator Snapshot Lag Detected for queryRunId=3f768838-2d8b-4e3d-9ebe-aa89bd547091 - Store ID: StateStoreId[ operatorId=0, partitionId=0, storeName=default ] (Latest batch ID: 51, latest snapshot: no upload for query run)
+26/11/29 21:56:32 WARN StateStoreCoordinator: StateStoreCoordinator Snapshot Lag Detected for queryRunId=3f768838-2d8b-4e3d-9ebe-aa89bd547091 - Store ID: StateStoreId[ operatorId=0, partitionId=3, storeName=default ] (Latest batch ID: 51, latest snapshot: no upload for query run)
+26/11/29 21:56:32 WARN StateStoreCoordinator: StateStoreCoordinator Snapshot Lag Detected for queryRunId=3f768838-2d8b-4e3d-9ebe-aa89bd547091 - Store ID: StateStoreId[ operatorId=1, partitionId=2, storeName=default ] (Latest batch ID: 51, latest snapshot: no upload for query run)
+26/11/29 21:56:32 WARN StateStoreCoordinator: StateStoreCoordinator Snapshot Lag Detected for queryRunId=3f768838-2d8b-4e3d-9ebe-aa89bd547091 - Store ID: StateStoreId[ operatorId=0, partitionId=2, storeName=default ] (Latest batch ID: 51, latest snapshot: no upload for query run)
+26/11/29 21:56:32 WARN StateStoreCoordinator: StateStoreCoordinator Snapshot Lag Detected for queryRunId=3f768838-2d8b-4e3d-9ebe-aa89bd547091 - Store ID: StateStoreId[ operatorId=1, partitionId=1, storeName=default ] (Latest batch ID: 51, latest snapshot: no upload for query run)
+26/11/29 21:57:14 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000 milliseconds, but spent 1332 milliseconds
+[spark] durduruluyor...
+26/11/29 21:57:30 WARN DAGScheduler: Failed to cancel job group 3f768838-2d8b-4e3d-9ebe-aa89bd547091. Cannot find active jobs for it.
+26/11/29 21:57:30 WARN DAGScheduler: Failed to cancel job group 3f768838-2d8b-4e3d-9ebe-aa89bd547091. Cannot find active jobs for it.
