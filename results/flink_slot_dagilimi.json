@@ -1,0 +1,338 @@
+{
+ "olcum_zamani": "2026-11-30 23:08:11",
+ "olcumler": [
+  {
+   "paralellik": 2,
+   "tekrar": 1,
+   "jid": "4ef20966579678b3ff67e541cf721eea",
+   "slotlar": {
+    "proje-taskmanager-2": {
+     "toplam_slot": 4,
+     "dolu_slot": 2
+    },
+    "proje-taskmanager-1": {
+     "toplam_slot": 4,
+     "dolu_slot": 0
+    }
+   },
+   "alt_gorevler": {
+    "Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA": {
+     "proje-taskmanager-2": 2
+    },
+    "GlobalWindowAggregate[5] -> Calc[6]": {
+     "proje-taskmanager-2": 2
+    },
+    "GlobalWindowAggregate[11] -> Calc[12] -> LocalWindowAggregate[13]": {
+     "proje-taskmanager-2": 2
+    },
+    "GlobalWindowAggregate[15] -> Calc[16]": {
+     "proje-taskmanager-2": 2
+    },
+    "Join[18] -> (Calc[19] -> Calc[20], Calc[21] -> Calc[22])": {
+     "proje-taskmanager-2": 2
+    },
+    "alerts[24]: Writer -> alerts[24]: Committer": {
+     "proje-taskmanager-2": 2
+    }
+   }
+  },
+  {
+   "paralellik": 2,
+   "tekrar": 2,
+   "jid": "6843186e31632330ec382736bfb79f5c",
+   "slotlar": {
+    "proje-taskmanager-2": {
+     "toplam_slot": 4,
+     "dolu_slot": 2
+    },
+    "proje-taskmanager-1": {
+     "toplam_slot": 4,
+     "dolu_slot": 0
+    }
+   },
+   "alt_gorevler": {
+    "Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA": {
+     "proje-taskmanager-2": 2
+    },
+    "GlobalWindowAggregate[5] -> Calc[6]": {
+     "proje-taskmanager-2": 2
+    },
+    "GlobalWindowAggregate[11] -> Calc[12] -> LocalWindowAggregate[13]": {
+     "proje-taskmanager-2": 2
+    },
+    "GlobalWindowAggregate[15] -> Calc[16]": {
+     "proje-taskmanager-2": 2
+    },
+    "Join[18] -> (Calc[19] -> Calc[20], Calc[21] -> Calc[22])": {
+     "proje-taskmanager-2": 2
+    },
+    "alerts[24]: Writer -> alerts[24]: Committer": {
+     "proje-taskmanager-2": 2
+    }
+   }
+  },
+  {
+   "paralellik": 2,
+   "tekrar": 3,
+   "jid": "fde196f3408ef5e900e98d2cc342c3a8",
+   "slotlar": {
+    "proje-taskmanager-2": {
+     "toplam_slot": 4,
+     "dolu_slot": 2
+    },
+    "proje-taskmanager-1": {
+     "toplam_slot": 4,
+     "dolu_slot": 0
+    }
+   },
+   "alt_gorevler": {
+    "Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA": {
+     "proje-taskmanager-2": 2
+    },
+    "GlobalWindowAggregate[5] -> Calc[6]": {
+     "proje-taskmanager-2": 2
+    },
+    "GlobalWindowAggregate[11] -> Calc[12] -> LocalWindowAggregate[13]": {
+     "proje-taskmanager-2": 2
+    },
+    "GlobalWindowAggregate[15] -> Calc[16]": {
+     "proje-taskmanager-2": 2
+    },
+    "Join[18] -> (Calc[19] -> Calc[20], Calc[21] -> Calc[22])": {
+     "proje-taskmanager-2": 2
+    },
+    "alerts[24]: Writer -> alerts[24]: Committer": {
+     "proje-taskmanager-2": 2
+    }
+   }
+  },
+  {
+   "paralellik": 4,
+   "tekrar": 1,
+   "jid": "2fd03815f1a0f19a6808d9b559ea12ab",
+   "slotlar": {
+    "proje-taskmanager-2": {
+     "toplam_slot": 4,
+     "dolu_slot": 4
+    },
+    "proje-taskmanager-1": {
+     "toplam_slot": 4,
+     "dolu_slot": 0
+    }
+   },
+   "alt_gorevler": {
+    "Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA": {
+     "proje-taskmanager-2": 4
+    },
+    "GlobalWindowAggregate[5] -> Calc[6]": {
+     "proje-taskmanager-2": 4
+    },
+    "GlobalWindowAggregate[11] -> Calc[12] -> LocalWindowAggregate[13]": {
+     "proje-taskmanager-2": 4
+    },
+    "GlobalWindowAggregate[15] -> Calc[16]": {
+     "proje-taskmanager-2": 4
+    },
+    "Join[18] -> (Calc[19] -> Calc[20], Calc[21] -> Calc[22])": {
+     "proje-taskmanager-2": 4
+    },
+    "alerts[24]: Writer -> alerts[24]: Committer": {
+     "proje-taskmanager-2": 4
+    }
+   }
+  },
+  {
+   "paralellik": 4,
+   "tekrar": 2,
+   "jid": "33bf9cc13e12c8e592d9facf686b4a7c",
+   "slotlar": {
+    "proje-taskmanager-2": {
+     "toplam_slot": 4,
+     "dolu_slot": 4
+    },
+    "proje-taskmanager-1": {
+     "toplam_slot": 4,
+     "dolu_slot": 0
+    }
+   },
+   "alt_gorevler": {
+    "Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA": {
+     "proje-taskmanager-2": 4
+    },
+    "GlobalWindowAggregate[5] -> Calc[6]": {
+     "proje-taskmanager-2": 4
+    },
+    "GlobalWindowAggregate[11] -> Calc[12] -> LocalWindowAggregate[13]": {
+     "proje-taskmanager-2": 4
+    },
+    "GlobalWindowAggregate[15] -> Calc[16]": {
+     "proje-taskmanager-2": 4
+    },
+    "Join[18] -> (Calc[19] -> Calc[20], Calc[21] -> Calc[22])": {
+     "proje-taskmanager-2": 4
+    },
+    "alerts[24]: Writer -> alerts[24]: Committer": {
+     "proje-taskmanager-2": 4
+    }
+   }
+  },
+  {
+   "paralellik": 4,
+   "tekrar": 3,
+   "jid": "392735d21b63e579c6230bab71bbb570",
+   "slotlar": {
+    "proje-taskmanager-2": {
+     "toplam_slot": 4,
+     "dolu_slot": 4
+    },
+    "proje-taskmanager-1": {
+     "toplam_slot": 4,
+     "dolu_slot": 0
+    }
+   },
+   "alt_gorevler": {
+    "Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA": {
+     "proje-taskmanager-2": 4
+    },
+    "GlobalWindowAggregate[5] -> Calc[6]": {
+     "proje-taskmanager-2": 4
+    },
+    "GlobalWindowAggregate[11] -> Calc[12] -> LocalWindowAggregate[13]": {
+     "proje-taskmanager-2": 4
+    },
+    "GlobalWindowAggregate[15] -> Calc[16]": {
+     "proje-taskmanager-2": 4
+    },
+    "Join[18] -> (Calc[19] -> Calc[20], Calc[21] -> Calc[22])": {
+     "proje-taskmanager-2": 4
+    },
+    "alerts[24]: Writer -> alerts[24]: Committer": {
+     "proje-taskmanager-2": 4
+    }
+   }
+  },
+  {
+   "paralellik": 8,
+   "tekrar": 1,
+   "jid": "4e41e85f28bb31afdb6b69e6105228d5",
+   "slotlar": {
+    "proje-taskmanager-2": {
+     "toplam_slot": 4,
+     "dolu_slot": 4
+    },
+    "proje-taskmanager-1": {
+     "toplam_slot": 4,
+     "dolu_slot": 4
+    }
+   },
+   "alt_gorevler": {
+    "Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA": {
+     "proje-taskmanager-2": 4,
+     "proje-taskmanager-1": 4
+    },
+    "GlobalWindowAggregate[5] -> Calc[6]": {
+     "proje-taskmanager-2": 4,
+     "proje-taskmanager-1": 4
+    },
+    "GlobalWindowAggregate[11] -> Calc[12] -> LocalWindowAggregate[13]": {
+     "proje-taskmanager-2": 4,
+     "proje-taskmanager-1": 4
+    },
+    "GlobalWindowAggregate[15] -> Calc[16]": {
+     "proje-taskmanager-2": 4,
+     "proje-taskmanager-1": 4
+    },
+    "Join[18] -> (Calc[19] -> Calc[20], Calc[21] -> Calc[22])": {
+     "proje-taskmanager-2": 4,
+     "proje-taskmanager-1": 4
+    },
+    "alerts[24]: Writer -> alerts[24]: Committer": {
+     "proje-taskmanager-2": 4,
+     "proje-taskmanager-1": 4
+    }
+   }
+  },
+  {
+   "paralellik": 8,
+   "tekrar": 2,
+   "jid": "b7cd4bbd2bc52aaad8e6016d8f0b6bcb",
+   "slotlar": {
+    "proje-taskmanager-2": {
+     "toplam_slot": 4,
+     "dolu_slot": 4
+    },
+    "proje-taskmanager-1": {
+     "toplam_slot": 4,
+     "dolu_slot": 4
+    }
+   },
+   "alt_gorevler": {
+    "Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA": {
+     "proje-taskmanager-2": 4,
+     "proje-taskmanager-1": 4
+    },
+    "GlobalWindowAggregate[5] -> Calc[6]": {
+     "proje-taskmanager-2": 4,
+     "proje-taskmanager-1": 4
+    },
+    "GlobalWindowAggregate[11] -> Calc[12] -> LocalWindowAggregate[13]": {
+     "proje-taskmanager-2": 4,
+     "proje-taskmanager-1": 4
+    },
+    "GlobalWindowAggregate[15] -> Calc[16]": {
+     "proje-taskmanager-2": 4,
+     "proje-taskmanager-1": 4
+    },
+    "Join[18] -> (Calc[19] -> Calc[20], Calc[21] -> Calc[22])": {
+     "proje-taskmanager-2": 4,
+     "proje-taskmanager-1": 4
+    },
+    "alerts[24]: Writer -> alerts[24]: Committer": {
+     "proje-taskmanager-2": 4,
+     "proje-taskmanager-1": 4
+    }
+   }
+  },
+  {
+   "paralellik": 8,
+   "tekrar": 3,
+   "jid": "11d85ebb8c39c674132d222d61f0bd5c",
+   "slotlar": {
+    "proje-taskmanager-2": {
+     "toplam_slot": 4,
+     "dolu_slot": 4
+    },
+    "proje-taskmanager-1": {
+     "toplam_slot": 4,
+     "dolu_slot": 4
+    }
+   },
+   "alt_gorevler": {
+    "Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA": {
+     "proje-taskmanager-2": 4,
+     "proje-taskmanager-1": 4
+    },
+    "GlobalWindowAggregate[5] -> Calc[6]": {
+     "proje-taskmanager-2": 4,
+     "proje-taskmanager-1": 4
+    },
+    "GlobalWindowAggregate[11] -> Calc[12] -> LocalWindowAggregate[13]": {
+     "proje-taskmanager-2": 4,
+     "proje-taskmanager-1": 4
+    },
+    "GlobalWindowAggregate[15] -> Calc[16]": {
+     "proje-taskmanager-2": 4,
+     "proje-taskmanager-1": 4
+    },
+    "Join[18] -> (Calc[19] -> Calc[20], Calc[21] -> Calc[22])": {
+     "proje-taskmanager-2": 4,
+     "proje-taskmanager-1": 4
+    },
+    "alerts[24]: Writer -> alerts[24]: Committer": {
+     "proje-taskmanager-2": 4,
+     "proje-taskmanager-1": 4
+    }
+   }
+  }
+ ]
+}

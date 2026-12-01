@@ -1,0 +1,133 @@
+t_ms,vertex,vertex_adi,seviye,max_ratio,ort_ratio,max_busy,ort_busy,max_idle
+1796041902384,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",ok,0.0,0.0,1.0,1.0,0.0
+1796041902384,b4aad71b,GlobalWindowAggregate[5] -> Calc[6],ok,0.0,0.0,1.0,1.0,0.0
+1796041902384,7fc3fc47,GlobalWindowAggregate[11] -> Calc[12] -> LocalWindowAggregate[13],ok,0.0,0.0,1.0,1.0,0.0
+1796041902384,2bca4d6f,GlobalWindowAggregate[15] -> Calc[16],ok,0.0,0.0,1.0,1.0,0.0
+1796041902384,8c7e3b07,"Join[18] -> (PythonCalc[19] -> Calc[20], PythonCalc[21] -> Calc[22])",ok,0.0,0.0,1.0,1.0,0.0
+1796041902384,5fb7ecf2,alerts[24]: Writer -> alerts[24]: Committer,ok,0.0,0.0,1.0,1.0,0.0
+1796041907446,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",ok,0.0,0.0,1.0,1.0,0.0
+1796041907446,b4aad71b,GlobalWindowAggregate[5] -> Calc[6],ok,0.0,0.0,1.0,1.0,0.0
+1796041907446,7fc3fc47,GlobalWindowAggregate[11] -> Calc[12] -> LocalWindowAggregate[13],ok,0.0,0.0,1.0,1.0,0.0
+1796041907446,2bca4d6f,GlobalWindowAggregate[15] -> Calc[16],ok,0.0,0.0,1.0,1.0,0.0
+1796041907446,8c7e3b07,"Join[18] -> (PythonCalc[19] -> Calc[20], PythonCalc[21] -> Calc[22])",ok,0.0,0.0,1.0,1.0,0.0
+1796041907446,5fb7ecf2,alerts[24]: Writer -> alerts[24]: Committer,ok,0.0,0.0,1.0,1.0,0.0
+1796041912475,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",ok,0.0,0.0,0.0,0.0,1.0
+1796041912475,b4aad71b,GlobalWindowAggregate[5] -> Calc[6],ok,0.0,0.0,0.0,0.0,1.0
+1796041912475,7fc3fc47,GlobalWindowAggregate[11] -> Calc[12] -> LocalWindowAggregate[13],ok,0.0,0.0,0.0,0.0,1.0
+1796041912475,2bca4d6f,GlobalWindowAggregate[15] -> Calc[16],ok,0.0,0.0,0.0,0.0,1.0
+1796041912475,8c7e3b07,"Join[18] -> (PythonCalc[19] -> Calc[20], PythonCalc[21] -> Calc[22])",ok,0.0,0.0,0.0,0.0,1.0
+1796041912475,5fb7ecf2,alerts[24]: Writer -> alerts[24]: Committer,ok,0.0,0.0,0.0,0.0,1.0
+1796041917729,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",ok,0.0,0.0,0.0,0.0,1.0
+1796041917729,b4aad71b,GlobalWindowAggregate[5] -> Calc[6],ok,0.0,0.0,0.0,0.0,1.0
+1796041917729,7fc3fc47,GlobalWindowAggregate[11] -> Calc[12] -> LocalWindowAggregate[13],ok,0.0,0.0,0.0,0.0,1.0
+1796041917729,2bca4d6f,GlobalWindowAggregate[15] -> Calc[16],ok,0.0,0.0,0.0,0.0,1.0
+1796041917729,8c7e3b07,"Join[18] -> (PythonCalc[19] -> Calc[20], PythonCalc[21] -> Calc[22])",ok,0.0,0.0,0.0,0.0,1.0
+1796041917729,5fb7ecf2,alerts[24]: Writer -> alerts[24]: Committer,ok,0.0,0.0,0.0,0.0,1.0
+1796041922751,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",ok,0.0,0.0,0.0,0.0,1.0
+1796041922751,b4aad71b,GlobalWindowAggregate[5] -> Calc[6],ok,0.0,0.0,0.0,0.0,1.0
+1796041922751,7fc3fc47,GlobalWindowAggregate[11] -> Calc[12] -> LocalWindowAggregate[13],ok,0.0,0.0,0.0,0.0,1.0
+1796041922751,2bca4d6f,GlobalWindowAggregate[15] -> Calc[16],ok,0.0,0.0,0.0,0.0,1.0
+1796041922751,8c7e3b07,"Join[18] -> (PythonCalc[19] -> Calc[20], PythonCalc[21] -> Calc[22])",ok,0.0,0.0,0.0,0.0,1.0
+1796041922751,5fb7ecf2,alerts[24]: Writer -> alerts[24]: Committer,ok,0.0,0.0,0.0,0.0,1.0
+1796041928008,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",ok,0.0,0.0,0.0,0.0,1.0
+1796041928008,b4aad71b,GlobalWindowAggregate[5] -> Calc[6],ok,0.0,0.0,0.0,0.0,1.0
+1796041928008,7fc3fc47,GlobalWindowAggregate[11] -> Calc[12] -> LocalWindowAggregate[13],ok,0.0,0.0,0.0,0.0,1.0
+1796041928008,2bca4d6f,GlobalWindowAggregate[15] -> Calc[16],ok,0.0,0.0,0.0,0.0,1.0
+1796041928008,8c7e3b07,"Join[18] -> (PythonCalc[19] -> Calc[20], PythonCalc[21] -> Calc[22])",ok,0.0,0.0,0.0,0.0,1.0
+1796041928008,5fb7ecf2,alerts[24]: Writer -> alerts[24]: Committer,ok,0.0,0.0,0.0,0.0,1.0
+1796041933139,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",ok,0.0,0.0,0.0,0.0,1.0
+1796041933139,b4aad71b,GlobalWindowAggregate[5] -> Calc[6],ok,0.0,0.0,0.0,0.0,1.0
+1796041933139,7fc3fc47,GlobalWindowAggregate[11] -> Calc[12] -> LocalWindowAggregate[13],ok,0.0,0.0,0.0,0.0,1.0
+1796041933139,2bca4d6f,GlobalWindowAggregate[15] -> Calc[16],ok,0.0,0.0,0.0,0.0,1.0
+1796041933139,8c7e3b07,"Join[18] -> (PythonCalc[19] -> Calc[20], PythonCalc[21] -> Calc[22])",ok,0.0,0.0,0.0,0.0,1.0
+1796041933139,5fb7ecf2,alerts[24]: Writer -> alerts[24]: Committer,ok,0.0,0.0,0.0,0.0,1.0
+1796041938406,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",ok,0.0,0.0,0.0,0.0,1.0
+1796041938406,b4aad71b,GlobalWindowAggregate[5] -> Calc[6],ok,0.0,0.0,0.0,0.0,1.0
+1796041938406,7fc3fc47,GlobalWindowAggregate[11] -> Calc[12] -> LocalWindowAggregate[13],ok,0.0,0.0,0.0,0.0,1.0
+1796041938406,2bca4d6f,GlobalWindowAggregate[15] -> Calc[16],ok,0.0,0.0,0.0,0.0,1.0
+1796041938406,8c7e3b07,"Join[18] -> (PythonCalc[19] -> Calc[20], PythonCalc[21] -> Calc[22])",ok,0.0,0.0,0.0,0.0,1.0
+1796041938406,5fb7ecf2,alerts[24]: Writer -> alerts[24]: Committer,ok,0.0,0.0,0.0,0.0,1.0
+1796041943409,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",ok,0.0,0.0,0.0,0.0,1.0
+1796041943409,b4aad71b,GlobalWindowAggregate[5] -> Calc[6],ok,0.0,0.0,0.0,0.0,1.0
+1796041943409,7fc3fc47,GlobalWindowAggregate[11] -> Calc[12] -> LocalWindowAggregate[13],ok,0.0,0.0,0.0,0.0,1.0
+1796041943409,2bca4d6f,GlobalWindowAggregate[15] -> Calc[16],ok,0.0,0.0,0.0,0.0,1.0
+1796041943409,8c7e3b07,"Join[18] -> (PythonCalc[19] -> Calc[20], PythonCalc[21] -> Calc[22])",ok,0.0,0.0,0.0,0.0,1.0
+1796041943409,5fb7ecf2,alerts[24]: Writer -> alerts[24]: Committer,ok,0.0,0.0,0.0,0.0,1.0
+1796041948657,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",ok,0.0,0.0,0.0,0.0,1.0
+1796041948657,b4aad71b,GlobalWindowAggregate[5] -> Calc[6],ok,0.0,0.0,0.0,0.0,1.0
+1796041948657,7fc3fc47,GlobalWindowAggregate[11] -> Calc[12] -> LocalWindowAggregate[13],ok,0.0,0.0,0.0,0.0,1.0
+1796041948657,2bca4d6f,GlobalWindowAggregate[15] -> Calc[16],ok,0.0,0.0,0.0,0.0,1.0
+1796041948657,8c7e3b07,"Join[18] -> (PythonCalc[19] -> Calc[20], PythonCalc[21] -> Calc[22])",ok,0.0,0.0,0.0,0.0,1.0
+1796041948657,5fb7ecf2,alerts[24]: Writer -> alerts[24]: Committer,ok,0.0,0.0,0.0,0.0,1.0
+1796041953887,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",ok,0.0,0.0,0.007,0.006500000000000001,0.994
+1796041953887,b4aad71b,GlobalWindowAggregate[5] -> Calc[6],ok,0.0,0.0,0.0,0.0,1.0
+1796041953887,7fc3fc47,GlobalWindowAggregate[11] -> Calc[12] -> LocalWindowAggregate[13],ok,0.0,0.0,0.0,0.0,1.0
+1796041953887,2bca4d6f,GlobalWindowAggregate[15] -> Calc[16],ok,0.0,0.0,0.0,0.0,1.0
+1796041953887,8c7e3b07,"Join[18] -> (PythonCalc[19] -> Calc[20], PythonCalc[21] -> Calc[22])",ok,0.0,0.0,0.0,0.0,1.0
+1796041953887,5fb7ecf2,alerts[24]: Writer -> alerts[24]: Committer,ok,0.0,0.0,0.0,0.0,1.0
+1796041959134,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",ok,0.0,0.0,0.016,0.0155,0.985
+1796041959134,b4aad71b,GlobalWindowAggregate[5] -> Calc[6],ok,0.0,0.0,0.0,0.0,1.0
+1796041959134,7fc3fc47,GlobalWindowAggregate[11] -> Calc[12] -> LocalWindowAggregate[13],ok,0.0,0.0,0.0,0.0,1.0
+1796041959134,2bca4d6f,GlobalWindowAggregate[15] -> Calc[16],ok,0.0,0.0,0.0,0.0,1.0
+1796041959134,8c7e3b07,"Join[18] -> (PythonCalc[19] -> Calc[20], PythonCalc[21] -> Calc[22])",ok,0.0,0.0,0.0,0.0,1.0
+1796041959134,5fb7ecf2,alerts[24]: Writer -> alerts[24]: Committer,ok,0.0,0.0,0.0,0.0,1.0
+1796041964148,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",ok,0.0,0.0,0.023,0.0225,0.978
+1796041964148,b4aad71b,GlobalWindowAggregate[5] -> Calc[6],ok,0.0,0.0,0.0,0.0,1.0
+1796041964148,7fc3fc47,GlobalWindowAggregate[11] -> Calc[12] -> LocalWindowAggregate[13],ok,0.0,0.0,0.0,0.0,1.0
+1796041964148,2bca4d6f,GlobalWindowAggregate[15] -> Calc[16],ok,0.0,0.0,0.0,0.0,1.0
+1796041964148,8c7e3b07,"Join[18] -> (PythonCalc[19] -> Calc[20], PythonCalc[21] -> Calc[22])",ok,0.0,0.0,0.0,0.0,1.0
+1796041964148,5fb7ecf2,alerts[24]: Writer -> alerts[24]: Committer,ok,0.0,0.0,0.0,0.0,1.0
+1796041969380,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",ok,0.0,0.0,0.03,0.028999999999999998,0.972
+1796041969380,b4aad71b,GlobalWindowAggregate[5] -> Calc[6],ok,0.0,0.0,0.0,0.0,1.0
+1796041969380,7fc3fc47,GlobalWindowAggregate[11] -> Calc[12] -> LocalWindowAggregate[13],ok,0.0,0.0,0.0,0.0,1.0
+1796041969380,2bca4d6f,GlobalWindowAggregate[15] -> Calc[16],ok,0.0,0.0,0.0,0.0,1.0
+1796041969380,8c7e3b07,"Join[18] -> (PythonCalc[19] -> Calc[20], PythonCalc[21] -> Calc[22])",ok,0.0,0.0,0.0,0.0,1.0
+1796041969380,5fb7ecf2,alerts[24]: Writer -> alerts[24]: Committer,ok,0.0,0.0,0.0,0.0,1.0
+1796041974622,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",ok,0.0,0.0,0.088,0.087,0.914
+1796041974622,b4aad71b,GlobalWindowAggregate[5] -> Calc[6],ok,0.0,0.0,0.008,0.007,0.994
+1796041974622,7fc3fc47,GlobalWindowAggregate[11] -> Calc[12] -> LocalWindowAggregate[13],ok,0.0,0.0,0.003,0.003,0.997
+1796041974622,2bca4d6f,GlobalWindowAggregate[15] -> Calc[16],ok,0.0,0.0,0.002,0.002,0.998
+1796041974622,8c7e3b07,"Join[18] -> (PythonCalc[19] -> Calc[20], PythonCalc[21] -> Calc[22])",ok,0.0,0.0,0.024,0.0235,0.977
+1796041974622,5fb7ecf2,alerts[24]: Writer -> alerts[24]: Committer,ok,0.0,0.0,0.004,0.0035,0.997
+1796041979623,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",ok,0.0,0.0,0.087,0.0865,0.914
+1796041979623,b4aad71b,GlobalWindowAggregate[5] -> Calc[6],ok,0.0,0.0,0.007,0.006,0.995
+1796041979623,7fc3fc47,GlobalWindowAggregate[11] -> Calc[12] -> LocalWindowAggregate[13],ok,0.0,0.0,0.003,0.003,0.997
+1796041979623,2bca4d6f,GlobalWindowAggregate[15] -> Calc[16],ok,0.0,0.0,0.002,0.002,0.998
+1796041979623,8c7e3b07,"Join[18] -> (PythonCalc[19] -> Calc[20], PythonCalc[21] -> Calc[22])",ok,0.0,0.0,0.024,0.0235,0.977
+1796041979623,5fb7ecf2,alerts[24]: Writer -> alerts[24]: Committer,ok,0.0,0.0,0.003,0.0025,0.998
+1796041984880,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",ok,0.0,0.0,0.088,0.088,0.912
+1796041984880,b4aad71b,GlobalWindowAggregate[5] -> Calc[6],ok,0.0,0.0,0.007,0.006,0.995
+1796041984880,7fc3fc47,GlobalWindowAggregate[11] -> Calc[12] -> LocalWindowAggregate[13],ok,0.0,0.0,0.003,0.003,0.997
+1796041984880,2bca4d6f,GlobalWindowAggregate[15] -> Calc[16],ok,0.0,0.0,0.002,0.002,0.998
+1796041984880,8c7e3b07,"Join[18] -> (PythonCalc[19] -> Calc[20], PythonCalc[21] -> Calc[22])",ok,0.0,0.0,0.024,0.023,0.978
+1796041984880,5fb7ecf2,alerts[24]: Writer -> alerts[24]: Committer,ok,0.0,0.0,0.002,0.002,0.998
+1796041990097,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",ok,0.0,0.0,0.09,0.0895,0.911
+1796041990097,b4aad71b,GlobalWindowAggregate[5] -> Calc[6],ok,0.0,0.0,0.007,0.006,0.995
+1796041990097,7fc3fc47,GlobalWindowAggregate[11] -> Calc[12] -> LocalWindowAggregate[13],ok,0.0,0.0,0.003,0.003,0.997
+1796041990097,2bca4d6f,GlobalWindowAggregate[15] -> Calc[16],ok,0.0,0.0,0.002,0.002,0.998
+1796041990097,8c7e3b07,"Join[18] -> (PythonCalc[19] -> Calc[20], PythonCalc[21] -> Calc[22])",ok,0.0,0.0,0.027,0.026000000000000002,0.975
+1796041990097,5fb7ecf2,alerts[24]: Writer -> alerts[24]: Committer,ok,0.0,0.0,0.002,0.002,0.998
+1796041995359,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",ok,0.0,0.0,0.092,0.091,0.91
+1796041995359,b4aad71b,GlobalWindowAggregate[5] -> Calc[6],ok,0.0,0.0,0.006,0.0045000000000000005,0.997
+1796041995359,7fc3fc47,GlobalWindowAggregate[11] -> Calc[12] -> LocalWindowAggregate[13],ok,0.0,0.0,0.002,0.002,0.998
+1796041995359,2bca4d6f,GlobalWindowAggregate[15] -> Calc[16],ok,0.0,0.0,0.001,0.001,0.999
+1796041995359,8c7e3b07,"Join[18] -> (PythonCalc[19] -> Calc[20], PythonCalc[21] -> Calc[22])",ok,0.0,0.0,0.025,0.0245,0.976
+1796041995359,5fb7ecf2,alerts[24]: Writer -> alerts[24]: Committer,ok,0.0,0.0,0.002,0.002,0.998
+1796042000612,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",ok,0.0,0.0,0.09,0.09,0.91
+1796042000612,b4aad71b,GlobalWindowAggregate[5] -> Calc[6],ok,0.0,0.0,0.006,0.005,0.996
+1796042000612,7fc3fc47,GlobalWindowAggregate[11] -> Calc[12] -> LocalWindowAggregate[13],ok,0.0,0.0,0.003,0.003,0.997
+1796042000612,2bca4d6f,GlobalWindowAggregate[15] -> Calc[16],ok,0.0,0.0,0.002,0.002,0.998
+1796042000612,8c7e3b07,"Join[18] -> (PythonCalc[19] -> Calc[20], PythonCalc[21] -> Calc[22])",ok,0.0,0.0,0.025,0.025,0.975
+1796042000612,5fb7ecf2,alerts[24]: Writer -> alerts[24]: Committer,ok,0.0,0.0,0.002,0.002,0.998
+1796042005880,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",ok,0.0,0.0,0.084,0.0835,0.917
+1796042005880,b4aad71b,GlobalWindowAggregate[5] -> Calc[6],ok,0.0,0.0,0.006,0.0045000000000000005,0.997
+1796042005880,7fc3fc47,GlobalWindowAggregate[11] -> Calc[12] -> LocalWindowAggregate[13],ok,0.0,0.0,0.003,0.003,0.997
+1796042005880,2bca4d6f,GlobalWindowAggregate[15] -> Calc[16],ok,0.0,0.0,0.001,0.001,0.999
+1796042005880,8c7e3b07,"Join[18] -> (PythonCalc[19] -> Calc[20], PythonCalc[21] -> Calc[22])",ok,0.0,0.0,0.023,0.0225,0.978
+1796042005880,5fb7ecf2,alerts[24]: Writer -> alerts[24]: Committer,ok,0.0,0.0,0.002,0.002,0.998
+1796042011146,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",ok,0.0,0.0,0.078,0.0775,0.923
+1796042011146,b4aad71b,GlobalWindowAggregate[5] -> Calc[6],ok,0.0,0.0,0.005,0.004,0.997
+1796042011146,7fc3fc47,GlobalWindowAggregate[11] -> Calc[12] -> LocalWindowAggregate[13],ok,0.0,0.0,0.002,0.002,0.998
+1796042011146,2bca4d6f,GlobalWindowAggregate[15] -> Calc[16],ok,0.0,0.0,0.001,0.001,0.999
+1796042011146,8c7e3b07,"Join[18] -> (PythonCalc[19] -> Calc[20], PythonCalc[21] -> Calc[22])",ok,0.0,0.0,0.022,0.0215,0.979
+1796042011146,5fb7ecf2,alerts[24]: Writer -> alerts[24]: Committer,ok,0.0,0.0,0.002,0.002,0.998

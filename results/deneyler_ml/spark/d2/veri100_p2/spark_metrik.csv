@@ -1,0 +1,3 @@
+wall_ms,timestamp,runId,batchId,numInputRows,inputRowsPerSecond,processedRowsPerSecond,dur_triggerExecution,dur_addBatch,dur_getBatch,dur_latestOffset,dur_queryPlanning,dur_walCommit,dur_commitOffsets,offsets_behind_avg,offsets_behind_max,offsets_behind_toplam,state_satir,state_bellek,state_guncellenen,state_gec_atilan,watermark
+1796047637332,2026-11-30T14:06:57.899Z,d82967e9-2a7c-4c4c-9d94-61357ed0cd30,0,2827876,0.0,146423.4,19311,18835,4,176,252,16,22,0.0,0.0,0,513353,270534000,513353,0,1970-01-01T00:00:00.000Z
+1796047643420,2026-11-30T14:07:17.224Z,d82967e9-2a7c-4c4c-9d94-61357ed0cd30,1,0,0.0,0.0,6122,6016,0,0,66,19,17,0.0,0.0,0,202,279971920,195016,0,2017-07-07T14:01:58.000Z

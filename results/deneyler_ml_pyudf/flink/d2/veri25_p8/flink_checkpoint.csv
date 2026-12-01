@@ -1,0 +1,23 @@
+id,status,is_savepoint,trigger_timestamp,latest_ack_timestamp,end_to_end_duration,checkpointed_size,state_size,processed_data,persisted_data,alignment_buffered,num_acknowledged_subtasks,num_subtasks,failure_message
+5,FAILED,False,1796042710103,1796042710106,9,1092,1092,0,0,0,2,48,TaskManager received a checkpoint request for unknown task e30aa3de593537bb10437dad4b8c396a_e3dfc0d7e9ecd8a43f85f0b68ebf3b80_0_0. Failure reason: Task local checkpoint failure.
+4,FAILED,False,1796042710074,-1,23,9535445,9535445,81,0,0,0,48,Checkpoint was declined (task is closing)
+3,FAILED,False,1796042710064,-1,8,1092,1092,0,0,0,0,48,Checkpoint was declined (task is closing)
+2,FAILED,False,1796042710040,-1,23,1560,1560,0,0,0,0,48,Checkpoint was declined (task is closing)
+1,COMPLETED,False,1796042708260,1796042709907,1647,44207879,44207879,3582956,0,0,48,48,
+28,FAILED,False,1796042714865,1796042714865,7,0,0,0,0,0,44,48,Checkpoint was declined (task is closing)
+27,FAILED,False,1796042714849,1796042714854,14,0,0,0,0,0,44,48,Checkpoint was declined (task is closing)
+26,FAILED,False,1796042714841,1796042714842,7,0,0,0,0,0,44,48,Checkpoint was declined (task is closing)
+25,FAILED,False,1796042714821,1796042714822,19,0,0,0,0,0,44,48,Checkpoint was declined (task is closing)
+24,FAILED,False,1796042714810,1796042714810,10,0,0,0,0,0,43,48,Checkpoint was declined (task is closing)
+23,FAILED,False,1796042714791,1796042714791,14,0,0,0,0,0,43,48,Checkpoint was declined (task is closing)
+22,FAILED,False,1796042714784,1796042714785,6,0,0,0,0,0,43,48,Checkpoint was declined (task is closing)
+21,FAILED,False,1796042714770,1796042714770,13,0,0,0,0,0,39,48,Checkpoint was declined (task is closing)
+20,FAILED,False,1796042714760,1796042714761,9,0,0,0,0,0,39,48,Checkpoint was declined (task is closing)
+36,FAILED,False,1796042715060,1796042715065,25,0,0,0,0,0,44,48,TaskManager received a checkpoint request for unknown task e30aa3de593537bb10437dad4b8c396a_8c7e3b07816190d118cca11168c07b42_2_0. Failure reason: Task local checkpoint failure.
+35,FAILED,False,1796042714951,1796042714952,8,0,0,0,0,0,44,48,Checkpoint was declined (task is closing)
+34,FAILED,False,1796042714943,1796042714943,6,0,0,0,0,0,44,48,Checkpoint was declined (task is closing)
+33,FAILED,False,1796042714936,1796042714936,6,0,0,0,0,0,44,48,Checkpoint was declined (task is closing)
+32,FAILED,False,1796042714929,1796042714930,6,0,0,0,0,0,44,48,Checkpoint was declined (task is closing)
+31,FAILED,False,1796042714919,1796042714919,8,0,0,0,0,0,44,48,Checkpoint was declined (task is closing)
+30,FAILED,False,1796042714902,1796042714902,15,0,0,0,0,0,44,48,Checkpoint was declined (task is closing)
+29,FAILED,False,1796042714872,1796042714876,29,0,0,0,0,0,44,48,Checkpoint was declined (task is closing)

@@ -1,0 +1,199 @@
+t_ms,vertex,vertex_adi,seviye,max_ratio,ort_ratio,max_busy,ort_busy,max_idle
+1796049985002,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",ok,0.0,0.0,1.0,1.0,0.0
+1796049985002,b4aad71b,GlobalWindowAggregate[5] -> Calc[6],ok,0.0,0.0,1.0,1.0,0.0
+1796049985002,7fc3fc47,GlobalWindowAggregate[11] -> Calc[12] -> LocalWindowAggregate[13],ok,0.0,0.0,1.0,1.0,0.0
+1796049985002,2bca4d6f,GlobalWindowAggregate[15] -> Calc[16],ok,0.0,0.0,1.0,1.0,0.0
+1796049985002,8c7e3b07,"Join[18] -> (Calc[19] -> Calc[20], Calc[21] -> Calc[22])",ok,0.0,0.0,1.0,1.0,0.0
+1796049985002,5fb7ecf2,alerts[24]: Writer -> alerts[24]: Committer,ok,0.0,0.0,1.0,1.0,0.0
+1796049989998,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",ok,0.0,0.0,1.0,1.0,0.0
+1796049989998,b4aad71b,GlobalWindowAggregate[5] -> Calc[6],ok,0.0,0.0,1.0,1.0,0.0
+1796049989998,7fc3fc47,GlobalWindowAggregate[11] -> Calc[12] -> LocalWindowAggregate[13],ok,0.0,0.0,1.0,1.0,0.0
+1796049989998,2bca4d6f,GlobalWindowAggregate[15] -> Calc[16],ok,0.0,0.0,1.0,1.0,0.0
+1796049989998,8c7e3b07,"Join[18] -> (Calc[19] -> Calc[20], Calc[21] -> Calc[22])",ok,0.0,0.0,1.0,1.0,0.0
+1796049989998,5fb7ecf2,alerts[24]: Writer -> alerts[24]: Committer,ok,0.0,0.0,1.0,1.0,0.0
+1796049995010,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",ok,0.0,0.0,0.0,0.0,1.0
+1796049995010,b4aad71b,GlobalWindowAggregate[5] -> Calc[6],ok,0.0,0.0,0.0,0.0,1.0
+1796049995010,7fc3fc47,GlobalWindowAggregate[11] -> Calc[12] -> LocalWindowAggregate[13],ok,0.0,0.0,0.0,0.0,1.0
+1796049995010,2bca4d6f,GlobalWindowAggregate[15] -> Calc[16],ok,0.0,0.0,0.0,0.0,1.0
+1796049995010,8c7e3b07,"Join[18] -> (Calc[19] -> Calc[20], Calc[21] -> Calc[22])",ok,0.0,0.0,0.0,0.0,1.0
+1796049995010,5fb7ecf2,alerts[24]: Writer -> alerts[24]: Committer,ok,0.0,0.0,0.0,0.0,1.0
+1796050000260,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",ok,0.0,0.0,0.0,0.0,1.0
+1796050000260,b4aad71b,GlobalWindowAggregate[5] -> Calc[6],ok,0.0,0.0,0.0,0.0,1.0
+1796050000260,7fc3fc47,GlobalWindowAggregate[11] -> Calc[12] -> LocalWindowAggregate[13],ok,0.0,0.0,0.0,0.0,1.0
+1796050000260,2bca4d6f,GlobalWindowAggregate[15] -> Calc[16],ok,0.0,0.0,0.0,0.0,1.0
+1796050000260,8c7e3b07,"Join[18] -> (Calc[19] -> Calc[20], Calc[21] -> Calc[22])",ok,0.0,0.0,0.0,0.0,1.0
+1796050000260,5fb7ecf2,alerts[24]: Writer -> alerts[24]: Committer,ok,0.0,0.0,0.0,0.0,1.0
+1796050005473,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",ok,0.0,0.0,0.0,0.0,1.0
+1796050005473,b4aad71b,GlobalWindowAggregate[5] -> Calc[6],ok,0.0,0.0,0.0,0.0,1.0
+1796050005473,7fc3fc47,GlobalWindowAggregate[11] -> Calc[12] -> LocalWindowAggregate[13],ok,0.0,0.0,0.0,0.0,1.0
+1796050005473,2bca4d6f,GlobalWindowAggregate[15] -> Calc[16],ok,0.0,0.0,0.0,0.0,1.0
+1796050005473,8c7e3b07,"Join[18] -> (Calc[19] -> Calc[20], Calc[21] -> Calc[22])",ok,0.0,0.0,0.0,0.0,1.0
+1796050005473,5fb7ecf2,alerts[24]: Writer -> alerts[24]: Committer,ok,0.0,0.0,0.0,0.0,1.0
+1796050010483,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",ok,0.0,0.0,0.0,0.0,1.0
+1796050010483,b4aad71b,GlobalWindowAggregate[5] -> Calc[6],ok,0.0,0.0,0.0,0.0,1.0
+1796050010483,7fc3fc47,GlobalWindowAggregate[11] -> Calc[12] -> LocalWindowAggregate[13],ok,0.0,0.0,0.0,0.0,1.0
+1796050010483,2bca4d6f,GlobalWindowAggregate[15] -> Calc[16],ok,0.0,0.0,0.0,0.0,1.0
+1796050010483,8c7e3b07,"Join[18] -> (Calc[19] -> Calc[20], Calc[21] -> Calc[22])",ok,0.0,0.0,0.0,0.0,1.0
+1796050010483,5fb7ecf2,alerts[24]: Writer -> alerts[24]: Committer,ok,0.0,0.0,0.0,0.0,1.0
+1796050015696,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",ok,0.0,0.0,0.0,0.0,1.0
+1796050015696,b4aad71b,GlobalWindowAggregate[5] -> Calc[6],ok,0.0,0.0,0.0,0.0,1.0
+1796050015696,7fc3fc47,GlobalWindowAggregate[11] -> Calc[12] -> LocalWindowAggregate[13],ok,0.0,0.0,0.0,0.0,1.0
+1796050015696,2bca4d6f,GlobalWindowAggregate[15] -> Calc[16],ok,0.0,0.0,0.0,0.0,1.0
+1796050015696,8c7e3b07,"Join[18] -> (Calc[19] -> Calc[20], Calc[21] -> Calc[22])",ok,0.0,0.0,0.0,0.0,1.0
+1796050015696,5fb7ecf2,alerts[24]: Writer -> alerts[24]: Committer,ok,0.0,0.0,0.0,0.0,1.0
+1796050020928,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",ok,0.0,0.0,0.0,0.0,1.0
+1796050020928,b4aad71b,GlobalWindowAggregate[5] -> Calc[6],ok,0.0,0.0,0.0,0.0,1.0
+1796050020928,7fc3fc47,GlobalWindowAggregate[11] -> Calc[12] -> LocalWindowAggregate[13],ok,0.0,0.0,0.0,0.0,1.0
+1796050020928,2bca4d6f,GlobalWindowAggregate[15] -> Calc[16],ok,0.0,0.0,0.0,0.0,1.0
+1796050020928,8c7e3b07,"Join[18] -> (Calc[19] -> Calc[20], Calc[21] -> Calc[22])",ok,0.0,0.0,0.0,0.0,1.0
+1796050020928,5fb7ecf2,alerts[24]: Writer -> alerts[24]: Committer,ok,0.0,0.0,0.0,0.0,1.0
+1796050026156,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",ok,0.0,0.0,0.0,0.0,1.0
+1796050026156,b4aad71b,GlobalWindowAggregate[5] -> Calc[6],ok,0.0,0.0,0.0,0.0,1.0
+1796050026156,7fc3fc47,GlobalWindowAggregate[11] -> Calc[12] -> LocalWindowAggregate[13],ok,0.0,0.0,0.0,0.0,1.0
+1796050026156,2bca4d6f,GlobalWindowAggregate[15] -> Calc[16],ok,0.0,0.0,0.0,0.0,1.0
+1796050026156,8c7e3b07,"Join[18] -> (Calc[19] -> Calc[20], Calc[21] -> Calc[22])",ok,0.0,0.0,0.0,0.0,1.0
+1796050026156,5fb7ecf2,alerts[24]: Writer -> alerts[24]: Committer,ok,0.0,0.0,0.0,0.0,1.0
+1796050031404,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",ok,0.0,0.0,0.0,0.0,1.0
+1796050031404,b4aad71b,GlobalWindowAggregate[5] -> Calc[6],ok,0.0,0.0,0.0,0.0,1.0
+1796050031404,7fc3fc47,GlobalWindowAggregate[11] -> Calc[12] -> LocalWindowAggregate[13],ok,0.0,0.0,0.0,0.0,1.0
+1796050031404,2bca4d6f,GlobalWindowAggregate[15] -> Calc[16],ok,0.0,0.0,0.0,0.0,1.0
+1796050031404,8c7e3b07,"Join[18] -> (Calc[19] -> Calc[20], Calc[21] -> Calc[22])",ok,0.0,0.0,0.0,0.0,1.0
+1796050031404,5fb7ecf2,alerts[24]: Writer -> alerts[24]: Committer,ok,0.0,0.0,0.0,0.0,1.0
+1796050036653,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",ok,0.0,0.0,0.0,0.0,1.0
+1796050036653,b4aad71b,GlobalWindowAggregate[5] -> Calc[6],ok,0.0,0.0,0.0,0.0,1.0
+1796050036653,7fc3fc47,GlobalWindowAggregate[11] -> Calc[12] -> LocalWindowAggregate[13],ok,0.0,0.0,0.0,0.0,1.0
+1796050036653,2bca4d6f,GlobalWindowAggregate[15] -> Calc[16],ok,0.0,0.0,0.0,0.0,1.0
+1796050036653,8c7e3b07,"Join[18] -> (Calc[19] -> Calc[20], Calc[21] -> Calc[22])",ok,0.0,0.0,0.0,0.0,1.0
+1796050036653,5fb7ecf2,alerts[24]: Writer -> alerts[24]: Committer,ok,0.0,0.0,0.0,0.0,1.0
+1796050041895,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",ok,0.0,0.0,0.0,0.0,1.0
+1796050041895,b4aad71b,GlobalWindowAggregate[5] -> Calc[6],ok,0.0,0.0,0.0,0.0,1.0
+1796050041895,7fc3fc47,GlobalWindowAggregate[11] -> Calc[12] -> LocalWindowAggregate[13],ok,0.0,0.0,0.0,0.0,1.0
+1796050041895,2bca4d6f,GlobalWindowAggregate[15] -> Calc[16],ok,0.0,0.0,0.0,0.0,1.0
+1796050041895,8c7e3b07,"Join[18] -> (Calc[19] -> Calc[20], Calc[21] -> Calc[22])",ok,0.0,0.0,0.0,0.0,1.0
+1796050041895,5fb7ecf2,alerts[24]: Writer -> alerts[24]: Committer,ok,0.0,0.0,0.0,0.0,1.0
+1796050047123,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",ok,0.0,0.0,0.0,0.0,1.0
+1796050047123,b4aad71b,GlobalWindowAggregate[5] -> Calc[6],ok,0.0,0.0,0.0,0.0,1.0
+1796050047123,7fc3fc47,GlobalWindowAggregate[11] -> Calc[12] -> LocalWindowAggregate[13],ok,0.0,0.0,0.0,0.0,1.0
+1796050047123,2bca4d6f,GlobalWindowAggregate[15] -> Calc[16],ok,0.0,0.0,0.0,0.0,1.0
+1796050047123,8c7e3b07,"Join[18] -> (Calc[19] -> Calc[20], Calc[21] -> Calc[22])",ok,0.0,0.0,0.0,0.0,1.0
+1796050047123,5fb7ecf2,alerts[24]: Writer -> alerts[24]: Committer,ok,0.0,0.0,0.0,0.0,1.0
+1796050052378,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",ok,0.0,0.0,0.01,0.0095,0.991
+1796050052378,b4aad71b,GlobalWindowAggregate[5] -> Calc[6],ok,0.0,0.0,0.002,0.00125,0.999
+1796050052378,7fc3fc47,GlobalWindowAggregate[11] -> Calc[12] -> LocalWindowAggregate[13],ok,0.0,0.0,0.001,0.001,0.999
+1796050052378,2bca4d6f,GlobalWindowAggregate[15] -> Calc[16],ok,0.0,0.0,0.001,0.001,0.999
+1796050052378,8c7e3b07,"Join[18] -> (Calc[19] -> Calc[20], Calc[21] -> Calc[22])",ok,0.0,0.0,0.001,0.001,0.999
+1796050052378,5fb7ecf2,alerts[24]: Writer -> alerts[24]: Committer,ok,0.0,0.0,0.004,0.0027500000000000003,0.998
+1796050057631,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",ok,0.0,0.0,0.01,0.00925,0.991
+1796050057631,b4aad71b,GlobalWindowAggregate[5] -> Calc[6],ok,0.0,0.0,0.002,0.00125,0.999
+1796050057631,7fc3fc47,GlobalWindowAggregate[11] -> Calc[12] -> LocalWindowAggregate[13],ok,0.0,0.0,0.001,0.001,0.999
+1796050057631,2bca4d6f,GlobalWindowAggregate[15] -> Calc[16],ok,0.0,0.0,0.001,0.001,0.999
+1796050057631,8c7e3b07,"Join[18] -> (Calc[19] -> Calc[20], Calc[21] -> Calc[22])",ok,0.0,0.0,0.001,0.001,0.999
+1796050057631,5fb7ecf2,alerts[24]: Writer -> alerts[24]: Committer,ok,0.0,0.0,0.004,0.0027500000000000003,0.998
+1796050062866,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",ok,0.0,0.0,0.01,0.009000000000000001,0.992
+1796050062866,b4aad71b,GlobalWindowAggregate[5] -> Calc[6],ok,0.0,0.0,0.002,0.00125,0.999
+1796050062866,7fc3fc47,GlobalWindowAggregate[11] -> Calc[12] -> LocalWindowAggregate[13],ok,0.0,0.0,0.001,0.001,0.999
+1796050062866,2bca4d6f,GlobalWindowAggregate[15] -> Calc[16],ok,0.0,0.0,0.001,0.001,0.999
+1796050062866,8c7e3b07,"Join[18] -> (Calc[19] -> Calc[20], Calc[21] -> Calc[22])",ok,0.0,0.0,0.001,0.001,0.999
+1796050062866,5fb7ecf2,alerts[24]: Writer -> alerts[24]: Committer,ok,0.0,0.0,0.004,0.003,0.998
+1796050068116,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",ok,0.0,0.0,0.01,0.00925,0.991
+1796050068116,b4aad71b,GlobalWindowAggregate[5] -> Calc[6],ok,0.0,0.0,0.002,0.00125,0.999
+1796050068116,7fc3fc47,GlobalWindowAggregate[11] -> Calc[12] -> LocalWindowAggregate[13],ok,0.0,0.0,0.001,0.001,0.999
+1796050068116,2bca4d6f,GlobalWindowAggregate[15] -> Calc[16],ok,0.0,0.0,0.001,0.001,0.999
+1796050068116,8c7e3b07,"Join[18] -> (Calc[19] -> Calc[20], Calc[21] -> Calc[22])",ok,0.0,0.0,0.001,0.001,0.999
+1796050068116,5fb7ecf2,alerts[24]: Writer -> alerts[24]: Committer,ok,0.0,0.0,0.004,0.003,0.998
+1796050073386,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",ok,0.0,0.0,0.01,0.009000000000000001,0.992
+1796050073386,b4aad71b,GlobalWindowAggregate[5] -> Calc[6],ok,0.0,0.0,0.002,0.00125,0.999
+1796050073386,7fc3fc47,GlobalWindowAggregate[11] -> Calc[12] -> LocalWindowAggregate[13],ok,0.0,0.0,0.001,0.001,0.999
+1796050073386,2bca4d6f,GlobalWindowAggregate[15] -> Calc[16],ok,0.0,0.0,0.001,0.001,0.999
+1796050073386,8c7e3b07,"Join[18] -> (Calc[19] -> Calc[20], Calc[21] -> Calc[22])",ok,0.0,0.0,0.001,0.001,0.999
+1796050073386,5fb7ecf2,alerts[24]: Writer -> alerts[24]: Committer,ok,0.0,0.0,0.004,0.003,0.998
+1796050078617,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",ok,0.0,0.0,0.01,0.0095,0.991
+1796050078617,b4aad71b,GlobalWindowAggregate[5] -> Calc[6],ok,0.0,0.0,0.002,0.00125,0.999
+1796050078617,7fc3fc47,GlobalWindowAggregate[11] -> Calc[12] -> LocalWindowAggregate[13],ok,0.0,0.0,0.001,0.001,0.999
+1796050078617,2bca4d6f,GlobalWindowAggregate[15] -> Calc[16],ok,0.0,0.0,0.001,0.001,0.999
+1796050078617,8c7e3b07,"Join[18] -> (Calc[19] -> Calc[20], Calc[21] -> Calc[22])",ok,0.0,0.0,0.001,0.001,0.999
+1796050078617,5fb7ecf2,alerts[24]: Writer -> alerts[24]: Committer,ok,0.0,0.0,0.004,0.003,0.998
+1796050083643,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",ok,0.0,0.0,0.01,0.0095,0.991
+1796050083643,b4aad71b,GlobalWindowAggregate[5] -> Calc[6],ok,0.0,0.0,0.002,0.00125,0.999
+1796050083643,7fc3fc47,GlobalWindowAggregate[11] -> Calc[12] -> LocalWindowAggregate[13],ok,0.0,0.0,0.001,0.001,0.999
+1796050083643,2bca4d6f,GlobalWindowAggregate[15] -> Calc[16],ok,0.0,0.0,0.001,0.001,0.999
+1796050083643,8c7e3b07,"Join[18] -> (Calc[19] -> Calc[20], Calc[21] -> Calc[22])",ok,0.0,0.0,0.001,0.001,0.999
+1796050083643,5fb7ecf2,alerts[24]: Writer -> alerts[24]: Committer,ok,0.0,0.0,0.004,0.003,0.998
+1796050088892,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",ok,0.0,0.0,0.01,0.00925,0.991
+1796050088892,b4aad71b,GlobalWindowAggregate[5] -> Calc[6],ok,0.0,0.0,0.002,0.00125,0.999
+1796050088892,7fc3fc47,GlobalWindowAggregate[11] -> Calc[12] -> LocalWindowAggregate[13],ok,0.0,0.0,0.001,0.001,0.999
+1796050088892,2bca4d6f,GlobalWindowAggregate[15] -> Calc[16],ok,0.0,0.0,0.001,0.001,0.999
+1796050088892,8c7e3b07,"Join[18] -> (Calc[19] -> Calc[20], Calc[21] -> Calc[22])",ok,0.0,0.0,0.001,0.001,0.999
+1796050088892,5fb7ecf2,alerts[24]: Writer -> alerts[24]: Committer,ok,0.0,0.0,0.003,0.0027500000000000003,0.998
+1796050094146,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",ok,0.0,0.0,0.01,0.00925,0.991
+1796050094146,b4aad71b,GlobalWindowAggregate[5] -> Calc[6],ok,0.0,0.0,0.002,0.00125,0.999
+1796050094146,7fc3fc47,GlobalWindowAggregate[11] -> Calc[12] -> LocalWindowAggregate[13],ok,0.0,0.0,0.001,0.001,0.999
+1796050094146,2bca4d6f,GlobalWindowAggregate[15] -> Calc[16],ok,0.0,0.0,0.001,0.001,0.999
+1796050094146,8c7e3b07,"Join[18] -> (Calc[19] -> Calc[20], Calc[21] -> Calc[22])",ok,0.0,0.0,0.001,0.001,0.999
+1796050094146,5fb7ecf2,alerts[24]: Writer -> alerts[24]: Committer,ok,0.0,0.0,0.003,0.0022500000000000003,0.999
+1796050099126,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",ok,0.0,0.0,0.01,0.00925,0.991
+1796050099126,b4aad71b,GlobalWindowAggregate[5] -> Calc[6],ok,0.0,0.0,0.002,0.00125,0.999
+1796050099126,7fc3fc47,GlobalWindowAggregate[11] -> Calc[12] -> LocalWindowAggregate[13],ok,0.0,0.0,0.001,0.001,0.999
+1796050099126,2bca4d6f,GlobalWindowAggregate[15] -> Calc[16],ok,0.0,0.0,0.001,0.001,0.999
+1796050099126,8c7e3b07,"Join[18] -> (Calc[19] -> Calc[20], Calc[21] -> Calc[22])",ok,0.0,0.0,0.001,0.001,0.999
+1796050099126,5fb7ecf2,alerts[24]: Writer -> alerts[24]: Committer,ok,0.0,0.0,0.003,0.0022500000000000003,0.999
+1796050104373,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",ok,0.0,0.0,0.01,0.00925,0.991
+1796050104373,b4aad71b,GlobalWindowAggregate[5] -> Calc[6],ok,0.0,0.0,0.002,0.00125,0.999
+1796050104373,7fc3fc47,GlobalWindowAggregate[11] -> Calc[12] -> LocalWindowAggregate[13],ok,0.0,0.0,0.001,0.001,0.999
+1796050104373,2bca4d6f,GlobalWindowAggregate[15] -> Calc[16],ok,0.0,0.0,0.001,0.001,0.999
+1796050104373,8c7e3b07,"Join[18] -> (Calc[19] -> Calc[20], Calc[21] -> Calc[22])",ok,0.0,0.0,0.001,0.001,0.999
+1796050104373,5fb7ecf2,alerts[24]: Writer -> alerts[24]: Committer,ok,0.0,0.0,0.003,0.0025,0.999
+1796050109408,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",ok,0.0,0.0,0.01,0.0095,0.991
+1796050109408,b4aad71b,GlobalWindowAggregate[5] -> Calc[6],ok,0.0,0.0,0.001,0.001,0.999
+1796050109408,7fc3fc47,GlobalWindowAggregate[11] -> Calc[12] -> LocalWindowAggregate[13],ok,0.0,0.0,0.001,0.001,0.999
+1796050109408,2bca4d6f,GlobalWindowAggregate[15] -> Calc[16],ok,0.0,0.0,0.001,0.001,0.999
+1796050109408,8c7e3b07,"Join[18] -> (Calc[19] -> Calc[20], Calc[21] -> Calc[22])",ok,0.0,0.0,0.001,0.001,0.999
+1796050109408,5fb7ecf2,alerts[24]: Writer -> alerts[24]: Committer,ok,0.0,0.0,0.003,0.0022500000000000003,0.999
+1796050114431,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",ok,0.0,0.0,0.01,0.00925,0.991
+1796050114431,b4aad71b,GlobalWindowAggregate[5] -> Calc[6],ok,0.0,0.0,0.002,0.00125,0.999
+1796050114431,7fc3fc47,GlobalWindowAggregate[11] -> Calc[12] -> LocalWindowAggregate[13],ok,0.0,0.0,0.001,0.001,0.999
+1796050114431,2bca4d6f,GlobalWindowAggregate[15] -> Calc[16],ok,0.0,0.0,0.001,0.001,0.999
+1796050114431,8c7e3b07,"Join[18] -> (Calc[19] -> Calc[20], Calc[21] -> Calc[22])",ok,0.0,0.0,0.001,0.001,0.999
+1796050114431,5fb7ecf2,alerts[24]: Writer -> alerts[24]: Committer,ok,0.0,0.0,0.003,0.002,0.999
+1796050119650,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",ok,0.0,0.0,0.01,0.00925,0.991
+1796050119650,b4aad71b,GlobalWindowAggregate[5] -> Calc[6],ok,0.0,0.0,0.001,0.001,0.999
+1796050119650,7fc3fc47,GlobalWindowAggregate[11] -> Calc[12] -> LocalWindowAggregate[13],ok,0.0,0.0,0.001,0.001,0.999
+1796050119650,2bca4d6f,GlobalWindowAggregate[15] -> Calc[16],ok,0.0,0.0,0.001,0.001,0.999
+1796050119650,8c7e3b07,"Join[18] -> (Calc[19] -> Calc[20], Calc[21] -> Calc[22])",ok,0.0,0.0,0.001,0.001,0.999
+1796050119650,5fb7ecf2,alerts[24]: Writer -> alerts[24]: Committer,ok,0.0,0.0,0.003,0.0022500000000000003,0.999
+1796050124886,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",ok,0.0,0.0,0.01,0.00925,0.991
+1796050124886,b4aad71b,GlobalWindowAggregate[5] -> Calc[6],ok,0.0,0.0,0.001,0.001,0.999
+1796050124886,7fc3fc47,GlobalWindowAggregate[11] -> Calc[12] -> LocalWindowAggregate[13],ok,0.0,0.0,0.001,0.001,0.999
+1796050124886,2bca4d6f,GlobalWindowAggregate[15] -> Calc[16],ok,0.0,0.0,0.001,0.001,0.999
+1796050124886,8c7e3b07,"Join[18] -> (Calc[19] -> Calc[20], Calc[21] -> Calc[22])",ok,0.0,0.0,0.001,0.001,0.999
+1796050124886,5fb7ecf2,alerts[24]: Writer -> alerts[24]: Committer,ok,0.0,0.0,0.004,0.0022500000000000003,0.999
+1796050130141,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",ok,0.0,0.0,0.01,0.00925,0.991
+1796050130141,b4aad71b,GlobalWindowAggregate[5] -> Calc[6],ok,0.0,0.0,0.001,0.001,0.999
+1796050130141,7fc3fc47,GlobalWindowAggregate[11] -> Calc[12] -> LocalWindowAggregate[13],ok,0.0,0.0,0.001,0.001,0.999
+1796050130141,2bca4d6f,GlobalWindowAggregate[15] -> Calc[16],ok,0.0,0.0,0.001,0.001,0.999
+1796050130141,8c7e3b07,"Join[18] -> (Calc[19] -> Calc[20], Calc[21] -> Calc[22])",ok,0.0,0.0,0.001,0.001,0.999
+1796050130141,5fb7ecf2,alerts[24]: Writer -> alerts[24]: Committer,ok,0.0,0.0,0.004,0.0025,0.998
+1796050135369,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",ok,0.0,0.0,0.01,0.00925,0.991
+1796050135369,b4aad71b,GlobalWindowAggregate[5] -> Calc[6],ok,0.0,0.0,0.001,0.001,0.999
+1796050135369,7fc3fc47,GlobalWindowAggregate[11] -> Calc[12] -> LocalWindowAggregate[13],ok,0.0,0.0,0.001,0.001,0.999
+1796050135369,2bca4d6f,GlobalWindowAggregate[15] -> Calc[16],ok,0.0,0.0,0.001,0.001,0.999
+1796050135369,8c7e3b07,"Join[18] -> (Calc[19] -> Calc[20], Calc[21] -> Calc[22])",ok,0.0,0.0,0.001,0.001,0.999
+1796050135369,5fb7ecf2,alerts[24]: Writer -> alerts[24]: Committer,ok,0.0,0.0,0.003,0.002,0.999
+1796050140606,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",ok,0.0,0.0,0.01,0.00875,0.992
+1796050140606,b4aad71b,GlobalWindowAggregate[5] -> Calc[6],ok,0.0,0.0,0.001,0.001,0.999
+1796050140606,7fc3fc47,GlobalWindowAggregate[11] -> Calc[12] -> LocalWindowAggregate[13],ok,0.0,0.0,0.001,0.001,0.999
+1796050140606,2bca4d6f,GlobalWindowAggregate[15] -> Calc[16],ok,0.0,0.0,0.001,0.001,0.999
+1796050140606,8c7e3b07,"Join[18] -> (Calc[19] -> Calc[20], Calc[21] -> Calc[22])",ok,0.0,0.0,0.001,0.001,0.999
+1796050140606,5fb7ecf2,alerts[24]: Writer -> alerts[24]: Committer,ok,0.0,0.0,0.004,0.0025,0.998
+1796050145853,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",ok,0.0,0.0,0.009,0.00825,0.992
+1796050145853,b4aad71b,GlobalWindowAggregate[5] -> Calc[6],ok,0.0,0.0,0.001,0.001,0.999
+1796050145853,7fc3fc47,GlobalWindowAggregate[11] -> Calc[12] -> LocalWindowAggregate[13],ok,0.0,0.0,0.001,0.001,0.999
+1796050145853,2bca4d6f,GlobalWindowAggregate[15] -> Calc[16],ok,0.0,0.0,0.001,0.001,0.999
+1796050145853,8c7e3b07,"Join[18] -> (Calc[19] -> Calc[20], Calc[21] -> Calc[22])",ok,0.0,0.0,0.001,0.001,0.999
+1796050145853,5fb7ecf2,alerts[24]: Writer -> alerts[24]: Committer,ok,0.0,0.0,0.004,0.0025,0.998
+1796050151096,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",ok,0.0,0.0,0.008,0.0075,0.993
+1796050151096,b4aad71b,GlobalWindowAggregate[5] -> Calc[6],ok,0.0,0.0,0.001,0.001,0.999
+1796050151096,7fc3fc47,GlobalWindowAggregate[11] -> Calc[12] -> LocalWindowAggregate[13],ok,0.0,0.0,0.001,0.001,0.999
+1796050151096,2bca4d6f,GlobalWindowAggregate[15] -> Calc[16],ok,0.0,0.0,0.001,0.001,0.999
+1796050151096,8c7e3b07,"Join[18] -> (Calc[19] -> Calc[20], Calc[21] -> Calc[22])",ok,0.0,0.0,0.001,0.001,0.999
+1796050151096,5fb7ecf2,alerts[24]: Writer -> alerts[24]: Committer,ok,0.0,0.0,0.004,0.0025,0.998

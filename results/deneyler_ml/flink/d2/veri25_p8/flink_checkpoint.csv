@@ -1,0 +1,15 @@
+id,status,is_savepoint,trigger_timestamp,latest_ack_timestamp,end_to_end_duration,checkpointed_size,state_size,processed_data,persisted_data,alignment_buffered,num_acknowledged_subtasks,num_subtasks,failure_message
+4,FAILED,False,1796051367426,1796051367428,14,1092,1092,0,0,0,1,48,TaskManager received a checkpoint request for unknown task 3e6d1eb08db7b877f3c42b757d039bb5_e3dfc0d7e9ecd8a43f85f0b68ebf3b80_0_0. Failure reason: Task local checkpoint failure.
+3,FAILED,False,1796051367418,-1,7,57313557,57313557,459614,0,0,0,48,Checkpoint was declined (task is closing)
+2,FAILED,False,1796051367408,-1,9,1794,1794,0,0,0,0,48,Checkpoint was declined (task is closing)
+1,COMPLETED,False,1796051365764,1796051367328,1564,61382505,61382505,747100,0,0,48,48,
+21,FAILED,False,1796051369564,1796051369564,3,0,0,0,0,0,5,48,Checkpoint was declined (task is closing)
+20,FAILED,False,1796051369534,1796051369534,5,0,0,0,0,0,4,48,Checkpoint was declined (task is closing)
+19,FAILED,False,1796051369528,1796051369529,6,0,0,0,0,0,4,48,Checkpoint was declined (task is closing)
+18,FAILED,False,1796051369522,1796051369523,5,0,0,0,0,0,4,48,Checkpoint was declined (task is closing)
+17,FAILED,False,1796051369517,1796051369518,5,0,0,0,0,0,4,48,Checkpoint was declined (task is closing)
+16,FAILED,False,1796051369511,1796051369512,6,0,0,0,0,0,4,48,Checkpoint was declined (task is closing)
+15,FAILED,False,1796051369507,1796051369507,4,0,0,0,0,0,4,48,Checkpoint was declined (task is closing)
+14,FAILED,False,1796051369502,1796051369502,4,0,0,0,0,0,4,48,Checkpoint was declined (task is closing)
+13,FAILED,False,1796051369497,1796051369498,4,0,0,0,0,0,4,48,Checkpoint was declined (task is closing)
+12,FAILED,False,1796051369492,1796051369493,5,0,0,0,0,0,4,48,Checkpoint was declined (task is closing)

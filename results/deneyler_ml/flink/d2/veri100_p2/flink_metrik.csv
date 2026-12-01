@@ -1,0 +1,239 @@
+t_ms,vertex,vertex_adi,paralellik,metrik,sum,max,avg,min
+1796051446738,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",2,numRecordsInPerSecond,0.0,0.0,0.0,0.0
+1796051446738,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",2,numRecordsOutPerSecond,0.0,0.0,0.0,0.0
+1796051446738,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",2,busyTimeMsPerSecond,2000.0,1000.0,1000.0,1000.0
+1796051446738,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",2,backPressuredTimeMsPerSecond,0.0,0.0,0.0,0.0
+1796051446738,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",2,idleTimeMsPerSecond,0.0,0.0,0.0,0.0
+1796051446738,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",2,watermarkLag,593959771356.0,296981291678.0,296979885678.0,296978479678.0
+1796051446738,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",2,pendingRecords,2502832.0,1255209.0,1251416.0,1247623.0
+1796051446738,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",2,numRecordsOutPerSecond,0.0,0.0,0.0,0.0
+1796051446738,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",2,numRecordsOut,321280.0,164232.0,160640.0,157048.0
+1796051446738,b4aad71b,GlobalWindowAggregate[5] -> Calc[6],2,numRecordsInPerSecond,0.0,0.0,0.0,0.0
+1796051446738,b4aad71b,GlobalWindowAggregate[5] -> Calc[6],2,numRecordsOutPerSecond,0.0,0.0,0.0,0.0
+1796051446738,b4aad71b,GlobalWindowAggregate[5] -> Calc[6],2,busyTimeMsPerSecond,2000.0,1000.0,1000.0,1000.0
+1796051446738,b4aad71b,GlobalWindowAggregate[5] -> Calc[6],2,backPressuredTimeMsPerSecond,0.0,0.0,0.0,0.0
+1796051446738,b4aad71b,GlobalWindowAggregate[5] -> Calc[6],2,idleTimeMsPerSecond,0.0,0.0,0.0,0.0
+1796051446738,7fc3fc47,GlobalWindowAggregate[11] -> Calc[12] -> LocalWindowAggregate[13],2,numRecordsInPerSecond,0.0,0.0,0.0,0.0
+1796051446738,7fc3fc47,GlobalWindowAggregate[11] -> Calc[12] -> LocalWindowAggregate[13],2,numRecordsOutPerSecond,0.0,0.0,0.0,0.0
+1796051446738,7fc3fc47,GlobalWindowAggregate[11] -> Calc[12] -> LocalWindowAggregate[13],2,busyTimeMsPerSecond,2000.0,1000.0,1000.0,1000.0
+1796051446738,7fc3fc47,GlobalWindowAggregate[11] -> Calc[12] -> LocalWindowAggregate[13],2,backPressuredTimeMsPerSecond,0.0,0.0,0.0,0.0
+1796051446738,7fc3fc47,GlobalWindowAggregate[11] -> Calc[12] -> LocalWindowAggregate[13],2,idleTimeMsPerSecond,0.0,0.0,0.0,0.0
+1796051446738,2bca4d6f,GlobalWindowAggregate[15] -> Calc[16],2,numRecordsInPerSecond,0.0,0.0,0.0,0.0
+1796051446738,2bca4d6f,GlobalWindowAggregate[15] -> Calc[16],2,numRecordsOutPerSecond,0.0,0.0,0.0,0.0
+1796051446738,2bca4d6f,GlobalWindowAggregate[15] -> Calc[16],2,busyTimeMsPerSecond,2000.0,1000.0,1000.0,1000.0
+1796051446738,2bca4d6f,GlobalWindowAggregate[15] -> Calc[16],2,backPressuredTimeMsPerSecond,0.0,0.0,0.0,0.0
+1796051446738,2bca4d6f,GlobalWindowAggregate[15] -> Calc[16],2,idleTimeMsPerSecond,0.0,0.0,0.0,0.0
+1796051446738,8c7e3b07,"Join[18] -> (Calc[19] -> Calc[20], Calc[21] -> Calc[22])",2,numRecordsInPerSecond,0.0,0.0,0.0,0.0
+1796051446738,8c7e3b07,"Join[18] -> (Calc[19] -> Calc[20], Calc[21] -> Calc[22])",2,numRecordsOutPerSecond,0.0,0.0,0.0,0.0
+1796051446738,8c7e3b07,"Join[18] -> (Calc[19] -> Calc[20], Calc[21] -> Calc[22])",2,busyTimeMsPerSecond,2000.0,1000.0,1000.0,1000.0
+1796051446738,8c7e3b07,"Join[18] -> (Calc[19] -> Calc[20], Calc[21] -> Calc[22])",2,backPressuredTimeMsPerSecond,0.0,0.0,0.0,0.0
+1796051446738,8c7e3b07,"Join[18] -> (Calc[19] -> Calc[20], Calc[21] -> Calc[22])",2,idleTimeMsPerSecond,0.0,0.0,0.0,0.0
+1796051446738,5fb7ecf2,alerts[24]: Writer -> alerts[24]: Committer,2,numRecordsInPerSecond,0.0,0.0,0.0,0.0
+1796051446738,5fb7ecf2,alerts[24]: Writer -> alerts[24]: Committer,2,numRecordsOutPerSecond,0.0,0.0,0.0,0.0
+1796051446738,5fb7ecf2,alerts[24]: Writer -> alerts[24]: Committer,2,busyTimeMsPerSecond,2000.0,1000.0,1000.0,1000.0
+1796051446738,5fb7ecf2,alerts[24]: Writer -> alerts[24]: Committer,2,backPressuredTimeMsPerSecond,0.0,0.0,0.0,0.0
+1796051446738,5fb7ecf2,alerts[24]: Writer -> alerts[24]: Committer,2,idleTimeMsPerSecond,0.0,0.0,0.0,0.0
+1796051447787,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",2,numRecordsInPerSecond,0.0,0.0,0.0,0.0
+1796051447787,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",2,numRecordsOutPerSecond,0.0,0.0,0.0,0.0
+1796051447787,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",2,busyTimeMsPerSecond,2000.0,1000.0,1000.0,1000.0
+1796051447787,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",2,backPressuredTimeMsPerSecond,0.0,0.0,0.0,0.0
+1796051447787,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",2,idleTimeMsPerSecond,0.0,0.0,0.0,0.0
+1796051447787,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",2,watermarkLag,593795619400.0,296900209700.0,296897809700.0,296895409700.0
+1796051447787,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",2,pendingRecords,2075381.0,1044513.0,1037690.5,1030868.0
+1796051447787,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",2,numRecordsOutPerSecond,0.0,0.0,0.0,0.0
+1796051447787,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",2,numRecordsOut,749014.0,381269.0,374507.0,367745.0
+1796051447787,b4aad71b,GlobalWindowAggregate[5] -> Calc[6],2,numRecordsInPerSecond,0.0,0.0,0.0,0.0
+1796051447787,b4aad71b,GlobalWindowAggregate[5] -> Calc[6],2,numRecordsOutPerSecond,0.0,0.0,0.0,0.0
+1796051447787,b4aad71b,GlobalWindowAggregate[5] -> Calc[6],2,busyTimeMsPerSecond,2000.0,1000.0,1000.0,1000.0
+1796051447787,b4aad71b,GlobalWindowAggregate[5] -> Calc[6],2,backPressuredTimeMsPerSecond,0.0,0.0,0.0,0.0
+1796051447787,b4aad71b,GlobalWindowAggregate[5] -> Calc[6],2,idleTimeMsPerSecond,0.0,0.0,0.0,0.0
+1796051447787,7fc3fc47,GlobalWindowAggregate[11] -> Calc[12] -> LocalWindowAggregate[13],2,numRecordsInPerSecond,0.0,0.0,0.0,0.0
+1796051447787,7fc3fc47,GlobalWindowAggregate[11] -> Calc[12] -> LocalWindowAggregate[13],2,numRecordsOutPerSecond,0.0,0.0,0.0,0.0
+1796051447787,7fc3fc47,GlobalWindowAggregate[11] -> Calc[12] -> LocalWindowAggregate[13],2,busyTimeMsPerSecond,2000.0,1000.0,1000.0,1000.0
+1796051447787,7fc3fc47,GlobalWindowAggregate[11] -> Calc[12] -> LocalWindowAggregate[13],2,backPressuredTimeMsPerSecond,0.0,0.0,0.0,0.0
+1796051447787,7fc3fc47,GlobalWindowAggregate[11] -> Calc[12] -> LocalWindowAggregate[13],2,idleTimeMsPerSecond,0.0,0.0,0.0,0.0
+1796051447787,2bca4d6f,GlobalWindowAggregate[15] -> Calc[16],2,numRecordsInPerSecond,0.0,0.0,0.0,0.0
+1796051447787,2bca4d6f,GlobalWindowAggregate[15] -> Calc[16],2,numRecordsOutPerSecond,0.0,0.0,0.0,0.0
+1796051447787,2bca4d6f,GlobalWindowAggregate[15] -> Calc[16],2,busyTimeMsPerSecond,2000.0,1000.0,1000.0,1000.0
+1796051447787,2bca4d6f,GlobalWindowAggregate[15] -> Calc[16],2,backPressuredTimeMsPerSecond,0.0,0.0,0.0,0.0
+1796051447787,2bca4d6f,GlobalWindowAggregate[15] -> Calc[16],2,idleTimeMsPerSecond,0.0,0.0,0.0,0.0
+1796051447787,8c7e3b07,"Join[18] -> (Calc[19] -> Calc[20], Calc[21] -> Calc[22])",2,numRecordsInPerSecond,0.0,0.0,0.0,0.0
+1796051447787,8c7e3b07,"Join[18] -> (Calc[19] -> Calc[20], Calc[21] -> Calc[22])",2,numRecordsOutPerSecond,0.0,0.0,0.0,0.0
+1796051447787,8c7e3b07,"Join[18] -> (Calc[19] -> Calc[20], Calc[21] -> Calc[22])",2,busyTimeMsPerSecond,2000.0,1000.0,1000.0,1000.0
+1796051447787,8c7e3b07,"Join[18] -> (Calc[19] -> Calc[20], Calc[21] -> Calc[22])",2,backPressuredTimeMsPerSecond,0.0,0.0,0.0,0.0
+1796051447787,8c7e3b07,"Join[18] -> (Calc[19] -> Calc[20], Calc[21] -> Calc[22])",2,idleTimeMsPerSecond,0.0,0.0,0.0,0.0
+1796051447787,5fb7ecf2,alerts[24]: Writer -> alerts[24]: Committer,2,numRecordsInPerSecond,0.0,0.0,0.0,0.0
+1796051447787,5fb7ecf2,alerts[24]: Writer -> alerts[24]: Committer,2,numRecordsOutPerSecond,0.0,0.0,0.0,0.0
+1796051447787,5fb7ecf2,alerts[24]: Writer -> alerts[24]: Committer,2,busyTimeMsPerSecond,2000.0,1000.0,1000.0,1000.0
+1796051447787,5fb7ecf2,alerts[24]: Writer -> alerts[24]: Committer,2,backPressuredTimeMsPerSecond,0.0,0.0,0.0,0.0
+1796051447787,5fb7ecf2,alerts[24]: Writer -> alerts[24]: Committer,2,idleTimeMsPerSecond,0.0,0.0,0.0,0.0
+1796051448814,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",2,numRecordsInPerSecond,0.0,0.0,0.0,0.0
+1796051448814,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",2,numRecordsOutPerSecond,0.0,0.0,0.0,0.0
+1796051448814,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",2,busyTimeMsPerSecond,2000.0,1000.0,1000.0,1000.0
+1796051448814,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",2,backPressuredTimeMsPerSecond,0.0,0.0,0.0,0.0
+1796051448814,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",2,idleTimeMsPerSecond,0.0,0.0,0.0,0.0
+1796051448814,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",2,watermarkLag,593625881448.0,296813030724.0,296812940724.0,296812850724.0
+1796051448814,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",2,pendingRecords,1687141.0,853104.0,843570.5,834037.0
+1796051448814,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",2,numRecordsOutPerSecond,0.0,0.0,0.0,0.0
+1796051448814,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",2,numRecordsOut,1137133.0,578140.0,568566.5,558993.0
+1796051448814,b4aad71b,GlobalWindowAggregate[5] -> Calc[6],2,numRecordsInPerSecond,0.0,0.0,0.0,0.0
+1796051448814,b4aad71b,GlobalWindowAggregate[5] -> Calc[6],2,numRecordsOutPerSecond,0.0,0.0,0.0,0.0
+1796051448814,b4aad71b,GlobalWindowAggregate[5] -> Calc[6],2,busyTimeMsPerSecond,2000.0,1000.0,1000.0,1000.0
+1796051448814,b4aad71b,GlobalWindowAggregate[5] -> Calc[6],2,backPressuredTimeMsPerSecond,0.0,0.0,0.0,0.0
+1796051448814,b4aad71b,GlobalWindowAggregate[5] -> Calc[6],2,idleTimeMsPerSecond,0.0,0.0,0.0,0.0
+1796051448814,7fc3fc47,GlobalWindowAggregate[11] -> Calc[12] -> LocalWindowAggregate[13],2,numRecordsInPerSecond,0.0,0.0,0.0,0.0
+1796051448814,7fc3fc47,GlobalWindowAggregate[11] -> Calc[12] -> LocalWindowAggregate[13],2,numRecordsOutPerSecond,0.0,0.0,0.0,0.0
+1796051448814,7fc3fc47,GlobalWindowAggregate[11] -> Calc[12] -> LocalWindowAggregate[13],2,busyTimeMsPerSecond,2000.0,1000.0,1000.0,1000.0
+1796051448814,7fc3fc47,GlobalWindowAggregate[11] -> Calc[12] -> LocalWindowAggregate[13],2,backPressuredTimeMsPerSecond,0.0,0.0,0.0,0.0
+1796051448814,7fc3fc47,GlobalWindowAggregate[11] -> Calc[12] -> LocalWindowAggregate[13],2,idleTimeMsPerSecond,0.0,0.0,0.0,0.0
+1796051448814,2bca4d6f,GlobalWindowAggregate[15] -> Calc[16],2,numRecordsInPerSecond,0.0,0.0,0.0,0.0
+1796051448814,2bca4d6f,GlobalWindowAggregate[15] -> Calc[16],2,numRecordsOutPerSecond,0.0,0.0,0.0,0.0
+1796051448814,2bca4d6f,GlobalWindowAggregate[15] -> Calc[16],2,busyTimeMsPerSecond,2000.0,1000.0,1000.0,1000.0
+1796051448814,2bca4d6f,GlobalWindowAggregate[15] -> Calc[16],2,backPressuredTimeMsPerSecond,0.0,0.0,0.0,0.0
+1796051448814,2bca4d6f,GlobalWindowAggregate[15] -> Calc[16],2,idleTimeMsPerSecond,0.0,0.0,0.0,0.0
+1796051448814,8c7e3b07,"Join[18] -> (Calc[19] -> Calc[20], Calc[21] -> Calc[22])",2,numRecordsInPerSecond,0.0,0.0,0.0,0.0
+1796051448814,8c7e3b07,"Join[18] -> (Calc[19] -> Calc[20], Calc[21] -> Calc[22])",2,numRecordsOutPerSecond,0.0,0.0,0.0,0.0
+1796051448814,8c7e3b07,"Join[18] -> (Calc[19] -> Calc[20], Calc[21] -> Calc[22])",2,busyTimeMsPerSecond,2000.0,1000.0,1000.0,1000.0
+1796051448814,8c7e3b07,"Join[18] -> (Calc[19] -> Calc[20], Calc[21] -> Calc[22])",2,backPressuredTimeMsPerSecond,0.0,0.0,0.0,0.0
+1796051448814,8c7e3b07,"Join[18] -> (Calc[19] -> Calc[20], Calc[21] -> Calc[22])",2,idleTimeMsPerSecond,0.0,0.0,0.0,0.0
+1796051448814,5fb7ecf2,alerts[24]: Writer -> alerts[24]: Committer,2,numRecordsInPerSecond,0.0,0.0,0.0,0.0
+1796051448814,5fb7ecf2,alerts[24]: Writer -> alerts[24]: Committer,2,numRecordsOutPerSecond,0.0,0.0,0.0,0.0
+1796051448814,5fb7ecf2,alerts[24]: Writer -> alerts[24]: Committer,2,busyTimeMsPerSecond,2000.0,1000.0,1000.0,1000.0
+1796051448814,5fb7ecf2,alerts[24]: Writer -> alerts[24]: Committer,2,backPressuredTimeMsPerSecond,0.0,0.0,0.0,0.0
+1796051448814,5fb7ecf2,alerts[24]: Writer -> alerts[24]: Committer,2,idleTimeMsPerSecond,0.0,0.0,0.0,0.0
+1796051449843,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",2,numRecordsInPerSecond,0.0,0.0,0.0,0.0
+1796051449843,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",2,numRecordsOutPerSecond,0.0,0.0,0.0,0.0
+1796051449843,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",2,busyTimeMsPerSecond,2000.0,1000.0,1000.0,1000.0
+1796051449843,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",2,backPressuredTimeMsPerSecond,0.0,0.0,0.0,0.0
+1796051449843,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",2,idleTimeMsPerSecond,0.0,0.0,0.0,0.0
+1796051449843,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",2,watermarkLag,593600623480.0,296800431740.0,296800311740.0,296800191740.0
+1796051449843,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",2,pendingRecords,1242232.0,627312.0,621116.0,614920.0
+1796051449843,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",2,numRecordsOutPerSecond,0.0,0.0,0.0,0.0
+1796051449843,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",2,numRecordsOut,1581765.0,796869.0,790882.5,784896.0
+1796051449843,b4aad71b,GlobalWindowAggregate[5] -> Calc[6],2,numRecordsInPerSecond,0.0,0.0,0.0,0.0
+1796051449843,b4aad71b,GlobalWindowAggregate[5] -> Calc[6],2,numRecordsOutPerSecond,0.0,0.0,0.0,0.0
+1796051449843,b4aad71b,GlobalWindowAggregate[5] -> Calc[6],2,busyTimeMsPerSecond,2000.0,1000.0,1000.0,1000.0
+1796051449843,b4aad71b,GlobalWindowAggregate[5] -> Calc[6],2,backPressuredTimeMsPerSecond,0.0,0.0,0.0,0.0
+1796051449843,b4aad71b,GlobalWindowAggregate[5] -> Calc[6],2,idleTimeMsPerSecond,0.0,0.0,0.0,0.0
+1796051449843,7fc3fc47,GlobalWindowAggregate[11] -> Calc[12] -> LocalWindowAggregate[13],2,numRecordsInPerSecond,0.0,0.0,0.0,0.0
+1796051449843,7fc3fc47,GlobalWindowAggregate[11] -> Calc[12] -> LocalWindowAggregate[13],2,numRecordsOutPerSecond,0.0,0.0,0.0,0.0
+1796051449843,7fc3fc47,GlobalWindowAggregate[11] -> Calc[12] -> LocalWindowAggregate[13],2,busyTimeMsPerSecond,2000.0,1000.0,1000.0,1000.0
+1796051449843,7fc3fc47,GlobalWindowAggregate[11] -> Calc[12] -> LocalWindowAggregate[13],2,backPressuredTimeMsPerSecond,0.0,0.0,0.0,0.0
+1796051449843,7fc3fc47,GlobalWindowAggregate[11] -> Calc[12] -> LocalWindowAggregate[13],2,idleTimeMsPerSecond,0.0,0.0,0.0,0.0
+1796051449843,2bca4d6f,GlobalWindowAggregate[15] -> Calc[16],2,numRecordsInPerSecond,0.0,0.0,0.0,0.0
+1796051449843,2bca4d6f,GlobalWindowAggregate[15] -> Calc[16],2,numRecordsOutPerSecond,0.0,0.0,0.0,0.0
+1796051449843,2bca4d6f,GlobalWindowAggregate[15] -> Calc[16],2,busyTimeMsPerSecond,2000.0,1000.0,1000.0,1000.0
+1796051449843,2bca4d6f,GlobalWindowAggregate[15] -> Calc[16],2,backPressuredTimeMsPerSecond,0.0,0.0,0.0,0.0
+1796051449843,2bca4d6f,GlobalWindowAggregate[15] -> Calc[16],2,idleTimeMsPerSecond,0.0,0.0,0.0,0.0
+1796051449843,8c7e3b07,"Join[18] -> (Calc[19] -> Calc[20], Calc[21] -> Calc[22])",2,numRecordsInPerSecond,0.0,0.0,0.0,0.0
+1796051449843,8c7e3b07,"Join[18] -> (Calc[19] -> Calc[20], Calc[21] -> Calc[22])",2,numRecordsOutPerSecond,0.0,0.0,0.0,0.0
+1796051449843,8c7e3b07,"Join[18] -> (Calc[19] -> Calc[20], Calc[21] -> Calc[22])",2,busyTimeMsPerSecond,2000.0,1000.0,1000.0,1000.0
+1796051449843,8c7e3b07,"Join[18] -> (Calc[19] -> Calc[20], Calc[21] -> Calc[22])",2,backPressuredTimeMsPerSecond,0.0,0.0,0.0,0.0
+1796051449843,8c7e3b07,"Join[18] -> (Calc[19] -> Calc[20], Calc[21] -> Calc[22])",2,idleTimeMsPerSecond,0.0,0.0,0.0,0.0
+1796051449843,5fb7ecf2,alerts[24]: Writer -> alerts[24]: Committer,2,numRecordsInPerSecond,0.0,0.0,0.0,0.0
+1796051449843,5fb7ecf2,alerts[24]: Writer -> alerts[24]: Committer,2,numRecordsOutPerSecond,0.0,0.0,0.0,0.0
+1796051449843,5fb7ecf2,alerts[24]: Writer -> alerts[24]: Committer,2,busyTimeMsPerSecond,2000.0,1000.0,1000.0,1000.0
+1796051449843,5fb7ecf2,alerts[24]: Writer -> alerts[24]: Committer,2,backPressuredTimeMsPerSecond,0.0,0.0,0.0,0.0
+1796051449843,5fb7ecf2,alerts[24]: Writer -> alerts[24]: Committer,2,idleTimeMsPerSecond,0.0,0.0,0.0,0.0
+1796051450867,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",2,numRecordsInPerSecond,0.0,0.0,0.0,0.0
+1796051450867,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",2,numRecordsOutPerSecond,0.0,0.0,0.0,0.0
+1796051450867,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",2,busyTimeMsPerSecond,2000.0,1000.0,1000.0,1000.0
+1796051450867,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",2,backPressuredTimeMsPerSecond,0.0,0.0,0.0,0.0
+1796051450867,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",2,idleTimeMsPerSecond,0.0,0.0,0.0,0.0
+1796051450867,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",2,watermarkLag,593439825506.0,296720032753.0,296719912753.0,296719792753.0
+1796051450867,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",2,pendingRecords,864357.0,437140.0,432178.5,427217.0
+1796051450867,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",2,numRecordsOutPerSecond,0.0,0.0,0.0,0.0
+1796051450867,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",2,numRecordsOut,1960143.0,984916.0,980071.5,975227.0
+1796051450867,b4aad71b,GlobalWindowAggregate[5] -> Calc[6],2,numRecordsInPerSecond,0.0,0.0,0.0,0.0
+1796051450867,b4aad71b,GlobalWindowAggregate[5] -> Calc[6],2,numRecordsOutPerSecond,0.0,0.0,0.0,0.0
+1796051450867,b4aad71b,GlobalWindowAggregate[5] -> Calc[6],2,busyTimeMsPerSecond,2000.0,1000.0,1000.0,1000.0
+1796051450867,b4aad71b,GlobalWindowAggregate[5] -> Calc[6],2,backPressuredTimeMsPerSecond,0.0,0.0,0.0,0.0
+1796051450867,b4aad71b,GlobalWindowAggregate[5] -> Calc[6],2,idleTimeMsPerSecond,0.0,0.0,0.0,0.0
+1796051450867,7fc3fc47,GlobalWindowAggregate[11] -> Calc[12] -> LocalWindowAggregate[13],2,numRecordsInPerSecond,0.0,0.0,0.0,0.0
+1796051450867,7fc3fc47,GlobalWindowAggregate[11] -> Calc[12] -> LocalWindowAggregate[13],2,numRecordsOutPerSecond,0.0,0.0,0.0,0.0
+1796051450867,7fc3fc47,GlobalWindowAggregate[11] -> Calc[12] -> LocalWindowAggregate[13],2,busyTimeMsPerSecond,2000.0,1000.0,1000.0,1000.0
+1796051450867,7fc3fc47,GlobalWindowAggregate[11] -> Calc[12] -> LocalWindowAggregate[13],2,backPressuredTimeMsPerSecond,0.0,0.0,0.0,0.0
+1796051450867,7fc3fc47,GlobalWindowAggregate[11] -> Calc[12] -> LocalWindowAggregate[13],2,idleTimeMsPerSecond,0.0,0.0,0.0,0.0
+1796051450867,2bca4d6f,GlobalWindowAggregate[15] -> Calc[16],2,numRecordsInPerSecond,0.0,0.0,0.0,0.0
+1796051450867,2bca4d6f,GlobalWindowAggregate[15] -> Calc[16],2,numRecordsOutPerSecond,0.0,0.0,0.0,0.0
+1796051450867,2bca4d6f,GlobalWindowAggregate[15] -> Calc[16],2,busyTimeMsPerSecond,2000.0,1000.0,1000.0,1000.0
+1796051450867,2bca4d6f,GlobalWindowAggregate[15] -> Calc[16],2,backPressuredTimeMsPerSecond,0.0,0.0,0.0,0.0
+1796051450867,2bca4d6f,GlobalWindowAggregate[15] -> Calc[16],2,idleTimeMsPerSecond,0.0,0.0,0.0,0.0
+1796051450867,8c7e3b07,"Join[18] -> (Calc[19] -> Calc[20], Calc[21] -> Calc[22])",2,numRecordsInPerSecond,0.0,0.0,0.0,0.0
+1796051450867,8c7e3b07,"Join[18] -> (Calc[19] -> Calc[20], Calc[21] -> Calc[22])",2,numRecordsOutPerSecond,0.0,0.0,0.0,0.0
+1796051450867,8c7e3b07,"Join[18] -> (Calc[19] -> Calc[20], Calc[21] -> Calc[22])",2,busyTimeMsPerSecond,2000.0,1000.0,1000.0,1000.0
+1796051450867,8c7e3b07,"Join[18] -> (Calc[19] -> Calc[20], Calc[21] -> Calc[22])",2,backPressuredTimeMsPerSecond,0.0,0.0,0.0,0.0
+1796051450867,8c7e3b07,"Join[18] -> (Calc[19] -> Calc[20], Calc[21] -> Calc[22])",2,idleTimeMsPerSecond,0.0,0.0,0.0,0.0
+1796051450867,5fb7ecf2,alerts[24]: Writer -> alerts[24]: Committer,2,numRecordsInPerSecond,0.0,0.0,0.0,0.0
+1796051450867,5fb7ecf2,alerts[24]: Writer -> alerts[24]: Committer,2,numRecordsOutPerSecond,0.0,0.0,0.0,0.0
+1796051450867,5fb7ecf2,alerts[24]: Writer -> alerts[24]: Committer,2,busyTimeMsPerSecond,2000.0,1000.0,1000.0,1000.0
+1796051450867,5fb7ecf2,alerts[24]: Writer -> alerts[24]: Committer,2,backPressuredTimeMsPerSecond,0.0,0.0,0.0,0.0
+1796051450867,5fb7ecf2,alerts[24]: Writer -> alerts[24]: Committer,2,idleTimeMsPerSecond,0.0,0.0,0.0,0.0
+1796051451896,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",2,numRecordsInPerSecond,0.0,0.0,0.0,0.0
+1796051451896,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",2,numRecordsOutPerSecond,0.0,0.0,0.0,0.0
+1796051451896,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",2,busyTimeMsPerSecond,2000.0,1000.0,1000.0,1000.0
+1796051451896,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",2,backPressuredTimeMsPerSecond,0.0,0.0,0.0,0.0
+1796051451896,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",2,idleTimeMsPerSecond,0.0,0.0,0.0,0.0
+1796051451896,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",2,watermarkLag,593268467558.0,296634833779.0,296634233779.0,296633633779.0
+1796051451896,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",2,pendingRecords,478404.0,245936.0,239202.0,232468.0
+1796051451896,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",2,numRecordsOutPerSecond,0.0,0.0,0.0,0.0
+1796051451896,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",2,numRecordsOut,2346088.0,1179870.0,1173044.0,1166218.0
+1796051451896,b4aad71b,GlobalWindowAggregate[5] -> Calc[6],2,numRecordsInPerSecond,0.0,0.0,0.0,0.0
+1796051451896,b4aad71b,GlobalWindowAggregate[5] -> Calc[6],2,numRecordsOutPerSecond,0.0,0.0,0.0,0.0
+1796051451896,b4aad71b,GlobalWindowAggregate[5] -> Calc[6],2,busyTimeMsPerSecond,2000.0,1000.0,1000.0,1000.0
+1796051451896,b4aad71b,GlobalWindowAggregate[5] -> Calc[6],2,backPressuredTimeMsPerSecond,0.0,0.0,0.0,0.0
+1796051451896,b4aad71b,GlobalWindowAggregate[5] -> Calc[6],2,idleTimeMsPerSecond,0.0,0.0,0.0,0.0
+1796051451896,7fc3fc47,GlobalWindowAggregate[11] -> Calc[12] -> LocalWindowAggregate[13],2,numRecordsInPerSecond,0.0,0.0,0.0,0.0
+1796051451896,7fc3fc47,GlobalWindowAggregate[11] -> Calc[12] -> LocalWindowAggregate[13],2,numRecordsOutPerSecond,0.0,0.0,0.0,0.0
+1796051451896,7fc3fc47,GlobalWindowAggregate[11] -> Calc[12] -> LocalWindowAggregate[13],2,busyTimeMsPerSecond,2000.0,1000.0,1000.0,1000.0
+1796051451896,7fc3fc47,GlobalWindowAggregate[11] -> Calc[12] -> LocalWindowAggregate[13],2,backPressuredTimeMsPerSecond,0.0,0.0,0.0,0.0
+1796051451896,7fc3fc47,GlobalWindowAggregate[11] -> Calc[12] -> LocalWindowAggregate[13],2,idleTimeMsPerSecond,0.0,0.0,0.0,0.0
+1796051451896,2bca4d6f,GlobalWindowAggregate[15] -> Calc[16],2,numRecordsInPerSecond,0.0,0.0,0.0,0.0
+1796051451896,2bca4d6f,GlobalWindowAggregate[15] -> Calc[16],2,numRecordsOutPerSecond,0.0,0.0,0.0,0.0
+1796051451896,2bca4d6f,GlobalWindowAggregate[15] -> Calc[16],2,busyTimeMsPerSecond,2000.0,1000.0,1000.0,1000.0
+1796051451896,2bca4d6f,GlobalWindowAggregate[15] -> Calc[16],2,backPressuredTimeMsPerSecond,0.0,0.0,0.0,0.0
+1796051451896,2bca4d6f,GlobalWindowAggregate[15] -> Calc[16],2,idleTimeMsPerSecond,0.0,0.0,0.0,0.0
+1796051451896,8c7e3b07,"Join[18] -> (Calc[19] -> Calc[20], Calc[21] -> Calc[22])",2,numRecordsInPerSecond,0.0,0.0,0.0,0.0
+1796051451896,8c7e3b07,"Join[18] -> (Calc[19] -> Calc[20], Calc[21] -> Calc[22])",2,numRecordsOutPerSecond,0.0,0.0,0.0,0.0
+1796051451896,8c7e3b07,"Join[18] -> (Calc[19] -> Calc[20], Calc[21] -> Calc[22])",2,busyTimeMsPerSecond,2000.0,1000.0,1000.0,1000.0
+1796051451896,8c7e3b07,"Join[18] -> (Calc[19] -> Calc[20], Calc[21] -> Calc[22])",2,backPressuredTimeMsPerSecond,0.0,0.0,0.0,0.0
+1796051451896,8c7e3b07,"Join[18] -> (Calc[19] -> Calc[20], Calc[21] -> Calc[22])",2,idleTimeMsPerSecond,0.0,0.0,0.0,0.0
+1796051451896,5fb7ecf2,alerts[24]: Writer -> alerts[24]: Committer,2,numRecordsInPerSecond,0.0,0.0,0.0,0.0
+1796051451896,5fb7ecf2,alerts[24]: Writer -> alerts[24]: Committer,2,numRecordsOutPerSecond,0.0,0.0,0.0,0.0
+1796051451896,5fb7ecf2,alerts[24]: Writer -> alerts[24]: Committer,2,busyTimeMsPerSecond,2000.0,1000.0,1000.0,1000.0
+1796051451896,5fb7ecf2,alerts[24]: Writer -> alerts[24]: Committer,2,backPressuredTimeMsPerSecond,0.0,0.0,0.0,0.0
+1796051451896,5fb7ecf2,alerts[24]: Writer -> alerts[24]: Committer,2,idleTimeMsPerSecond,0.0,0.0,0.0,0.0
+1796051452941,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",2,numRecordsInPerSecond,41785.98333333334,21007.933333333334,20892.99166666667,20778.05
+1796051452941,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",2,numRecordsOutPerSecond,20055.016666666666,10166.9,10027.508333333333,9888.116666666667
+1796051452941,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",2,busyTimeMsPerSecond,1984.0,992.0,992.0,992.0
+1796051452941,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",2,backPressuredTimeMsPerSecond,4.0,2.0,2.0,2.0
+1796051452941,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",2,idleTimeMsPerSecond,12.0,6.0,6.0,6.0
+1796051452941,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",2,watermarkLag,593237269624.0,296618634812.0,296618634812.0,296618634812.0
+1796051452941,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",2,pendingRecords,30980.0,21162.0,15490.0,9818.0
+1796051452941,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",2,numRecordsOutPerSecond,41786.36666666667,21007.983333333334,20893.183333333334,20778.383333333335
+1796051452941,e3dfc0d7,"Source: flows[1] -> (Calc[2] -> LocalWindowAggregate[3], Calc[8] -> LocalWindowA",2,numRecordsOut,2793007.0,1402004.0,1396503.5,1391003.0
+1796051452941,b4aad71b,GlobalWindowAggregate[5] -> Calc[6],2,numRecordsInPerSecond,5945.916666666666,3091.6833333333334,2972.958333333333,2854.233333333333
+1796051452941,b4aad71b,GlobalWindowAggregate[5] -> Calc[6],2,numRecordsOutPerSecond,331.75,188.15,165.875,143.6
+1796051452941,b4aad71b,GlobalWindowAggregate[5] -> Calc[6],2,busyTimeMsPerSecond,170.0,89.0,85.0,81.0
+1796051452941,b4aad71b,GlobalWindowAggregate[5] -> Calc[6],2,backPressuredTimeMsPerSecond,0.0,0.0,0.0,0.0
+1796051452941,b4aad71b,GlobalWindowAggregate[5] -> Calc[6],2,idleTimeMsPerSecond,1830.0,919.0,915.0,911.0
+1796051452941,7fc3fc47,GlobalWindowAggregate[11] -> Calc[12] -> LocalWindowAggregate[13],2,numRecordsInPerSecond,14108.45,7299.216666666666,7054.225,6809.233333333334
+1796051452941,7fc3fc47,GlobalWindowAggregate[11] -> Calc[12] -> LocalWindowAggregate[13],2,numRecordsOutPerSecond,3486.583333333333,1761.5333333333333,1743.2916666666665,1725.05
+1796051452941,7fc3fc47,GlobalWindowAggregate[11] -> Calc[12] -> LocalWindowAggregate[13],2,busyTimeMsPerSecond,0.0,0.0,0.0,0.0
+1796051452941,7fc3fc47,GlobalWindowAggregate[11] -> Calc[12] -> LocalWindowAggregate[13],2,backPressuredTimeMsPerSecond,0.0,0.0,0.0,0.0
+1796051452941,7fc3fc47,GlobalWindowAggregate[11] -> Calc[12] -> LocalWindowAggregate[13],2,idleTimeMsPerSecond,2000.0,1000.0,1000.0,1000.0
+1796051452941,2bca4d6f,GlobalWindowAggregate[15] -> Calc[16],2,numRecordsInPerSecond,3479.7,1772.0166666666667,1739.85,1707.6833333333334
+1796051452941,2bca4d6f,GlobalWindowAggregate[15] -> Calc[16],2,numRecordsOutPerSecond,3062.383333333333,1548.4,1531.1916666666666,1513.9833333333333
+1796051452941,2bca4d6f,GlobalWindowAggregate[15] -> Calc[16],2,busyTimeMsPerSecond,0.0,0.0,0.0,0.0
+1796051452941,2bca4d6f,GlobalWindowAggregate[15] -> Calc[16],2,backPressuredTimeMsPerSecond,2.0,2.0,1.0,0.0
+1796051452941,2bca4d6f,GlobalWindowAggregate[15] -> Calc[16],2,idleTimeMsPerSecond,2000.0,1000.0,1000.0,1000.0
+1796051452941,8c7e3b07,"Join[18] -> (Calc[19] -> Calc[20], Calc[21] -> Calc[22])",2,numRecordsInPerSecond,3376.95,1689.1,1688.475,1687.85
+1796051452941,8c7e3b07,"Join[18] -> (Calc[19] -> Calc[20], Calc[21] -> Calc[22])",2,numRecordsOutPerSecond,1.3166666666666667,0.6666666666666666,0.6583333333333333,0.65
+1796051452941,8c7e3b07,"Join[18] -> (Calc[19] -> Calc[20], Calc[21] -> Calc[22])",2,busyTimeMsPerSecond,0.0,0.0,0.0,0.0
+1796051452941,8c7e3b07,"Join[18] -> (Calc[19] -> Calc[20], Calc[21] -> Calc[22])",2,backPressuredTimeMsPerSecond,0.0,0.0,0.0,0.0
+1796051452941,8c7e3b07,"Join[18] -> (Calc[19] -> Calc[20], Calc[21] -> Calc[22])",2,idleTimeMsPerSecond,2000.0,1000.0,1000.0,1000.0
+1796051452941,5fb7ecf2,alerts[24]: Writer -> alerts[24]: Committer,2,numRecordsInPerSecond,1.3166666666666667,0.6666666666666666,0.6583333333333333,0.65
+1796051452941,5fb7ecf2,alerts[24]: Writer -> alerts[24]: Committer,2,numRecordsOutPerSecond,1.3166666666666667,0.6666666666666666,0.6583333333333333,0.65
+1796051452941,5fb7ecf2,alerts[24]: Writer -> alerts[24]: Committer,2,busyTimeMsPerSecond,0.0,0.0,0.0,0.0
+1796051452941,5fb7ecf2,alerts[24]: Writer -> alerts[24]: Committer,2,backPressuredTimeMsPerSecond,0.0,0.0,0.0,0.0
+1796051452941,5fb7ecf2,alerts[24]: Writer -> alerts[24]: Committer,2,idleTimeMsPerSecond,2000.0,1000.0,1000.0,1000.0

@@ -1,12 +1,15 @@
-# Flink 2.2 (1 JobManager + 2 TaskManager × 4 slot = 8 slot) + Kafka 3.9 (KRaft, tek broker)
+# Flink 2.2.1 + PyFlink (1 JobManager + 2 TaskManager × 4 slot = 8 slot) + Kafka 3.9 (KRaft, tek broker)
 #   docker compose up -d
 #   docker compose up -d --force-recreate     # ayar değişince
 x-flink-ortak: &flink-ortak
-  image: flink:2.2
+  # flink:2.2.1 + Python 3.12 + PyFlink + onnxruntime (ML UDF'i için): docker/flink/Dockerfile
+  image: proje-flink:2.2.1-pyflink
+  build: docker/flink
   volumes:
     - ./jars:/opt/flink/lib/ek            # Kafka SQL bağlayıcısı (lib/ altı alt klasörler de classpath'e girer)
-    - ./flink_jobs:/opt/flink/jobs        # detect.sql ve koşucunun ürettiği varyantlar
+    - ./flink_jobs:/opt/flink/jobs        # detect_ml.sql ve koşucunun ürettiği varyantlar
     - ./checkpoints:/opt/flink/checkpoints
+    - ./models:/opt/flink/models:ro       # eğitilmiş modeller (ONNX; Java UDF yükler, karşılaştırmadaki Python UDF de)
 
 services:
   jobmanager:

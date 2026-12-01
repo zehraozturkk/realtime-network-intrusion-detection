@@ -19,3 +19,9 @@ for yol in org/apache/spark/spark-sql-kafka-0-10_2.13/4.2.0/spark-sql-kafka-0-10
   [ -f "spark/$(basename "$yol")" ] || curl -fL -o "spark/$(basename "$yol")" "$M/$yol"
 done
 echo "Spark Kafka jar'ları: jars/spark/"
+
+# ONNX Runtime (Java): Flink'teki ML UDF'i (flink_udf/) modeli bununla çalıştırır.
+# Jar, linux-aarch64 / linux-x64 / macOS yerel kütüphanelerini içinde taşır.
+ORT=onnxruntime-1.23.2.jar
+[ -f "$ORT" ] || curl -fL -o "$ORT" "$M/com/microsoft/onnxruntime/onnxruntime/1.23.2/$ORT"
+echo "ONNX Runtime: jars/$ORT"

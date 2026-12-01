@@ -5,8 +5,9 @@
 --
 -- Model notebooks/03_ml.ipynb'de Spark MLlib ile eğitildi (offline). Burada yalnızca uygulanıyor (online):
 --   1) Her (kaynak IP, 1 dk) penceresi için 18 davranış özelliği          → kaynak_ozet + hedef_maks
---   2) z = (ln(1 + x) − ortalama) / std ,  logit = b + Σ w·z                → ozellik
---   3) logit ≥ eşik  ⇔  olasılık ≥ eşik_olasılık  → alarm                   → INSERT INTO alerts
+--   2) Java UDF (flink_udf/, jars/ml-udf.jar) ONNX model dosyasını yükler ve olasılığı hesaplar → ozellik
+--        models/dos_lr.onnx, models/portscan_lr.onnx (Spark MLlib PipelineModel'inden dışa aktarıldı)
+--   3) olasılık ≥ eşik → alarm                                              → INSERT INTO alerts
 -- Eşikler 5 katlı zaman bloklu CV'nin katlar dışı tahminlerinden seçildi (precision ≥ %90 içinde en yüksek recall).
 -- Etiket alanları (label, is_portscan, is_dos) modele GİRMEZ; yalnızca alarma "saldırı payı" olarak yazılır.
 
@@ -23,6 +24,10 @@ SET 'table.exec.source.idle-timeout' = '5 s';
 -- gelen join'i WindowJoin'e çevirmiyor. İki taraf aynı watermark'la aynı anda geldiği için eşleşme hemen olur;
 -- TTL eski pencereleri join state'inden siler (yoksa state sonsuza kadar büyür). Pencere toplamaları TTL'den etkilenmez.
 SET 'table.exec.state.ttl' = '10 min';
+-- ---------- ML çıkarımı: Java UDF (ONNX Runtime, Flink görevinin kendi JVM'inde) ----------
+-- jars/ml-udf.jar ve jars/onnxruntime-*.jar Flink'in classpath'inde (lib/ek); derleme: flink_udf/derle.sh
+CREATE TEMPORARY SYSTEM FUNCTION dos_olasilik AS 'ml.DosOlasilik' LANGUAGE JAVA;
+CREATE TEMPORARY SYSTEM FUNCTION portscan_olasilik AS 'ml.PortscanOlasilik' LANGUAGE JAVA;
 
 -- ---------- Kaynak: Kafka "flows" ----------
 CREATE TABLE flows (
@@ -124,50 +129,12 @@ SELECT window_start, window_end, src_ip, MAX(cnt) AS hedef_baglanti
 FROM TABLE(TUMBLE(TABLE hedef_sayim, DESCRIPTOR(rowtime), INTERVAL '1' MINUTE))
 GROUP BY window_start, window_end, src_ip;
 
--- ---------- 2) Pencere birleştirme (window join) + model ----------
+-- ---------- 2) Özellik birleştirme (aynı pencere anahtarıyla düz join, TTL'li) + model ----------
 -- Ön filtre: < 10 akışlı pencere etiket tanımı gereği saldırı olamaz, modele gitmez.
 CREATE TEMPORARY VIEW ozellik AS
 SELECT a.*, b.hedef_baglanti,
-      -8.014748282
-      + (0.5703472747) * ((LN(1 + CAST(a.n_akis AS DOUBLE)) - (3.737469303)) / 1.173253064)
-      + (-0.5478381229) * ((LN(1 + CAST(a.farkli_port AS DOUBLE)) - (1.256935229)) / 0.6729535504)
-      + (-1.475707212) * ((LN(1 + CAST(a.farkli_hedef AS DOUBLE)) - (2.109113344)) / 1.080909888)
-      + (0.6377156317) * ((LN(1 + CAST(b.hedef_baglanti AS DOUBLE)) - (3.118722159)) / 1.325183964)
-      + (2.084604737) * ((LN(1 + CAST(a.farkli_kaynak_port AS DOUBLE)) - (3.220615455)) / 1.60850623)
-      + (0.6019284123) * ((LN(1 + CAST(a.syn_orani AS DOUBLE)) - (0.08389668761)) / 0.1554007823)
-      + (-0.117617807) * ((LN(1 + CAST(a.rst_orani AS DOUBLE)) - (0.0004221748787)) / 0.006207223914)
-      + (0.3554940005) * ((LN(1 + CAST(a.fin_orani AS DOUBLE)) - (0.02547606307)) / 0.07836037538)
-      + (1.309901694) * ((LN(1 + CAST(a.cevapsiz_orani AS DOUBLE)) - (0.1327762026)) / 0.1622628304)
-      + (-0.5963601819) * ((LN(1 + CAST(a.kucuk_akis_orani AS DOUBLE)) - (0.3348494455)) / 0.24989852)
-      + (0.1702055932) * ((LN(1 + CAST(a.ort_sure_sn AS DOUBLE)) - (1.782975935)) / 1.252247661)
-      + (-0.5125528629) * ((LN(1 + CAST(a.maks_sure_sn AS DOUBLE)) - (3.273930091)) / 1.965381193)
-      + (0.4071433631) * ((LN(1 + CAST(a.ort_iat_sn AS DOUBLE)) - (0.5059285878)) / 0.5646265978)
-      + (0.6408087285) * ((LN(1 + CAST(a.ort_fwd_paket AS DOUBLE)) - (1.714692778)) / 0.8089369444)
-      + (-0.6551742306) * ((LN(1 + CAST(a.ort_bwd_paket AS DOUBLE)) - (1.539453085)) / 0.9651090615)
-      + (0.4690000705) * ((LN(1 + CAST(a.ort_fwd_bayt AS DOUBLE)) - (5.139884057)) / 2.040305653)
-      + (-0.5814270836) * ((LN(1 + CAST(a.ort_bwd_bayt AS DOUBLE)) - (5.790871272)) / 3.110727531)
-      + (0.4610529593) * ((LN(1 + CAST(a.ort_paket_boyu AS DOUBLE)) - (4.090988581)) / 1.447668151)
-       AS logit_dos,
-      -8.456802651
-      + (0.03987094262) * ((LN(1 + CAST(a.n_akis AS DOUBLE)) - (3.737469303)) / 1.173253064)
-      + (1.108157802) * ((LN(1 + CAST(a.farkli_port AS DOUBLE)) - (1.256935229)) / 0.6729535504)
-      + (-1.425136502) * ((LN(1 + CAST(a.farkli_hedef AS DOUBLE)) - (2.109113344)) / 1.080909888)
-      + (0.3902088304) * ((LN(1 + CAST(b.hedef_baglanti AS DOUBLE)) - (3.118722159)) / 1.325183964)
-      + (1.193875713) * ((LN(1 + CAST(a.farkli_kaynak_port AS DOUBLE)) - (3.220615455)) / 1.60850623)
-      + (-0.3762396339) * ((LN(1 + CAST(a.syn_orani AS DOUBLE)) - (0.08389668761)) / 0.1554007823)
-      + (-0.08263235375) * ((LN(1 + CAST(a.rst_orani AS DOUBLE)) - (0.0004221748787)) / 0.006207223914)
-      + (-0.4497165798) * ((LN(1 + CAST(a.fin_orani AS DOUBLE)) - (0.02547606307)) / 0.07836037538)
-      + (-0.8302337296) * ((LN(1 + CAST(a.cevapsiz_orani AS DOUBLE)) - (0.1327762026)) / 0.1622628304)
-      + (0.1869071334) * ((LN(1 + CAST(a.kucuk_akis_orani AS DOUBLE)) - (0.3348494455)) / 0.24989852)
-      + (-0.7127644956) * ((LN(1 + CAST(a.ort_sure_sn AS DOUBLE)) - (1.782975935)) / 1.252247661)
-      + (-0.9649806108) * ((LN(1 + CAST(a.maks_sure_sn AS DOUBLE)) - (3.273930091)) / 1.965381193)
-      + (-0.8561372823) * ((LN(1 + CAST(a.ort_iat_sn AS DOUBLE)) - (0.5059285878)) / 0.5646265978)
-      + (0.6354456482) * ((LN(1 + CAST(a.ort_fwd_paket AS DOUBLE)) - (1.714692778)) / 0.8089369444)
-      + (-0.2549963143) * ((LN(1 + CAST(a.ort_bwd_paket AS DOUBLE)) - (1.539453085)) / 0.9651090615)
-      + (-1.7912371) * ((LN(1 + CAST(a.ort_fwd_bayt AS DOUBLE)) - (5.139884057)) / 2.040305653)
-      + (0.6163192333) * ((LN(1 + CAST(a.ort_bwd_bayt AS DOUBLE)) - (5.790871272)) / 3.110727531)
-      + (0.2511821739) * ((LN(1 + CAST(a.ort_paket_boyu AS DOUBLE)) - (4.090988581)) / 1.447668151)
-       AS logit_ps
+       dos_olasilik(a.n_akis, a.farkli_port, a.farkli_hedef, b.hedef_baglanti, a.farkli_kaynak_port, a.syn_orani, a.rst_orani, a.fin_orani, a.cevapsiz_orani, a.kucuk_akis_orani, a.ort_sure_sn, a.maks_sure_sn, a.ort_iat_sn, a.ort_fwd_paket, a.ort_bwd_paket, a.ort_fwd_bayt, a.ort_bwd_bayt, a.ort_paket_boyu)      AS p_dos,
+       portscan_olasilik(a.n_akis, a.farkli_port, a.farkli_hedef, b.hedef_baglanti, a.farkli_kaynak_port, a.syn_orani, a.rst_orani, a.fin_orani, a.cevapsiz_orani, a.kucuk_akis_orani, a.ort_sure_sn, a.maks_sure_sn, a.ort_iat_sn, a.ort_fwd_paket, a.ort_bwd_paket, a.ort_fwd_bayt, a.ort_bwd_bayt, a.ort_paket_boyu) AS p_ps
 FROM kaynak_ozet a
 JOIN hedef_maks b
   ON a.src_ip = b.src_ip AND a.window_start = b.window_start AND a.window_end = b.window_end
@@ -178,18 +145,17 @@ INSERT INTO alerts
 SELECT 'DOS', src_ip, CAST(NULL AS STRING),
        DATE_FORMAT(window_start, 'yyyy-MM-dd HH:mm:ss'),
        UNIX_TIMESTAMP(DATE_FORMAT(window_start, 'yyyy-MM-dd HH:mm:ss')) * 1000,
-       CAST(ROUND(1000 / (1 + EXP(-logit_dos))) AS BIGINT), n_akis,
+       CAST(ROUND(1000 * p_dos) AS BIGINT), n_akis,
        dos_share, portscan_share, dos_share, max_ingest_ms, max_seq, 'flink-ml'
 FROM ozellik
-WHERE logit_dos >= 0.2584758919          -- olasılık ≥ 0.5643
+WHERE p_dos >= 0.5642615954
 
 UNION ALL
 
 SELECT 'PORT_SCAN', src_ip, CAST(NULL AS STRING),
        DATE_FORMAT(window_start, 'yyyy-MM-dd HH:mm:ss'),
        UNIX_TIMESTAMP(DATE_FORMAT(window_start, 'yyyy-MM-dd HH:mm:ss')) * 1000,
-       CAST(ROUND(1000 / (1 + EXP(-logit_ps))) AS BIGINT), n_akis,
+       CAST(ROUND(1000 * p_ps) AS BIGINT), n_akis,
        portscan_share, portscan_share, dos_share, max_ingest_ms, max_seq, 'flink-ml'
 FROM ozellik
--- olasılık ≥ 0.9923
-WHERE logit_ps >= 4.862497166;
+WHERE p_ps >= 0.9923281584;

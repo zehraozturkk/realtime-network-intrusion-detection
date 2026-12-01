@@ -1,0 +1,97 @@
+{
+  "motor": "flink",
+  "deney": 5,
+  "kosu": "olum",
+  "tespit": "ml",
+  "cikarim": "ONNX model dosyası, PyFlink pandas UDF + onnxruntime",
+  "spark_duzen": null,
+  "ayar": {
+    "mod": "canli",
+    "segment": "yogun",
+    "paralellik": 2,
+    "checkpoint_sn": 5,
+    "trigger_sn": 1,
+    "veri": "100",
+    "ad": "olum",
+    "hiz": 10000,
+    "adet": 1800000,
+    "olum_sn": 60.0,
+    "geri_sn": 30
+  },
+  "durum": "tamam",
+  "olaylar": [
+    {
+      "t_ms": 1796044512070,
+      "olay": "topic_sifirlandi"
+    },
+    {
+      "t_ms": 1796044522751,
+      "olay": "job_calisiyor",
+      "jid": "61dd9377551f1d2f3da8392e77692120"
+    },
+    {
+      "t_ms": 1796044523778,
+      "olay": "producer_basladi"
+    },
+    {
+      "t_ms": 1796044584034,
+      "olay": "isci_olduruldu",
+      "container": "proje-taskmanager-2"
+    },
+    {
+      "t_ms": 1796044592782,
+      "olay": "job_bozuldu",
+      "kaynak": "jobmanager"
+    },
+    {
+      "t_ms": 1796044593793,
+      "olay": "job_toparlandi",
+      "kaynak": "jobmanager",
+      "gorevler_basladi_ms": 1796044593939
+    },
+    {
+      "t_ms": 1796044614041,
+      "olay": "checkpointten_donus",
+      "checkpoint_id": 12,
+      "restore_ms": 1796044593795
+    },
+    {
+      "t_ms": 1796044614177,
+      "olay": "isci_geri_baslatildi",
+      "container": "proje-taskmanager-2"
+    },
+    {
+      "t_ms": 1796044709295,
+      "olay": "producer_bitti",
+      "gonderilen": 1800000,
+      "sure_sn": 180.0,
+      "ort_hiz": 10000,
+      "tur": 2,
+      "segment_kayit": 648039
+    }
+  ],
+  "jid": "61dd9377551f1d2f3da8392e77692120",
+  "producer": {
+    "gonderilen": 1800000,
+    "sure_sn": 180.0,
+    "ort_hiz": 10000,
+    "tur": 2,
+    "segment_kayit": 648039
+  },
+  "checkpoint_ozet": {
+    "restored": 1,
+    "total": 39,
+    "in_progress": 0,
+    "completed": 37,
+    "failed": 2
+  },
+  "flink_job": {
+    "state": "RUNNING",
+    "duration": 202740,
+    "start-time": 1796044521569
+  },
+  "alarm": {
+    "alerts.csv": 150,
+    "alerts_uncommitted.csv": 155
+  }
+}

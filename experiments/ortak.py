@@ -113,8 +113,8 @@ def tum_gorevler_calisiyor(d):
     return d["state"] == "RUNNING" and all(v["status"] == "RUNNING" for v in d["vertices"])
 
 
-def flink_job_gonder(kosu_id, paralellik, checkpoint_sn, zincir=True, sinirli=False, bekle=120, sql_dosya="detect.sql"):
-    """sql_dosya (detect.sql = eşik kuralı, detect_ml.sql = lojistik regresyon)'nın SET satırlarını bu koşu için değiştirip sql-client ile gönderir, job id döner.
+def flink_job_gonder(kosu_id, paralellik, checkpoint_sn, zincir=True, sinirli=False, bekle=120, sql_dosya="detect_ml.sql"):
+    """sql_dosya (detect_ml.sql = Java UDF, detect_ml_pyudf.sql = Python UDF)'nın SET satırlarını bu koşu için değiştirip sql-client ile gönderir, job id döner.
     zincir=False: operatör zincirleme kapatılır (kaynak / JSON çözme / ön-toplama ayrı görevler olur),
     böylece darboğaz bir alt operatördeyse backpressure kaynağa doğru yayıldığı görülebilir.
     sinirli=True: Kafka kaynağı job açıldığı andaki son offset'e kadar okur ve job kendiliğinden biter

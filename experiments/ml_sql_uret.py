@@ -1,6 +1,10 @@
 """
 results/ml_model.json → flink_jobs/detect_ml.sql
-Model katsayıları SQL'e gömülür; model yeniden eğitilince bu betik tekrar çalıştırılır.
+SQL modeli İÇERMEZ: model models/*.onnx dosyasındadır, UDF onu yükler. İki sürüm üretilir:
+  detect_ml.sql       → Java UDF (flink_udf/, ONNX Runtime Java; ana hat)
+  detect_ml_pyudf.sql → Python UDF (flink_jobs/ml_udf.py, onnxruntime; Python çıkarımının maliyetini ölçmek için)
+Bu betik yalnızca özellik sırasını, ön filtreyi ve karar eşiğini (ayar) SQL'e yazar.
+Model yeniden eğitilirse (aynı özelliklerle) SQL'i yeniden üretmek gerekmez; eşik değişirse gerekir.
   python experiments/ml_sql_uret.py
 """
 import json
@@ -9,7 +13,7 @@ import sys
 
 PROJE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(PROJE, "notebooks"))
-from ml_ifade import logit_sql  # noqa: E402
+from ml_hat import OZELLIKLER  # noqa: E402
 
 SABLON = r"""-- 03 – Flink SQL ile canlı DoS ve port tarama tespiti: LOJİSTİK REGRESYON (ana tespit hattı)
 --
@@ -18,8 +22,9 @@ SABLON = r"""-- 03 – Flink SQL ile canlı DoS ve port tarama tespiti: LOJİST�
 --
 -- Model notebooks/03_ml.ipynb'de Spark MLlib ile eğitildi (offline). Burada yalnızca uygulanıyor (online):
 --   1) Her (kaynak IP, 1 dk) penceresi için 18 davranış özelliği          → kaynak_ozet + hedef_maks
---   2) z = (ln(1 + x) − ortalama) / std ,  logit = b + Σ w·z                → ozellik
---   3) logit ≥ eşik  ⇔  olasılık ≥ eşik_olasılık  → alarm                   → INSERT INTO alerts
+--   2) {UDF_ACIKLAMA} ONNX model dosyasını yükler ve olasılığı hesaplar → ozellik
+--        models/dos_lr.onnx, models/portscan_lr.onnx (Spark MLlib PipelineModel'inden dışa aktarıldı)
+--   3) olasılık ≥ eşik → alarm                                              → INSERT INTO alerts
 -- Eşikler 5 katlı zaman bloklu CV'nin katlar dışı tahminlerinden seçildi (precision ≥ %90 içinde en yüksek recall).
 -- Etiket alanları (label, is_portscan, is_dos) modele GİRMEZ; yalnızca alarma "saldırı payı" olarak yazılır.
 
@@ -36,7 +41,7 @@ SET 'table.exec.source.idle-timeout' = '5 s';
 -- gelen join'i WindowJoin'e çevirmiyor. İki taraf aynı watermark'la aynı anda geldiği için eşleşme hemen olur;
 -- TTL eski pencereleri join state'inden siler (yoksa state sonsuza kadar büyür). Pencere toplamaları TTL'den etkilenmez.
 SET 'table.exec.state.ttl' = '10 min';
-
+{UDF_KAYIT}
 -- ---------- Kaynak: Kafka "flows" ----------
 CREATE TABLE flows (
   seq          BIGINT,
@@ -137,14 +142,12 @@ SELECT window_start, window_end, src_ip, MAX(cnt) AS hedef_baglanti
 FROM TABLE(TUMBLE(TABLE hedef_sayim, DESCRIPTOR(rowtime), INTERVAL '1' MINUTE))
 GROUP BY window_start, window_end, src_ip;
 
--- ---------- 2) Pencere birleştirme (window join) + model ----------
+-- ---------- 2) Özellik birleştirme (aynı pencere anahtarıyla düz join, TTL'li) + model ----------
 -- Ön filtre: < {ON_FILTRE} akışlı pencere etiket tanımı gereği saldırı olamaz, modele gitmez.
 CREATE TEMPORARY VIEW ozellik AS
 SELECT a.*, b.hedef_baglanti,
-      {DOS_LOGIT}
-       AS logit_dos,
-      {PS_LOGIT}
-       AS logit_ps
+       dos_olasilik({OZELLIKLER})      AS p_dos,
+       portscan_olasilik({OZELLIKLER}) AS p_ps
 FROM kaynak_ozet a
 JOIN hedef_maks b
   ON a.src_ip = b.src_ip AND a.window_start = b.window_start AND a.window_end = b.window_end
@@ -155,35 +158,62 @@ INSERT INTO alerts
 SELECT 'DOS', src_ip, CAST(NULL AS STRING),
        DATE_FORMAT(window_start, 'yyyy-MM-dd HH:mm:ss'),
        UNIX_TIMESTAMP(DATE_FORMAT(window_start, 'yyyy-MM-dd HH:mm:ss')) * 1000,
-       CAST(ROUND(1000 / (1 + EXP(-logit_dos))) AS BIGINT), n_akis,
+       CAST(ROUND(1000 * p_dos) AS BIGINT), n_akis,
        dos_share, portscan_share, dos_share, max_ingest_ms, max_seq, 'flink-ml'
 FROM ozellik
-WHERE logit_dos >= {DOS_ESIK}          -- olasılık ≥ {DOS_ESIK_P}
+WHERE p_dos >= {DOS_ESIK}
 
 UNION ALL
 
 SELECT 'PORT_SCAN', src_ip, CAST(NULL AS STRING),
        DATE_FORMAT(window_start, 'yyyy-MM-dd HH:mm:ss'),
        UNIX_TIMESTAMP(DATE_FORMAT(window_start, 'yyyy-MM-dd HH:mm:ss')) * 1000,
-       CAST(ROUND(1000 / (1 + EXP(-logit_ps))) AS BIGINT), n_akis,
+       CAST(ROUND(1000 * p_ps) AS BIGINT), n_akis,
        portscan_share, portscan_share, dos_share, max_ingest_ms, max_seq, 'flink-ml'
 FROM ozellik
--- olasılık ≥ {PS_ESIK_P}
-WHERE logit_ps >= {PS_ESIK};
+WHERE p_ps >= {PS_ESIK};
 """
+
+
+UDF = {
+    "java": {
+        "dosya": "detect_ml.sql",
+        "aciklama": "Java UDF (flink_udf/, jars/ml-udf.jar)",
+        "kayit": """-- ---------- ML çıkarımı: Java UDF (ONNX Runtime, Flink görevinin kendi JVM'inde) ----------
+-- jars/ml-udf.jar ve jars/onnxruntime-*.jar Flink'in classpath'inde (lib/ek); derleme: flink_udf/derle.sh
+CREATE TEMPORARY SYSTEM FUNCTION dos_olasilik AS 'ml.DosOlasilik' LANGUAGE JAVA;
+CREATE TEMPORARY SYSTEM FUNCTION portscan_olasilik AS 'ml.PortscanOlasilik' LANGUAGE JAVA;
+"""},
+    "python": {
+        "dosya": "detect_ml_pyudf.sql",
+        "aciklama": "Python UDF (flink_jobs/ml_udf.py)",
+        "kayit": """-- ---------- ML çıkarımı: Python UDF (karşılaştırma: Python çıkarımının maliyeti) ----------
+-- Python işçisi her TaskManager slotunda ayrı süreç olarak açılır; satırlar Arrow ile toplu gider.
+-- Bir paket (bundle) en geç 'bundle.time' ms'de ya da watermark gelince Python'a gönderilir.
+SET 'python.executable' = 'python3';
+SET 'python.client.executable' = 'python3';
+SET 'python.files' = '/opt/flink/jobs/ml_udf.py';
+SET 'python.fn-execution.bundle.time' = '100';
+CREATE TEMPORARY SYSTEM FUNCTION dos_olasilik AS 'ml_udf.dos_olasilik' LANGUAGE PYTHON;
+CREATE TEMPORARY SYSTEM FUNCTION portscan_olasilik AS 'ml_udf.portscan_olasilik' LANGUAGE PYTHON;
+"""},
+}
 
 
 def main():
     m = json.load(open(os.path.join(PROJE, "results", "ml_model.json")))
     dos, ps = m["DOS"], m["PORT_SCAN"]
     a = lambda c: f"a.{c}" if c != "hedef_baglanti" else "b.hedef_baglanti"
-    sql = (SABLON.replace("{DOS_LOGIT}", logit_sql(dos, a)).replace("{PS_LOGIT}", logit_sql(ps, a))
-                 .replace("{DOS_ESIK}", f"{dos['esik_logit']:.10g}").replace("{PS_ESIK}", f"{ps['esik_logit']:.10g}")
-                 .replace("{DOS_ESIK_P}", f"{dos['esik_olasilik']:.4f}").replace("{PS_ESIK_P}", f"{ps['esik_olasilik']:.4f}")
+    assert dos["ozellikler"] == ps["ozellikler"] == OZELLIKLER, "model özellikleri ml_hat.OZELLIKLER ile aynı değil"
+    ozellikler = ", ".join(a(c) for c in OZELLIKLER)
+    sql = (SABLON.replace("{OZELLIKLER}", ozellikler)
+                 .replace("{DOS_ESIK}", f"{dos['esik_olasilik']:.10g}").replace("{PS_ESIK}", f"{ps['esik_olasilik']:.10g}")
                  .replace("{ON_FILTRE}", str(dos["on_filtre_n_akis"])))
-    yol = os.path.join(PROJE, "flink_jobs", "detect_ml.sql")
-    open(yol, "w", encoding="utf-8").write(sql)
-    print("yazıldı:", os.path.relpath(yol, PROJE))
+    for u in UDF.values():
+        yol = os.path.join(PROJE, "flink_jobs", u["dosya"])
+        metin = sql.replace("{UDF_KAYIT}", u["kayit"]).replace("{UDF_ACIKLAMA}", u["aciklama"])
+        open(yol, "w", encoding="utf-8").write(metin)
+        print("yazıldı:", os.path.relpath(yol, PROJE))
 
 
 if __name__ == "__main__":

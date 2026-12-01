@@ -394,14 +394,15 @@ def tur_disarida(w, turler, konfigler, hedef="y_dos", negatif_kat=0, paralel=5):
 
 
 # ----------------------------------------------------------------------------------------------
-# Canlı akış için son model: lojistik regresyon → katsayılar JSON → Flink SQL / Spark ifadesi
+# Canlı akış için son model: lojistik regresyon → models/ (MLlib PipelineModel + ONNX) + eşik JSON'u
 # ----------------------------------------------------------------------------------------------
 CANLI_KONFIG = {"regParam": 0.001, "agirlikli": True}     # iç içe CV'de iki hedefte de en sık seçilen LR ayarı
 
 
 def canli_model_egit(w, hedef, k=5):
     """1) Sabit ayarla 5 katlı zaman bloklu CV → katlar dışı (OOF) tahminler → karar eşiği (precision ≥ %90).
-    2) Aynı ayarla BÜTÜN etiketli veride son model. Eşik OOF'tan geldiği için iyimser değil."""
+    2) Aynı ayarla BÜTÜN etiketli veride son model. Eşik OOF'tan geldiği için iyimser değil.
+    Döner: (PipelineModel, bilgi sözlüğü). Model diske kaydedilir; sözlük eşiği ve değerlendirmeyi taşır."""
     veri, _ = veri_hazirla(w, hedef)
     kur = lambda: LogisticRegression(regParam=CANLI_KONFIG["regParam"], maxIter=200)
     oof = None
@@ -414,9 +415,12 @@ def canli_model_egit(w, hedef, k=5):
     esik = esik_sec(oof)
     oof_sayim = sayim(oof, esik)
     son = hat("LR", kur(), CANLI_KONFIG["agirlikli"]).fit(agirlik_ekle(veri))
+    # Akışta boş özellik gelirse job çökmesin: satır NaN olasılık alır, eşiği geçemez → alarm yok
+    # (eğitim verisinde boş değer yok, bu ayar eğitimi etkilemez)
+    son.stages[1].setHandleInvalid("keep")
     olcek, lr = son.stages[2], son.stages[3]
     esik = min(max(esik, 1e-6), 1 - 1e-6)
-    return {"hedef": hedef, "ozellikler": OZELLIKLER, "on_filtre_n_akis": ON_FILTRE,
+    return son, {"hedef": hedef, "ozellikler": OZELLIKLER, "on_filtre_n_akis": ON_FILTRE,
             "donusum": "z = (ln(1 + x) - ortalama) / std",
             "ortalama": [float(v) for v in olcek.mean.toArray()], "std": [float(v) for v in olcek.std.toArray()],
             "katsayi": [float(v) for v in lr.coefficients.toArray()], "sabit": float(lr.intercept),

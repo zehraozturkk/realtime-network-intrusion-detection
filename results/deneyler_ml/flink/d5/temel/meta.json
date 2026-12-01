@@ -1,0 +1,76 @@
+{
+  "motor": "flink",
+  "deney": 5,
+  "kosu": "temel",
+  "tespit": "ml",
+  "cikarim": "ONNX model dosyası, Java UDF + ONNX Runtime (JVM içinde)",
+  "spark_duzen": null,
+  "ayar": {
+    "mod": "canli",
+    "segment": "yogun",
+    "paralellik": 2,
+    "checkpoint_sn": 5,
+    "trigger_sn": 1,
+    "veri": "100",
+    "ad": "temel",
+    "hiz": 10000,
+    "adet": 1800000
+  },
+  "durum": "tamam",
+  "olaylar": [
+    {
+      "t_ms": 1796052879407,
+      "olay": "topic_sifirlandi"
+    },
+    {
+      "t_ms": 1796052885434,
+      "olay": "job_calisiyor",
+      "jid": "6dfc754a0025c5e1d38bcf5a273b6037"
+    },
+    {
+      "t_ms": 1796052886449,
+      "olay": "producer_basladi"
+    },
+    {
+      "t_ms": 1796053068939,
+      "olay": "producer_bitti",
+      "gonderilen": 1800000,
+      "sure_sn": 180.0,
+      "ort_hiz": 10000,
+      "tur": 2,
+      "segment_kayit": 648039
+    },
+    {
+      "t_ms": 1796053068941,
+      "olay": "motor_yetisti",
+      "islenen": 1800000,
+      "gonderilen": 1800000,
+      "sure_sn": 0.0
+    }
+  ],
+  "jid": "6dfc754a0025c5e1d38bcf5a273b6037",
+  "producer": {
+    "gonderilen": 1800000,
+    "sure_sn": 180.0,
+    "ort_hiz": 10000,
+    "tur": 2,
+    "segment_kayit": 648039
+  },
+  "yetisme_sn": 0.0,
+  "checkpoint_ozet": {
+    "restored": 0,
+    "total": 40,
+    "in_progress": 0,
+    "completed": 39,
+    "failed": 1
+  },
+  "flink_job": {
+    "state": "RUNNING",
+    "duration": 199698,
+    "start-time": 1796052884260
+  },
+  "alarm": {
+    "alerts.csv": 150,
+    "alerts_uncommitted.csv": 150
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "motor": "flink",
+  "deney": 2,
+  "kosu": "veri25_p2",
+  "tespit": "ml",
+  "cikarim": "ONNX model dosyası, Java UDF + ONNX Runtime (JVM içinde)",
+  "spark_duzen": null,
+  "ayar": {
+    "mod": "onyukle",
+    "segment": "tum",
+    "paralellik": 2,
+    "checkpoint_sn": 0.2,
+    "trigger_sn": 0,
+    "veri": "25",
+    "ad": "veri25_p2",
+    "sinirli": true,
+    "dengeli": true
+  },
+  "durum": "tamam",
+  "olaylar": [
+    {
+      "t_ms": 1796051300696,
+      "olay": "topic_sifirlandi"
+    },
+    {
+      "t_ms": 1796051303533,
+      "olay": "veri_yuklendi",
+      "kayit": 707248
+    },
+    {
+      "t_ms": 1796051309534,
+      "olay": "job_calisiyor",
+      "jid": "49fd856d56d68ffdc0f20d3777db17e6"
+    },
+    {
+      "t_ms": 1796051310543,
+      "olay": "isleme_basladi"
+    },
+    {
+      "t_ms": 1796051312638,
+      "olay": "hepsi_islendi",
+      "hedef": 707248,
+      "isleme_sn": 2.602,
+      "is_hizi": 271809
+    }
+  ],
+  "producer": {
+    "gonderilen": 707248,
+    "sure_sn": 0.43,
+    "ort_hiz": 1663380,
+    "tur": 0,
+    "segment_kayit": 707248
+  },
+  "jid": "49fd856d56d68ffdc0f20d3777db17e6",
+  "isleme_sn": 2.602,
+  "is_hizi": 271809,
+  "checkpoint_ozet": {
+    "restored": 0,
+    "total": 14,
+    "in_progress": 0,
+    "completed": 11,
+    "failed": 3
+  },
+  "flink_job": {
+    "state": "FINISHED",
+    "duration": 2704,
+    "start-time": 1796051308408
+  },
+  "alarm": {
+    "alerts.csv": 79,
+    "alerts_uncommitted.csv": 79
+  }
+}

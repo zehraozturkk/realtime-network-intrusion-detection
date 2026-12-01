@@ -1,0 +1,67 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+26/11/30 13:36:50 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/11/30 13:36:51 INFO SparkContext: Running Spark version 4.2.0
+26/11/30 13:36:51 INFO SparkContext: OS info Linux, 7.0.14-linuxkit, aarch64
+26/11/30 13:36:51 INFO SparkContext: Java version 21.0.11+10-LTS
+26/11/30 13:36:51 INFO ResourceUtils: ==============================================================
+26/11/30 13:36:51 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/11/30 13:36:51 INFO ResourceUtils: ==============================================================
+26/11/30 13:36:51 INFO SparkContext: Submitted application: detect-spark-kume-p2-ml
+26/11/30 13:36:51 INFO SecurityManager: Changing view acls to: spark
+26/11/30 13:36:51 INFO SecurityManager: Changing modify acls to: spark
+26/11/30 13:36:51 INFO SecurityManager: Changing view acls groups to: spark
+26/11/30 13:36:51 INFO SecurityManager: Changing modify acls groups to: spark
+26/11/30 13:36:51 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: spark groups with view permissions: EMPTY; users with modify permissions: spark; groups with modify permissions: EMPTY; RPC SSL disabled
+26/11/30 13:36:51 INFO Utils: Successfully started service 'sparkDriver' on port 45287.
+26/11/30 13:36:51 INFO SparkEnv: Registering MapOutputTracker
+26/11/30 13:36:51 INFO SparkEnv: Registering BlockManagerMaster
+26/11/30 13:36:51 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/11/30 13:36:51 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/11/30 13:36:51 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/11/30 13:36:51 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-f7b49126-140e-4cae-945c-b7d7042be108
+26/11/30 13:36:51 INFO SparkEnv: Registering OutputCommitCoordinator
+26/11/30 13:36:51 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/11/30 13:36:51 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/11/30 13:36:51 INFO SparkContext: Added JAR file:///opt/proje/jars/commons-pool2-2.13.1.jar at spark://spark-master:45287/jars/commons-pool2-2.13.1.jar with timestamp 1796045811223
+26/11/30 13:36:51 INFO SparkContext: Added JAR file:///opt/proje/jars/kafka-clients-3.9.2.jar at spark://spark-master:45287/jars/kafka-clients-3.9.2.jar with timestamp 1796045811223
+26/11/30 13:36:51 INFO SparkContext: Added JAR file:///opt/proje/jars/spark-sql-kafka-0-10_2.13-4.2.0.jar at spark://spark-master:45287/jars/spark-sql-kafka-0-10_2.13-4.2.0.jar with timestamp 1796045811223
+26/11/30 13:36:51 INFO SparkContext: Added JAR file:///opt/proje/jars/spark-token-provider-kafka-0-10_2.13-4.2.0.jar at spark://spark-master:45287/jars/spark-token-provider-kafka-0-10_2.13-4.2.0.jar with timestamp 1796045811223
+26/11/30 13:36:51 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 2, script: , vendor: , memory -> name: memory, amount: 1500, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/11/30 13:36:51 INFO ResourceProfile: Limiting resource is cpus at 2 tasks per executor
+26/11/30 13:36:51 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/11/30 13:36:51 INFO SecurityManager: Changing view acls to: spark
+26/11/30 13:36:51 INFO SecurityManager: Changing modify acls to: spark
+26/11/30 13:36:51 INFO SecurityManager: Changing view acls groups to: spark
+26/11/30 13:36:51 INFO SecurityManager: Changing modify acls groups to: spark
+26/11/30 13:36:51 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: spark groups with view permissions: EMPTY; users with modify permissions: spark; groups with modify permissions: EMPTY; RPC SSL disabled
+26/11/30 13:36:51 INFO StandaloneAppClient$ClientEndpoint: Connecting to master spark://spark-master:7077...
+26/11/30 13:36:51 INFO TransportClientFactory: Successfully created connection to spark-master/172.20.0.2:7077 after 15 ms (0 ms spent in bootstraps)
+26/11/30 13:36:51 INFO StandaloneSchedulerBackend: Connected to Spark cluster with app ID app-20261130133651-0004
+26/11/30 13:36:51 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261130133651-0004/0 on worker-20261130132412-172.20.0.5-43565 (172.20.0.5:43565) with 2 core(s)
+26/11/30 13:36:51 INFO StandaloneSchedulerBackend: Granted executor ID app-20261130133651-0004/0 on hostPort 172.20.0.5:43565 with 2 core(s), 1500.0 MiB RAM
+26/11/30 13:36:51 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 34245.
+26/11/30 13:36:51 INFO NettyBlockTransferService: Server created on spark-master:34245
+26/11/30 13:36:51 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/11/30 13:36:51 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, spark-master, 34245, None)
+26/11/30 13:36:51 INFO BlockManagerMasterEndpoint: Registering block manager spark-master:34245 with 1048.8 MiB RAM, BlockManagerId(driver, spark-master, 34245, None)
+26/11/30 13:36:51 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, spark-master, 34245, None)
+26/11/30 13:36:51 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, spark-master, 34245, None)
+26/11/30 13:36:51 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261130133651-0004/0 is now RUNNING
+26/11/30 13:36:51 INFO StandaloneSchedulerBackend: SchedulerBackend is ready for scheduling beginning after reached minRegisteredResourcesRatio: 0.0
+26/11/30 13:36:53 INFO StandaloneSchedulerBackend$StandaloneDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (172.20.0.5:36408) with ID 0, ResourceProfileId 0
+26/11/30 13:36:53 INFO BlockManagerMasterEndpoint: Registering block manager 172.20.0.5:32773 with 720.0 MiB RAM, BlockManagerId(0, 172.20.0.5, 32773, None)
+[spark] model yüklendi: ['models/dos_lr', 'models/portscan_lr']
+26/11/30 13:37:00 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+26/11/30 13:37:01 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+[spark] çalışıyor: spark://spark-master:7077 p=2 trigger=1.0s checkpoint=/opt/proje/checkpoints/spark/ml-spark-d1-hiz5000-p2 tespit=ml
+26/11/30 13:37:01 WARN MicroBatchExecution: Disabling AQE since AQE is not supported in stateful workloads.
+26/11/30 13:37:05 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000 milliseconds, but spent 3436 milliseconds
+26/11/30 13:37:14 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000 milliseconds, but spent 2234 milliseconds
+26/11/30 13:37:16 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000 milliseconds, but spent 1017 milliseconds
+26/11/30 13:37:17 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000 milliseconds, but spent 1739 milliseconds
+26/11/30 13:37:19 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000 milliseconds, but spent 1157 milliseconds
+26/11/30 13:38:42 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000 milliseconds, but spent 1989 milliseconds
+[spark] durduruluyor...
+26/11/30 13:38:59 WARN DAGScheduler: Failed to cancel job group dd946103-237d-4ace-b055-9248dd9a46c3. Cannot find active jobs for it.
+26/11/30 13:38:59 WARN DAGScheduler: Failed to cancel job group dd946103-237d-4ace-b055-9248dd9a46c3. Cannot find active jobs for it.

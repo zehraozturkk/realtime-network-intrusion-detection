@@ -1,0 +1,73 @@
+{
+  "motor": "flink",
+  "deney": 2,
+  "kosu": "veri25_p1",
+  "tespit": "ml",
+  "cikarim": "ONNX model dosyası, PyFlink pandas UDF + onnxruntime",
+  "spark_duzen": null,
+  "ayar": {
+    "mod": "onyukle",
+    "segment": "tum",
+    "paralellik": 1,
+    "checkpoint_sn": 0.2,
+    "trigger_sn": 0,
+    "veri": "25",
+    "ad": "veri25_p1",
+    "sinirli": true,
+    "dengeli": true
+  },
+  "durum": "tamam",
+  "olaylar": [
+    {
+      "t_ms": 1796042557900,
+      "olay": "topic_sifirlandi"
+    },
+    {
+      "t_ms": 1796042563326,
+      "olay": "veri_yuklendi",
+      "kayit": 707248
+    },
+    {
+      "t_ms": 1796042573485,
+      "olay": "job_calisiyor",
+      "jid": "a3377279280ed9196b98d8b36818ed9f"
+    },
+    {
+      "t_ms": 1796042574497,
+      "olay": "isleme_basladi"
+    },
+    {
+      "t_ms": 1796042582726,
+      "olay": "hepsi_islendi",
+      "hedef": 707248,
+      "isleme_sn": 7.729,
+      "is_hizi": 91506
+    }
+  ],
+  "producer": {
+    "gonderilen": 707248,
+    "sure_sn": 0.98,
+    "ort_hiz": 718798,
+    "tur": 0,
+    "segment_kayit": 707248
+  },
+  "jid": "a3377279280ed9196b98d8b36818ed9f",
+  "isleme_sn": 7.729,
+  "is_hizi": 91506,
+  "checkpoint_ozet": {
+    "restored": 0,
+    "total": 40,
+    "in_progress": 0,
+    "completed": 22,
+    "failed": 18
+  },
+  "flink_job": {
+    "state": "FINISHED",
+    "duration": 7884,
+    "start-time": 1796042572304
+  },
+  "alarm": {
+    "alerts.csv": 79,
+    "alerts_uncommitted.csv": 79
+  }
+}

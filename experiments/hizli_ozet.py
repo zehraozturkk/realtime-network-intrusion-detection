@@ -1,8 +1,8 @@
 """
 Koşu sonrası hızlı kontrol: her koşu için tek satır özet (asıl analiz 06_sonuclar.ipynb'de).
 
-  python experiments/hizli_ozet.py                 # results/deneyler
-  python experiments/hizli_ozet.py --kok results/deneyler_hizli
+  python experiments/hizli_ozet.py                 # results/deneyler_ml
+  python experiments/hizli_ozet.py --kok results/deneyler_ml_pyudf
 
 Sütunlar
   alarm / alarm_unc   read_committed / read_uncommitted alarm sayısı (unc sadece Flink)
@@ -87,7 +87,7 @@ def satir(klasor):
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("--kok", default=os.path.join(PROJE, "results", "deneyler"))
+    p.add_argument("--kok", default=os.path.join(PROJE, "results", "deneyler_ml"))
     a = p.parse_args()
     satirlar = [satir(os.path.dirname(m)) for m in sorted(glob.glob(os.path.join(a.kok, "*", "d*", "*", "meta.json")))]
     if not satirlar:

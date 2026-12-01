@@ -31,3 +31,9 @@ derby.log
 
 # --- Gizli bilgiler ---
 .env
+
+# Koşucunun her koşu için ürettiği SQL varyantları
+flink_jobs/_kosu_*.sql
+
+# Kişisel sunum hazırlık notu (repoya girmesin)
+DEVIR_REHBERI.md

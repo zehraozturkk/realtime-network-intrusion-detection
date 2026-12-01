@@ -1,0 +1,300 @@
+{
+ "master": "spark://spark-master:7077",
+ "executor": {
+  "0": "172.20.0.5",
+  "1": "172.20.0.4"
+ },
+ "toplam_cekirdek": 4,
+ "dagilim": [
+  {
+   "partition": 1,
+   "satir": 20886,
+   "parcalar": [
+    {
+     "parca": 0,
+     "container": "217f567d2d21",
+     "satir": 20886
+    }
+   ]
+  },
+  {
+   "partition": 2,
+   "satir": 20886,
+   "parcalar": [
+    {
+     "parca": 0,
+     "container": "217f567d2d21",
+     "satir": 10443
+    },
+    {
+     "parca": 1,
+     "container": "9c8c12a3bcb5",
+     "satir": 10443
+    }
+   ]
+  },
+  {
+   "partition": 4,
+   "satir": 20886,
+   "parcalar": [
+    {
+     "parca": 0,
+     "container": "9c8c12a3bcb5",
+     "satir": 5221
+    },
+    {
+     "parca": 1,
+     "container": "217f567d2d21",
+     "satir": 5223
+    },
+    {
+     "parca": 2,
+     "container": "9c8c12a3bcb5",
+     "satir": 5222
+    },
+    {
+     "parca": 3,
+     "container": "217f567d2d21",
+     "satir": 5220
+    }
+   ]
+  },
+  {
+   "partition": 8,
+   "satir": 20886,
+   "parcalar": [
+    {
+     "parca": 0,
+     "container": "217f567d2d21",
+     "satir": 2611
+    },
+    {
+     "parca": 1,
+     "container": "9c8c12a3bcb5",
+     "satir": 2611
+    },
+    {
+     "parca": 2,
+     "container": "217f567d2d21",
+     "satir": 2611
+    },
+    {
+     "parca": 3,
+     "container": "9c8c12a3bcb5",
+     "satir": 2611
+    },
+    {
+     "parca": 4,
+     "container": "217f567d2d21",
+     "satir": 2610
+    },
+    {
+     "parca": 5,
+     "container": "217f567d2d21",
+     "satir": 2610
+    },
+    {
+     "parca": 6,
+     "container": "9c8c12a3bcb5",
+     "satir": 2611
+    },
+    {
+     "parca": 7,
+     "container": "9c8c12a3bcb5",
+     "satir": 2611
+    }
+   ]
+  }
+ ],
+ "egitim": [
+  {
+   "model": "LR (canlı model)",
+   "partition": 1,
+   "sureler": [
+    2.99,
+    1.17,
+    1.03
+   ],
+   "medyan_sn": 1.17,
+   "job_sayisi": 46,
+   "task_executor": {
+    "172.20.0.5": 46
+   },
+   "job_adlari": {
+    "$anonfun$withThreadLocalCaptured$1": 1,
+    "treeAggregate": 45
+   },
+   "lr_iterasyon": 41,
+   "treeAggregate_job": 45
+  },
+  {
+   "model": "RF",
+   "partition": 1,
+   "sureler": [
+    2.44,
+    2.1,
+    1.99
+   ],
+   "medyan_sn": 2.1,
+   "job_sayisi": 12,
+   "task_executor": {
+    "172.20.0.5": 21
+   },
+   "job_adlari": {
+    "$anonfun$withThreadLocalCaptured$1": 1,
+    "take": 1,
+    "aggregate": 1,
+    "collectAsMap": 9
+   }
+  },
+  {
+   "model": "LR (canlı model)",
+   "partition": 2,
+   "sureler": [
+    2.36,
+    1.45,
+    1.4
+   ],
+   "medyan_sn": 1.45,
+   "job_sayisi": 47,
+   "task_executor": {
+    "172.20.0.5": 66,
+    "172.20.0.4": 72
+   },
+   "job_adlari": {
+    "$anonfun$withThreadLocalCaptured$1": 2,
+    "treeAggregate": 45
+   },
+   "lr_iterasyon": 41,
+   "treeAggregate_job": 45
+  },
+  {
+   "model": "RF",
+   "partition": 2,
+   "sureler": [
+    1.88,
+    1.59,
+    1.56
+   ],
+   "medyan_sn": 1.59,
+   "job_sayisi": 13,
+   "task_executor": {
+    "172.20.0.4": 21,
+    "172.20.0.5": 21
+   },
+   "job_adlari": {
+    "$anonfun$withThreadLocalCaptured$1": 2,
+    "take": 1,
+    "aggregate": 1,
+    "collectAsMap": 9
+   }
+  },
+  {
+   "model": "LR (canlı model)",
+   "partition": 4,
+   "sureler": [
+    1.34,
+    1.56,
+    1.22
+   ],
+   "medyan_sn": 1.34,
+   "job_sayisi": 47,
+   "task_executor": {
+    "172.20.0.4": 113,
+    "172.20.0.5": 117
+   },
+   "job_adlari": {
+    "$anonfun$withThreadLocalCaptured$1": 2,
+    "treeAggregate": 45
+   },
+   "lr_iterasyon": 41,
+   "treeAggregate_job": 45
+  },
+  {
+   "model": "RF",
+   "partition": 4,
+   "sureler": [
+    1.24,
+    1.22,
+    1.2
+   ],
+   "medyan_sn": 1.22,
+   "job_sayisi": 13,
+   "task_executor": {
+    "172.20.0.4": 41,
+    "172.20.0.5": 41
+   },
+   "job_adlari": {
+    "$anonfun$withThreadLocalCaptured$1": 2,
+    "take": 1,
+    "aggregate": 1,
+    "collectAsMap": 9
+   }
+  },
+  {
+   "model": "LR (canlı model)",
+   "partition": 8,
+   "sureler": [
+    1.84,
+    1.7,
+    1.75
+   ],
+   "medyan_sn": 1.75,
+   "job_sayisi": 47,
+   "task_executor": {
+    "172.20.0.4": 247,
+    "172.20.0.5": 257
+   },
+   "job_adlari": {
+    "$anonfun$withThreadLocalCaptured$1": 2,
+    "treeAggregate": 45
+   },
+   "lr_iterasyon": 41,
+   "treeAggregate_job": 45
+  },
+  {
+   "model": "RF",
+   "partition": 8,
+   "sureler": [
+    1.27,
+    1.29,
+    1.38
+   ],
+   "medyan_sn": 1.29,
+   "job_sayisi": 13,
+   "task_executor": {
+    "172.20.0.4": 81,
+    "172.20.0.5": 81
+   },
+   "job_adlari": {
+    "$anonfun$withThreadLocalCaptured$1": 2,
+    "take": 1,
+    "aggregate": 1,
+    "collectAsMap": 9
+   }
+  }
+ ],
+ "model_paralelligi": {
+  "ayar_sayisi": 4,
+  "sirayla_sn": 2.89,
+  "ayni_anda_sn": 2.12,
+  "job_zaman_araliklari": {
+   "0.001": [
+    "2026-11-30T20:20:33.523GMT",
+    "2026-11-30T20:20:35.548GMT"
+   ],
+   "0.01": [
+    "2026-11-30T20:20:33.520GMT",
+    "2026-11-30T20:20:35.166GMT"
+   ],
+   "0.1": [
+    "2026-11-30T20:20:33.525GMT",
+    "2026-11-30T20:20:34.934GMT"
+   ],
+   "1.0": [
+    "2026-11-30T20:20:33.522GMT",
+    "2026-11-30T20:20:34.764GMT"
+   ]
+  }
+ }
+}

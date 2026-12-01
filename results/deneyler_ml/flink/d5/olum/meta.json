@@ -1,0 +1,97 @@
+{
+  "motor": "flink",
+  "deney": 5,
+  "kosu": "olum",
+  "tespit": "ml",
+  "cikarim": "ONNX model dosyası, Java UDF + ONNX Runtime (JVM içinde)",
+  "spark_duzen": null,
+  "ayar": {
+    "mod": "canli",
+    "segment": "yogun",
+    "paralellik": 2,
+    "checkpoint_sn": 5,
+    "trigger_sn": 1,
+    "veri": "100",
+    "ad": "olum",
+    "hiz": 10000,
+    "adet": 1800000,
+    "olum_sn": 60.0,
+    "geri_sn": 30
+  },
+  "durum": "tamam",
+  "olaylar": [
+    {
+      "t_ms": 1796053091609,
+      "olay": "topic_sifirlandi"
+    },
+    {
+      "t_ms": 1796053097505,
+      "olay": "job_calisiyor",
+      "jid": "6155c43d49e3ce26650bcd3c409dda09"
+    },
+    {
+      "t_ms": 1796053098523,
+      "olay": "producer_basladi"
+    },
+    {
+      "t_ms": 1796053158706,
+      "olay": "isci_olduruldu",
+      "container": "proje-taskmanager-1"
+    },
+    {
+      "t_ms": 1796053168376,
+      "olay": "job_bozuldu",
+      "kaynak": "jobmanager"
+    },
+    {
+      "t_ms": 1796053169385,
+      "olay": "job_toparlandi",
+      "kaynak": "jobmanager",
+      "gorevler_basladi_ms": 1796053169525
+    },
+    {
+      "t_ms": 1796053188709,
+      "olay": "checkpointten_donus",
+      "checkpoint_id": 13,
+      "restore_ms": 1796053169389
+    },
+    {
+      "t_ms": 1796053188803,
+      "olay": "isci_geri_baslatildi",
+      "container": "proje-taskmanager-1"
+    },
+    {
+      "t_ms": 1796053281026,
+      "olay": "producer_bitti",
+      "gonderilen": 1800000,
+      "sure_sn": 180.0,
+      "ort_hiz": 10000,
+      "tur": 2,
+      "segment_kayit": 648039
+    }
+  ],
+  "jid": "6155c43d49e3ce26650bcd3c409dda09",
+  "producer": {
+    "gonderilen": 1800000,
+    "sure_sn": 180.0,
+    "ort_hiz": 10000,
+    "tur": 2,
+    "segment_kayit": 648039
+  },
+  "checkpoint_ozet": {
+    "restored": 1,
+    "total": 39,
+    "in_progress": 0,
+    "completed": 38,
+    "failed": 1
+  },
+  "flink_job": {
+    "state": "RUNNING",
+    "duration": 199698,
+    "start-time": 1796053096342
+  },
+  "alarm": {
+    "alerts.csv": 150,
+    "alerts_uncommitted.csv": 151
+  }
+}

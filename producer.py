@@ -1,5 +1,5 @@
 """
-CIC-IDS2017 akışlarını (01'in yazdığı zamana göre sıralı parquet) Kafka "flows" topic'ine
+CIC-IDS2017 akışlarını (ml_model_disa_aktar.py'nin yazdığı zamana göre sıralı parquet) Kafka "flows" topic'ine
 belirli bir hızda basar. Bu bir veri hazırlığı değil, canlı trafik simülasyonudur.
 
 Her kayıt (JSON):
@@ -7,7 +7,7 @@ Her kayıt (JSON):
   event_ms     akışın gerçek zaman damgası (epoch ms, UTC)  → motorlarda event-time
   src_ip, dst_ip, dst_port, protocol, syn
   label        gerçek etiket (BENIGN, PortScan, DoS Hulk ...)   ┐ sadece doğruluk ölçümü için;
-  is_portscan  label == PortScan → 1                            │ tespit kuralları bunları
+  is_portscan  label == PortScan → 1                            │ tespit modeli bunları
   is_dos       label içinde "dos" (DoS*, DDoS) → 1              ┘ KULLANMAZ
   ingest_ms    kaydın Kafka'ya verildiği an (epoch ms)  → gecikme = alarm anı − ingest_ms
 
@@ -59,7 +59,7 @@ def veri_yukle(veri, segment):
         "label": t.column("Label").to_pylist(),
     }
     # ML özellikleri için akış kolonları (experiments/ml_model_disa_aktar.py parquet'e ekler). Eski parquet'te yoksa
-    # gönderilmez; eşik kuralı (detect.sql) bunlara ihtiyaç duymaz, ML job'u (detect_ml.sql) duyar.
+    # gönderilmez; ML job'u (detect_ml.sql, detect_spark.py) bunlara ihtiyaç duyar.
     ek = [c for c in ML_KOLONLAR if c in t.column_names]
     ek_deger = {c: t.column(c).to_pylist() for c in ek}
     sira = np.argsort(ts, kind="stable")          # parquet zaten sıralı; garanti olsun

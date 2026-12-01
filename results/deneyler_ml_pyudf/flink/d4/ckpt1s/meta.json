@@ -1,0 +1,76 @@
+{
+  "motor": "flink",
+  "deney": 4,
+  "kosu": "ckpt1s",
+  "tespit": "ml",
+  "cikarim": "ONNX model dosyası, PyFlink pandas UDF + onnxruntime",
+  "spark_duzen": null,
+  "ayar": {
+    "mod": "canli",
+    "segment": "yogun",
+    "paralellik": 2,
+    "checkpoint_sn": 1,
+    "trigger_sn": 1,
+    "veri": "100",
+    "ad": "ckpt1s",
+    "hiz": 10000,
+    "sure": 120.0
+  },
+  "durum": "tamam",
+  "olaylar": [
+    {
+      "t_ms": 1796043785518,
+      "olay": "topic_sifirlandi"
+    },
+    {
+      "t_ms": 1796043799085,
+      "olay": "job_calisiyor",
+      "jid": "a200224347001d17ee80d290f07e4c1a"
+    },
+    {
+      "t_ms": 1796043800101,
+      "olay": "producer_basladi"
+    },
+    {
+      "t_ms": 1796043925867,
+      "olay": "producer_bitti",
+      "gonderilen": 1200000,
+      "sure_sn": 120.0,
+      "ort_hiz": 10000,
+      "tur": 1,
+      "segment_kayit": 648039
+    },
+    {
+      "t_ms": 1796043926900,
+      "olay": "motor_yetisti",
+      "islenen": 1200000,
+      "gonderilen": 1200000,
+      "sure_sn": 1.03
+    }
+  ],
+  "jid": "a200224347001d17ee80d290f07e4c1a",
+  "producer": {
+    "gonderilen": 1200000,
+    "sure_sn": 120.0,
+    "ort_hiz": 10000,
+    "tur": 1,
+    "segment_kayit": 648039
+  },
+  "yetisme_sn": 1.03,
+  "checkpoint_ozet": {
+    "restored": 0,
+    "total": 147,
+    "in_progress": 0,
+    "completed": 145,
+    "failed": 2
+  },
+  "flink_job": {
+    "state": "RUNNING",
+    "duration": 147048,
+    "start-time": 1796043794866
+  },
+  "alarm": {
+    "alerts.csv": 100,
+    "alerts_uncommitted.csv": 100
+  }
+}

@@ -17,16 +17,21 @@
 name: proje-spark
 
 x-spark-ortak: &spark-ortak
-  image: apache/spark:4.2.0-python3
+  # apache/spark:4.2.0-python3 + numpy (driver'da pyspark.ml için): docker/spark/Dockerfile
+  image: proje-spark:4.2.0-numpy
+  build: docker/spark
   volumes:
     - ./data:/opt/proje/data:ro
     - ./notebooks:/opt/proje/notebooks:ro
     - ./results:/opt/proje/results
+    - ./models:/opt/proje/models:ro        # eğitilmiş modeller (PipelineModel.load)
     - ./spark_jobs:/opt/proje/spark_jobs:ro
     - ./checkpoints:/opt/proje/checkpoints
     - ./jars/spark:/opt/proje/jars:ro
+  # TEK ağ: Kafka'nın ağı. Master kendi adını /etc/hosts'taki İLK adrese çözüp yalnızca orada dinler; iki ağa
+  # bağlıyken bu sıra container her başladığında değişebiliyordu ve worker'lar diğer ağdan bağlanamıyordu
+  # ("Connection refused"). Driver ve executor'lar zaten Kafka'ya erişmek için bu ağda olmalı.
   networks:
-    - default
     - kafka_agi
 
 services:

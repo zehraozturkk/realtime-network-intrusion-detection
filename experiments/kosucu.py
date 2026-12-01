@@ -1,8 +1,8 @@
 """
 05 – Deney koşucusu
 
-Plandaki 5 deneyi iki motorda otomatik koşturur. Her koşu temiz topic'lerle başlar ve
-results/deneyler/<motor>/d<no>/<koşu>/ klasörüne şunları yazar:
+Plandaki 5 deneyi iki motorda, ML tespit hattıyla (lojistik regresyon) otomatik koşturur. Her koşu temiz
+topic'lerle başlar ve results/deneyler_ml/<motor>/d<no>/<koşu>/ klasörüne şunları yazar:
   meta.json                    ayarlar, zaman çizelgesi, producer özeti, (toparlanma) olaylar
   producer.csv                 producer'ın saniyelik gerçek hızı
   alerts.csv                   read_committed alarm tüketicisi (gecikme)        ┐ alert_monitor.py
@@ -14,11 +14,11 @@ Kullanım
   python experiments/kosucu.py --motor flink --deney 1            # deney 1'in tüm koşuları
   python experiments/kosucu.py --motor spark --deney 1 2 3 4 5
   python experiments/kosucu.py --motor flink --deney 1 --sec hiz1000_p1 hiz5000_p2
-  python experiments/kosucu.py --motor flink --deney 4 --hizli    # süreler 1/4 (deneme) → results/deneyler_hizli/
+  python experiments/kosucu.py --motor flink --deney 4 --hizli    # süreler 1/4 (deneme) → results/deneyler_ml_hizli/
   python experiments/kosucu.py --liste                            # matrisi göster
-  python experiments/kosucu.py --tespit ml --motor flink --deney 1   # ML hattı → results/deneyler_ml/
---tespit kural (varsayılan): eşik kuralı (flink_jobs/detect.sql, detect_spark.py --tespit kural) → results/deneyler/
---tespit ml              : lojistik regresyon (flink_jobs/detect_ml.sql, detect_spark.py --tespit ml) → results/deneyler_ml/
+Model diskten yüklenir: Flink flink_jobs/detect_ml.sql (ONNX + Java UDF), Spark detect_spark.py (MLlib PipelineModel).
+  --flink-udf python     : Flink'te Python UDF (Python çıkarımının maliyeti) → results/deneyler_ml_pyudf/
+                           (eski "katsayılar SQL'e gömülü" sürümün sonuçları: results/deneyler_ml_formul/)
 Biten koşu (meta.json durum=tamam) atlanır; --yeniden ile tekrar koşulur. Yarıda kalan deney
 aynı komutla kaldığı yerden devam eder.
 
@@ -48,8 +48,8 @@ import ortak  # noqa: E402
 from metrik_toplayici import FlinkToplayici, KafkaUcToplayici, spark_duzlestir, spark_satirlari  # noqa: E402
 from ortak import PROJE, PY, log, simdi_ms  # noqa: E402
 
-SONUC = os.path.join(PROJE, "results", "deneyler")
-TESPIT = {"ad": "kural"}          # main() --tespit ile değiştirir
+SONUC = os.path.join(PROJE, "results", "deneyler_ml")
+FLINK_UDF = {"ad": "java"}        # main() --flink-udf ile değiştirir
 
 
 # ---------------------------------------------------------------- matris
@@ -131,7 +131,8 @@ def son_json(yol):
 # Streaming deneylerinde Spark, Flink'le aynı kaynağa sahip bir kümede çalışır:
 #   Flink: 2 TaskManager × 4 slot × 2,5 GB      Spark: 2 worker × 4 çekirdek × 2,5 GB
 # Paralellik p → spark.cores.max = p, executor başına min(p, 4) çekirdek: p ≤ 4 tek worker'da tek executor
-# (Flink de p ≤ 4'te slotları tek TaskManager'dan doldurur), p = 8 iki worker'da iki executor.
+# (Flink de p ≤ 4'te slotları tek TaskManager'dan doldurur; hangisi olduğu garanti değil — ölçüm:
+# experiments/slot_dagilimi.py → results/flink_slot_dagilimi.json), p = 8 iki worker'da iki executor.
 SPARK_DUZEN = {"ad": "kume"}                     # main() --spark ile değiştirir
 SPARK_YML = os.path.join(PROJE, "docker-compose.spark.yml")
 SPARK_MASTER = "spark://spark-master:7077"
@@ -223,11 +224,11 @@ def spark_argv(k, klasor, ckpt):
             "--conf", "spark.executor.memory=1500m",
             f"{KAP}/spark_jobs/detect_spark.py", "--master", SPARK_MASTER, "--bootstrap", "kafka:29092",
             "--paralellik", str(pr), "--trigger", str(k["trigger_sn"]), "--checkpoint", kap(ckpt),
-            "--metrik", kap(os.path.join(klasor, "spark_progress.jsonl")), "--tespit", TESPIT["ad"]) + (
+            "--metrik", kap(os.path.join(klasor, "spark_progress.jsonl"))) + (
             ["--available-now"] if k.get("sinirli") else [])
     return [PY, os.path.join("spark_jobs", "detect_spark.py"), "--paralellik", str(k["paralellik"]),
             "--trigger", str(k["trigger_sn"]), "--checkpoint", ckpt,
-            "--metrik", os.path.join(klasor, "spark_progress.jsonl"), "--tespit", TESPIT["ad"]] + (
+            "--metrik", os.path.join(klasor, "spark_progress.jsonl")] + (
             ["--available-now"] if k.get("sinirli") else [])
 
 
@@ -251,7 +252,7 @@ def spark_islenen(jsonl):
 
 # ---------------------------------------------------------------- tek koşu
 def kos(motor, deney, k, yeniden=False, kok=SONUC):
-    kosu_id = f"{'ml-' if TESPIT['ad'] == 'ml' else ''}{motor}-d{deney}-{k['ad']}".replace("_", "-")
+    kosu_id = f"ml-{motor}-d{deney}-{k['ad']}".replace("_", "-")
     klasor = os.path.join(kok, motor, f"d{deney}", k["ad"])
     meta_yol = os.path.join(klasor, "meta.json")
     if not yeniden and os.path.exists(meta_yol) and json.load(open(meta_yol)).get("durum") == "tamam":
@@ -259,7 +260,10 @@ def kos(motor, deney, k, yeniden=False, kok=SONUC):
         return
     shutil.rmtree(klasor, ignore_errors=True)
     os.makedirs(klasor)
-    meta = {"motor": motor, "deney": deney, "kosu": k["ad"], "tespit": TESPIT["ad"],
+    cikarim = ({"java": "ONNX model dosyası, Java UDF + ONNX Runtime (JVM içinde)",
+                "python": "ONNX model dosyası, PyFlink pandas UDF + onnxruntime (ayrı Python süreci)"}[FLINK_UDF["ad"]]
+               if motor == "flink" else "MLlib PipelineModel.load + transform")
+    meta = {"motor": motor, "deney": deney, "kosu": k["ad"], "tespit": "ml", "cikarim": cikarim,
             "spark_duzen": SPARK_DUZEN["ad"] if motor == "spark" else None, "ayar": k, "durum": "basladi",
             "olaylar": []}
 
@@ -298,7 +302,7 @@ def kos(motor, deney, k, yeniden=False, kok=SONUC):
         if motor == "flink":
             jid = ortak.flink_job_gonder(kosu_id, k["paralellik"], k["checkpoint_sn"], k.get("zincir", True),
                                          k.get("sinirli", False),
-                                         sql_dosya="detect_ml.sql" if TESPIT["ad"] == "ml" else "detect.sql")
+                                         sql_dosya=("detect_ml.sql" if FLINK_UDF["ad"] == "java" else "detect_ml_pyudf.sql"))
             meta["jid"] = jid
             olay("job_calisiyor", jid=jid)
             toplayici = FlinkToplayici(jid, klasor)
@@ -554,7 +558,8 @@ def main():
     p.add_argument("--hizli", action="store_true", help="süreleri 1/4'e indir (deneme)")
     p.add_argument("--yeniden", action="store_true", help="bitmiş koşuları da tekrar koş")
     p.add_argument("--liste", action="store_true")
-    p.add_argument("--tespit", choices=["kural", "ml"], default="kural")
+    p.add_argument("--flink-udf", choices=["java", "python"], default="java",
+                   help="Flink'in modeli çalıştırdığı UDF: java (ana hat) ya da python (→ results/deneyler_ml_pyudf/)")
     p.add_argument("--spark", choices=["kume", "yerel"], default="kume",
                    help="kume: Docker'daki Spark kümesi (2 worker × 4 çekirdek); yerel: bu makinede local[n] (eski düzen)")
     a = p.parse_args()
@@ -563,12 +568,14 @@ def main():
         for no, kosular in m.items():
             print(f"Deney {no}:", ", ".join(x["ad"] for x in kosular))
         return
-    TESPIT["ad"] = a.tespit
+    FLINK_UDF["ad"] = a.flink_udf
     SPARK_DUZEN["ad"] = a.spark
     if a.motor == "spark" and os.path.exists(os.path.join(PROJE, ".spark_bekle")):
         log("'.spark_bekle' dosyası var: Spark aşaması atlandı (küme düzeni hazırlanıyor)")
         return
-    kok = SONUC + ("_ml" if a.tespit == "ml" else "")
+    kok = SONUC
+    if a.motor == "flink" and a.flink_udf == "python":
+        kok += "_pyudf"
     kok = kok + "_hizli" if a.hizli else kok         # deneme koşuları gerçek sonuçlara karışmasın
     os.makedirs(kok, exist_ok=True)
     for no in a.deney:

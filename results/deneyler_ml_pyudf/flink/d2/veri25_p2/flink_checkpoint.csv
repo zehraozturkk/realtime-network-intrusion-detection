@@ -1,0 +1,19 @@
+id,status,is_savepoint,trigger_timestamp,latest_ack_timestamp,end_to_end_duration,checkpointed_size,state_size,processed_data,persisted_data,alignment_buffered,num_acknowledged_subtasks,num_subtasks,failure_message
+8,COMPLETED,False,1796042619819,1796042620022,203,19072399,19072399,291555,0,0,12,12,
+7,COMPLETED,False,1796042619524,1796042619780,256,9251035,9251035,721334,0,0,12,12,
+6,COMPLETED,False,1796042619254,1796042619460,206,16977833,16977833,175114,0,0,12,12,
+5,COMPLETED,False,1796042619014,1796042619189,175,16808043,16808043,623489,0,0,12,12,
+4,COMPLETED,False,1796042618705,1796042618966,261,10969535,10969535,716833,0,0,12,12,
+3,COMPLETED,False,1796042618357,1796042618642,285,16918718,16918718,525666,0,0,12,12,
+2,COMPLETED,False,1796042618043,1796042618286,243,11176812,11176812,253039,0,0,12,12,
+1,COMPLETED,False,1796042617640,1796042617984,344,7707594,7707594,422004,0,0,12,12,
+25,FAILED,False,1796042622249,-1,8,0,0,0,0,0,0,12,TaskManager received a checkpoint request for unknown task 75315b81caf5614978f0fb33a68822d1_e3dfc0d7e9ecd8a43f85f0b68ebf3b80_0_0. Failure reason: Task local checkpoint failure.
+24,FAILED,False,1796042622245,-1,3,0,0,0,0,0,0,12,Checkpoint was declined (task is closing)
+23,FAILED,False,1796042622242,-1,2,0,0,0,0,0,0,12,Checkpoint was declined (task is closing)
+22,FAILED,False,1796042622239,-1,2,0,0,0,0,0,0,12,Checkpoint was declined (task is closing)
+21,FAILED,False,1796042622235,-1,3,0,0,0,0,0,0,12,Checkpoint was declined (task is closing)
+20,FAILED,False,1796042622233,-1,2,0,0,0,0,0,0,12,Checkpoint was declined (task is closing)
+19,FAILED,False,1796042622229,-1,3,0,0,0,0,0,0,12,Checkpoint was declined (task is closing)
+18,FAILED,False,1796042622225,-1,3,0,0,0,0,0,0,12,Checkpoint was declined (task is closing)
+17,FAILED,False,1796042622221,-1,4,0,0,0,0,0,0,12,Checkpoint was declined (task is closing)
+16,COMPLETED,False,1796042622095,1796042622185,90,14003484,14003484,0,0,0,12,12,

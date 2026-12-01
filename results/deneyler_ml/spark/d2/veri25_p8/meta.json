@@ -1,0 +1,61 @@
+{
+  "motor": "spark",
+  "deney": 2,
+  "kosu": "veri25_p8",
+  "tespit": "ml",
+  "cikarim": "MLlib PipelineModel.load + transform",
+  "spark_duzen": "kume",
+  "ayar": {
+    "mod": "onyukle",
+    "segment": "tum",
+    "paralellik": 8,
+    "checkpoint_sn": 0.2,
+    "trigger_sn": 0,
+    "veri": "25",
+    "ad": "veri25_p8",
+    "sinirli": true,
+    "dengeli": true
+  },
+  "durum": "tamam",
+  "olaylar": [
+    {
+      "t_ms": 1796047493744,
+      "olay": "topic_sifirlandi"
+    },
+    {
+      "t_ms": 1796047496335,
+      "olay": "veri_yuklendi",
+      "kayit": 707248
+    },
+    {
+      "t_ms": 1796047496337,
+      "olay": "spark_baslatildi",
+      "pid": 18783
+    },
+    {
+      "t_ms": 1796047497341,
+      "olay": "isleme_basladi"
+    },
+    {
+      "t_ms": 1796047514397,
+      "olay": "hepsi_islendi",
+      "hedef": 707248,
+      "isleme_sn": 11.171,
+      "is_hizi": 63311
+    }
+  ],
+  "producer": {
+    "gonderilen": 707248,
+    "sure_sn": 0.43,
+    "ort_hiz": 1654164,
+    "tur": 0,
+    "segment_kayit": 707248
+  },
+  "isleme_sn": 11.171,
+  "spark_islenen": 707248,
+  "is_hizi": 63311,
+  "spark_batch": 2,
+  "alarm": {
+    "alerts.csv": 79
+  }
+}
