@@ -25,7 +25,6 @@ PYUDF = R / "deneyler_ml_pyudf"
 CIKTI = R / "grafikler" / "sunum"
 CIKTI.mkdir(parents=True, exist_ok=True)
 
-# ---------------------------------------------------------------- stil
 MAVI, TURUNCU, YESIL, MOR = "#257de0", "#f47230", "#00b894", "#6a4ce2"
 GRI, METIN, IKINCIL = "#9c9c9c", "#191919", "#666666"
 RENK = {"flink": MAVI, "spark": TURUNCU}
@@ -60,7 +59,6 @@ def uc_etiket(ax, x, y, metin, renk=METIN, dy=0, dx=8):
                 va="center", fontsize=10.5, color=renk, fontweight="bold")
 
 
-# ---------------------------------------------------------------- veri
 def meta(kok, motor, deney, kosu):
     return json.load(open(kok / motor / f"d{deney}" / kosu / "meta.json"))
 
@@ -86,7 +84,7 @@ SERI3 = [  # (etiket, motor, dosya, renk, işaret, çizgi)
 ]
 
 
-# ================================================================ 1. Gecikme
+# 1. Gecikme
 def g1_gecikme():
     hizlar = [1000, 5000, 20000, 50000]
     fig, ax = plt.subplots(figsize=(10, 5.6))
@@ -109,7 +107,7 @@ def g1_gecikme():
            "checkpoint'te commit bekleme bedeli.")
 
 
-# ================================================================ 2. Throughput
+# 2. Throughput
 def g2_throughput():
     ps = [1, 2, 4, 8]
     fig, eksen = plt.subplots(1, 2, figsize=(13, 5.4), sharey=True)
@@ -133,7 +131,7 @@ def g2_throughput():
            "Spark: Docker standalone küme.")
 
 
-# ================================================================ 3. Backpressure
+# 3. Backpressure
 def bekleyen(motor, kosu):
     d = ML / motor / "d3" / kosu
     yaz = pd.read_csv(d / "kafka_uc.csv")[["t_ms", "kafka_toplam"]].sort_values("t_ms")
@@ -201,7 +199,7 @@ def g3_backpressure():
            "Flink'te operatör zincirini kırmak aşamaları boru hattı gibi paralel çalıştırıyor.")
 
 
-# ================================================================ 4. Checkpoint
+# 4. Checkpoint
 def g4_checkpoint():
     ck = [1, 5, 10]
     fig, ax = plt.subplots(figsize=(10, 5.6))
@@ -222,7 +220,7 @@ def g4_checkpoint():
            "Flink exactly-once'ta alarm ancak bir sonraki checkpoint'te görünür.")
 
 
-# ================================================================ 5. Toparlanma
+# 5. Toparlanma
 def oran_serisi(motor, kosu):
     d = ML / motor / "d5" / kosu
     m = meta(ML, motor, 5, kosu)
@@ -283,7 +281,7 @@ def g5_toparlanma():
            "Spark: driver executor kaybını hemen görüyor, task'ları kalan worker'a veriyor.\nToparlanma sonrası sıçrama: Kafka'da biriken kayıtların hızla işlenmesi.")
 
 
-# ================================================================ 6. Spark küme ölçekleme
+# 6. Spark küme ölçekleme
 def g6_kume_olcekleme():
     kb = pd.DataFrame(json.load(open(R / "kume_benchmark.json")))
     kb = kb[kb.onbellek]
@@ -328,7 +326,7 @@ def g6b_zayif_olcekleme():
            "Verim = t(1×) / t(k×). %100 = veri k kat büyürken süre sabit kaldı. Tüm düzenler aynı 8 Docker CPU'sunu paylaşıyor.")
 
 
-# ================================================================ 7. MLlib paralelliği
+# 7. MLlib paralelliği
 def g7_mllib():
     s = json.load(open(R / "mllib_paralel.json"))
     ip_ad = {ip: f"Worker {i + 1} ({ip})" for i, ip in enumerate(sorted(s["executor"].values()))}
@@ -403,7 +401,7 @@ def g8_model_paralel():
            "Driver'da 4 iş parçacığı aynı anda fit() çağırıyor; Spark zamanlayıcısı job'larını kümedeki boş çekirdeklere dağıtıyor.")
 
 
-# ================================================================ 9. Flink slot dağılımı
+# 9. Flink slot dağılımı
 def g9_flink_slot():
     s = json.load(open(R / "flink_slot_dagilimi.json"))
     ilk = {}
@@ -435,7 +433,7 @@ def g9_flink_slot():
            "p ≤ 4 tek TaskManager'a sığar, p = 8 iki makineye yayılır.")
 
 
-# ================================================================ 10. Flink Java UDF vs Python UDF
+# 10. Flink Java UDF vs Python UDF
 def g10_udf():
     ps = [1, 2, 4, 8]
     fig, eksen = plt.subplots(1, 2, figsize=(13, 5.4))
@@ -480,7 +478,7 @@ def g10_udf():
            "ile, Spark'ta MLlib PipelineModel ile uygulanıyor.")
 
 
-# ================================================================ 11. Özet tablo
+# 11. Özet tablo
 def g11_ozet():
     def mt(motor, d, k, alan):
         return meta(ML, motor, d, k).get(alan)

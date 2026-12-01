@@ -34,7 +34,6 @@ def topic_sifirla():
     kabuk(["bash", os.path.join(PROJE, "reset_topics.sh")])
 
 
-# ---------------- Kafka ----------------
 class KafkaUc:
     """flows topic'inin partition sonu offset toplamı (= Kafka'ya yazılmış kayıt sayısı)."""
 
@@ -52,7 +51,6 @@ class KafkaUc:
         self.c.close()
 
 
-# ---------------- Flink REST ----------------
 def rest(yol, yontem="GET"):
     req = urllib.request.Request(FLINK_REST + yol, method=yontem)
     with urllib.request.urlopen(req, timeout=10) as r:

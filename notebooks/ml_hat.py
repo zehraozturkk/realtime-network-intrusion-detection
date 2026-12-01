@@ -93,7 +93,7 @@ def pencere_tablosu(a):
         F.avg("fwd_paket").alias("ort_fwd_paket"), F.avg("bwd_paket").alias("ort_bwd_paket"),
         F.avg("fwd_bayt").alias("ort_fwd_bayt"), F.avg("bwd_bayt").alias("ort_bwd_bayt"),
         F.avg("paket_boyu").alias("ort_paket_boyu"),
-        # --- etiket alanları: ÖZELLİK DEĞİL ---
+        # etiket alanları: ÖZELLİK DEĞİL
         F.avg("is_ps").alias("ps_payi"), F.sum("is_ps").alias("ps_akis"),
         F.avg("is_dos").alias("dos_payi"), F.sum("is_dos").alias("dos_akis"),
         F.max(F.when(F.col("label") != "BENIGN", F.col("label"))).alias("saldiri_turu"),
@@ -140,9 +140,7 @@ def bol(w, test_katlari):
     return w.where(~test_k & ~yakin), w.where(test_k)
 
 
-# ----------------------------------------------------------------------------------------------
 # Modeller ve değerlendirme
-# ----------------------------------------------------------------------------------------------
 from concurrent.futures import ThreadPoolExecutor
 
 from pyspark.ml import Pipeline
@@ -281,7 +279,7 @@ def dis_kat(w, hedef, test_kat, konfigler, k=5, paralel=5):
              "modeller": []}
     tahminler = {}
 
-    # --- kural: skor = tek özellik, eşik train'de ---
+    # kural: skor = tek özellik, eşik train'de
     s = KURAL_SKORU[hedef]
     tr_k = train.withColumn("p", F.col(s).cast("double"))
     te_k = test.withColumn("p", F.col(s).cast("double"))
@@ -292,7 +290,7 @@ def dis_kat(w, hedef, test_kat, konfigler, k=5, paralel=5):
                               "train": sayim(tr_k, esik), "test": sayim(te_k, esik)})
     tahminler["Kural"] = te_k.select("src_ip", "pencere", "kat", "y", "p", "saldiri_turu").withColumn("esik", F.lit(esik))
 
-    # --- her ailenin iç CV'de en iyisi ---
+    # her ailenin iç CV'de en iyisi
     for aile in ["LR", "RF", "GBT"]:
         en_iyi = max((r for r in ic if r["aile"] == aile), key=lambda r: r["oof_pr_auc"])
         esik = esik_sec(en_iyi["oof"])                         # eşik: train'in OOF tahminlerinden
@@ -339,9 +337,7 @@ def yanlis_alarmlar(tahmin):
                   .orderBy("pencere"))
 
 
-# ----------------------------------------------------------------------------------------------
 # Görülmemiş saldırı türü: bir türü (ya da aileyi) eğitimden tamamen çıkar, sadece onunla test et
-# ----------------------------------------------------------------------------------------------
 def tur_disarida(w, turler, konfigler, hedef="y_dos", negatif_kat=0, paralel=5):
     """turler: eğitimde HİÇ görülmeyecek saldırı türleri (ör. ["DoS slowloris"]).
     Test  = bu türlerin bütün pencereleri + bu türlerin bloklarındaki diğer pencereler
@@ -393,9 +389,7 @@ def tur_disarida(w, turler, konfigler, hedef="y_dos", negatif_kat=0, paralel=5):
     return sonuc
 
 
-# ----------------------------------------------------------------------------------------------
 # Canlı akış için son model: lojistik regresyon → models/ (MLlib PipelineModel + ONNX) + eşik JSON'u
-# ----------------------------------------------------------------------------------------------
 CANLI_KONFIG = {"regParam": 0.001, "agirlikli": True}     # iç içe CV'de iki hedefte de en sık seçilen LR ayarı
 
 
@@ -429,9 +423,6 @@ def canli_model_egit(w, hedef, k=5):
             "oof_turler": {r.saldiri_turu: f"{r.yakalanan}/{r.pencere}"
                            for r in tur_bazinda(oof.withColumn("esik", F.lit(esik))).collect()},
             "egitim_pencere": veri.count(), "egitim_pozitif": int(veri.agg(F.sum("y")).first()[0])}
-
-
-from ml_ifade import logit_sql  # noqa: E402,F401  (geriye uyum: ml_hat.logit_sql)
 
 
 def akis_parquet_yaz(spark, csv_glob, cikti_klasor):

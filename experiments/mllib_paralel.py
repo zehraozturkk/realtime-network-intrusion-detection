@@ -107,7 +107,7 @@ def main():
 
     sonuc = {"master": sc.master, "executor": ex, "toplam_cekirdek": cekirdek, "dagilim": [], "egitim": []}
 
-    # ---- 1 + 2: partition sayısına göre veri dağılımı ve eğitim
+    # 1 + 2: partition sayısına göre veri dağılımı ve eğitim
     for n in [int(x) for x in a.partition.split(",")]:
         d = veri.repartition(n).cache()
         satir = d.count()
@@ -141,7 +141,7 @@ def main():
                                                  if 'lr_iterasyon' in kanit else ""), flush=True)
         d.unpersist()
 
-    # ---- 3: model paralelliği (ml_hat.ic_cv'deki yol): 4 LR ayarı sırayla ve aynı anda
+    # 3: model paralelliği (ml_hat.ic_cv'deki yol): 4 LR ayarı sırayla ve aynı anda
     d = veri.repartition(cekirdek).cache(); d.count()
     ayarlar = [0.001, 0.01, 0.1, 1.0]
 

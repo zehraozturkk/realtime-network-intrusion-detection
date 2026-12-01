@@ -69,7 +69,6 @@ class FlinkToplayici(threading.Thread):
         self.son_durum = None
         self.kafka = None
 
-    # -- yardımcılar
     def _kaynak_metrik_adlari(self, vid):
         # Job yeni açıldığında (ya da yeniden başladığında) operatör metrikleri birkaç sn kayıtlı olmayabilir:
         # hepsi bulunana kadar önbelleğe alma
@@ -192,7 +191,6 @@ class KafkaUcToplayici(threading.Thread):
         self.join(10)
 
 
-# ---------------- Spark ----------------
 SPARK_ALANLAR = ["wall_ms", "timestamp", "runId", "batchId", "numInputRows", "inputRowsPerSecond",
                  "processedRowsPerSecond", "dur_triggerExecution", "dur_addBatch", "dur_getBatch",
                  "dur_latestOffset", "dur_queryPlanning", "dur_walCommit", "dur_commitOffsets",

@@ -23,9 +23,7 @@ class OnnxOlasilik(ScalarFunction):
         self.dosya = dosya
 
     def is_deterministic(self):
-        # Model elbette deterministik; ama "deterministik" işaretliyken planlayıcı çağrıyı ifadelerin içine
-        # kopyalıyor (WHERE p >= eşik ve SELECT 1000 * p ayrı ayrı) → model her pencere için iki kez çalışıyordu.
-        # False ile çağrı tek bir PythonCalc'ta, satır başına bir kez yapılır.
+        # False: planlayıcı çağrıyı WHERE ve SELECT'e kopyalamasın, model satır başına bir kez çalışsın
         return False
 
     def open(self, function_context):

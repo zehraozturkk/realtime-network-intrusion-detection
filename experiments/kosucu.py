@@ -52,7 +52,6 @@ SONUC = os.path.join(PROJE, "results", "deneyler_ml")
 FLINK_UDF = {"ad": "java"}        # main() --flink-udf ile değiştirir
 
 
-# ---------------------------------------------------------------- matris
 def matris(hizli=False):
     k = 0.25 if hizli else 1.0
     ort = dict(mod="canli", segment="yogun", paralellik=2, checkpoint_sn=5, trigger_sn=1, veri="100")
@@ -78,7 +77,6 @@ def matris(hizli=False):
     return d
 
 
-# ---------------------------------------------------------------- süreçler
 def baslat(argv, cikti=None):
     f = open(cikti, "w") if cikti else subprocess.DEVNULL
     return subprocess.Popen(argv, cwd=PROJE, stdout=f, stderr=subprocess.STDOUT if cikti else subprocess.DEVNULL)
@@ -127,12 +125,8 @@ def son_json(yol):
     return None
 
 
-# ---------------------------------------------------------------- Spark kümesi (Docker)
-# Streaming deneylerinde Spark, Flink'le aynı kaynağa sahip bir kümede çalışır:
-#   Flink: 2 TaskManager × 4 slot × 2,5 GB      Spark: 2 worker × 4 çekirdek × 2,5 GB
-# Paralellik p → spark.cores.max = p, executor başına min(p, 4) çekirdek: p ≤ 4 tek worker'da tek executor
-# (Flink de p ≤ 4'te slotları tek TaskManager'dan doldurur; hangisi olduğu garanti değil — ölçüm:
-# experiments/slot_dagilimi.py → results/flink_slot_dagilimi.json), p = 8 iki worker'da iki executor.
+# Spark kümesi (Docker)
+# Flink'le aynı kaynak: 2 worker × 4 çekirdek × 2,5 GB; p → spark.cores.max = p, executor.cores = min(p, 4)
 SPARK_DUZEN = {"ad": "kume"}                     # main() --spark ile değiştirir
 SPARK_YML = os.path.join(PROJE, "docker-compose.spark.yml")
 SPARK_MASTER = "spark://spark-master:7077"
@@ -211,7 +205,6 @@ def spark_durdur(p, bekle=90):
         nazikce_durdur(p, bekle)
 
 
-# ---------------------------------------------------------------- Spark
 def spark_argv(k, klasor, ckpt):
     if SPARK_DUZEN["ad"] == "kume":
         pr = k["paralellik"]
@@ -250,7 +243,6 @@ def spark_islenen(jsonl):
     return sum(s["numInputRows"] or 0 for s in spark_satirlari(jsonl))
 
 
-# ---------------------------------------------------------------- tek koşu
 def kos(motor, deney, k, yeniden=False, kok=SONUC):
     kosu_id = f"ml-{motor}-d{deney}-{k['ad']}".replace("_", "-")
     klasor = os.path.join(kok, motor, f"d{deney}", k["ad"])
@@ -325,10 +317,7 @@ def kos(motor, deney, k, yeniden=False, kok=SONUC):
 
         # 4a) throughput: hepsi işlenene kadar bekle
         if k["mod"] == "onyukle":
-            # Süre metrik örneklemesinden DEĞİL (1 sn çözünürlük, iş 1–3 sn sürüyor) motorun kendi
-            # zaman damgalarından ölçülür:
-            #   Flink: sınırlı kaynak → job FINISHED; görevlerin ilk başlama – son bitiş anı (JobManager, ms)
-            #   Spark: availableNow → süreç kendiliğinden biter; ilk dolu batch başlangıcı – son dolu batch bitişi
+            # Süre motorun kendi ms zaman damgalarından: Flink görev başlangıç–bitiş, Spark ilk–son batch
             olay("isleme_basladi")
             bas = time.time()
             while time.time() - bas < 1800:
@@ -498,10 +487,7 @@ def isci_oldur(motor, k, jid, spark_p, klasor, ckpt_spark, olay, meta):
         hedef = ortak.vertex_taskmanager_container(jid, agg["id"])
         ortak.kabuk(["docker", "kill", hedef])
         olay("isci_olduruldu", container=hedef)
-        # Yeniden başlatma ~1 sn sürüyor; REST'in job durumunu ~3 sn önbelleğe alması yüzünden yoklamayla
-        # kaçırılabiliyor. Bu yüzden zamanlar JobManager'ın kendi kaydından okunur:
-        #   timestamps.RESTARTING = hatanın fark edildiği an, timestamps.RUNNING = job'ın tekrar çalıştığı an,
-        #   görevlerin yeni denemelerinin (attempt ≥ 1) en geç başlama anı = tüm görevler yeniden dağıtıldı
+        # Zamanlar JobManager kaydından: RESTARTING = fark edildi, RUNNING = yeniden çalışıyor
         oldurme_ms, bas = meta["olaylar"][-1]["t_ms"], time.time()
         while time.time() - bas < 90:
             try:
@@ -549,7 +535,6 @@ def isci_oldur(motor, k, jid, spark_p, klasor, ckpt_spark, olay, meta):
             time.sleep(0.25)
 
 
-# ---------------------------------------------------------------- main
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--motor", choices=["flink", "spark"])
